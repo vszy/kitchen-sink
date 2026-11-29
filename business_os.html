@@ -1,0 +1,1682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Business OS — Complete UI Kitchen Sink & Design System</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eff6ff',
+              100: '#dbeafe',
+              200: '#bfdbfe',
+              400: '#60a5fa',
+              500: '#3b82f6',
+              600: '#2563eb',
+              700: '#1d4ed8',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Base Aesthetic & Typography Standards */
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      -webkit-font-smoothing: antialiased;
+    }
+    code, pre, .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    /* Crisp Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    /* SQL Syntax Highlighting Helpers */
+    .sql-kw { color: #2563eb; font-weight: 600; }
+    .sql-type { color: #059669; }
+    .sql-str { color: #b45309; }
+    .sql-cmt { color: #64748b; font-style: italic; }
+    .sql-fn { color: #7c3aed; }
+
+    /* Tooltip Utility */
+    .has-tooltip {
+      position: relative;
+    }
+    .has-tooltip .tooltip-box {
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: all 0.15s ease;
+    }
+    .has-tooltip:hover .tooltip-box {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col lg:flex-row bg-slate-50 text-slate-900 overflow-x-hidden">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Mobile Sidebar Backdrop -->
+  <div id="mobile-backdrop" onclick="toggleSidebar(false)" class="fixed inset-0 bg-slate-900/40 z-30 hidden lg:hidden backdrop-blur-xs"></div>
+
+  <!-- ======================================================================= -->
+  <!-- LEFT SIDEBAR NAVIGATION (w-72 Sticky Chrome)                            -->
+  <!-- ======================================================================= -->
+  <aside id="sidebar" class="fixed lg:sticky top-0 left-0 z-40 h-screen w-72 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-200 -translate-x-full lg:translate-x-0 shrink-0">
+    <div class="overflow-y-auto">
+      <!-- Brand Header -->
+      <div class="h-16 px-5 border-b border-slate-200 flex items-center justify-between sticky top-0 bg-white z-10">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-slate-950 text-white flex items-center justify-center font-mono font-semibold text-sm shadow-xs">
+            OS
+          </div>
+          <div>
+            <div class="font-semibold text-sm tracking-tight text-slate-950 flex items-center gap-1.5">
+              Business OS
+              <span class="text-[10px] font-mono font-medium px-1.5 py-0.5 rounded bg-brand-50 text-brand-600 border border-brand-100">UI v1.0</span>
+            </div>
+            <div class="text-[11px] text-slate-500">Modular B2B ERP Kitchen Sink</div>
+          </div>
+        </div>
+        <button onclick="toggleSidebar(false)" class="lg:hidden p-1.5 rounded-md text-slate-500 hover:bg-slate-100" aria-label="Close Menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Navigation Links -->
+      <nav class="p-3 space-y-1" aria-label="Design System Sections">
+        <div class="px-2.5 pt-2 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Design System Core
+        </div>
+        <button onclick="switchSection('all')" data-nav="all" class="nav-btn w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left bg-slate-950 text-white">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <span>Full Kitchen Sink (All)</span>
+          </span>
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-200">54</span>
+        </button>
+
+        <button onclick="switchSection('foundation')" data-nav="foundation" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left text-slate-600 hover:bg-slate-100">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+          <span>1. Foundation &amp; Tokens</span>
+        </button>
+
+        <button onclick="switchSection('forms')" data-nav="forms" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left text-slate-600 hover:bg-slate-100">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+          <span>2. Buttons, Badges &amp; Forms</span>
+        </button>
+
+        <button onclick="switchSection('tables')" data-nav="tables" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left text-slate-600 hover:bg-slate-100">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span>3. Data Tables &amp; Ledgers</span>
+        </button>
+
+        <button onclick="switchSection('overlays')" data-nav="overlays" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left text-slate-600 hover:bg-slate-100">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+          <span>4. Overlays, Modals &amp; Alerts</span>
+        </button>
+
+        <div class="px-2.5 pt-4 pb-1.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+          Modular ERP Suites
+        </div>
+
+        <button onclick="switchSection('erp-widgets')" data-nav="erp-widgets" class="nav-btn w-full flex items-center gap-2.5 px-3 py-2 rounded-lg text-sm font-medium transition-colors text-left text-slate-600 hover:bg-slate-100">
+          <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <span>5. All-Module ERP Widgets</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- Bottom Architecture Principle Card -->
+    <div class="p-4 border-t border-slate-200 bg-slate-50/70">
+      <div class="p-3 rounded-lg bg-white border border-slate-200">
+        <div class="flex items-center justify-between mb-1">
+          <span class="text-xs font-semibold text-slate-900">Design Token Contract</span>
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        </div>
+        <p class="text-[11px] leading-relaxed text-slate-600">
+          Slate-50 canvas, crisp <code class="text-brand-600 font-medium">1px</code> Slate-200 hairlines, Slate-950 authority &amp; Brand-600 actions.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN WORKSPACE                                                          -->
+  <!-- ======================================================================= -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Top Sticky Control Bar -->
+    <header class="sticky top-0 z-20 h-16 bg-white/95 backdrop-blur-xs border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <button onclick="toggleSidebar(true)" class="lg:hidden p-2 -ml-1 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50" aria-label="Open Navigation">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <div class="truncate">
+          <h1 id="header-title" class="text-sm sm:text-base font-semibold text-slate-950 truncate">Business OS — Complete UI Kitchen Sink</h1>
+          <p id="header-subtitle" class="text-xs text-slate-500 hidden sm:block truncate">Unified design system &amp; interactive components across Core, CRM, Inventory, GST Finance &amp; People modules</p>
+        </div>
+      </div>
+
+      <!-- Command Palette Trigger, Tenant Switcher & Token Export -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Command Palette Trigger (Cmd+K) -->
+        <button onclick="openModal('cmd-modal')" class="hidden md:inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-slate-50 hover:bg-slate-100 border border-slate-200 text-xs text-slate-500 transition-colors cursor-pointer">
+          <svg class="w-3.5 h-3.5 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <span>Quick Jump...</span>
+          <kbd class="px-1.5 py-0.5 text-[10px] font-mono font-semibold bg-white border border-slate-200 rounded text-slate-600">⌘K</kbd>
+        </button>
+
+        <!-- Simulated Tenant Context Switcher -->
+        <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-lg px-2.5 py-1.5">
+          <span class="text-[11px] font-medium text-slate-500 hidden xl:inline">Tenant:</span>
+          <select id="global-tenant-select" onchange="changeGlobalTenant(this.value)" aria-label="Simulated Tenant Switcher" class="bg-transparent text-xs font-semibold text-slate-900 focus:outline-none cursor-pointer pr-1 max-w-[160px] sm:max-w-none truncate">
+            <option value="distributor">Apex Pharma Distributors (Wholesale)</option>
+            <option value="agency">PixelCraft Digital LLP (Agency)</option>
+            <option value="clinic">LifeCare Diagnostics (Medical Clinic)</option>
+          </select>
+        </div>
+
+        <!-- Copy Token CSS Button -->
+        <button onclick="copyDesignTokensCSS()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-white text-xs font-medium transition-colors shadow-xs cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+          <span class="hidden sm:inline">Copy Token CSS</span>
+          <span class="sm:hidden">Tokens</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Dynamic Multi-Tenant RLS Context Banner -->
+    <div class="bg-slate-900 text-slate-200 px-4 sm:px-6 py-2 text-xs flex flex-wrap items-center justify-between gap-2 border-b border-slate-800">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="px-1.5 py-0.5 rounded bg-brand-600/20 text-brand-400 border border-brand-500/30 font-mono text-[11px]">SET app.current_tenant</span>
+        <span id="tenant-banner-id" class="font-mono text-slate-300">'org_9f8a2b1c-distributor'</span>
+        <span class="text-slate-600 hidden sm:inline">|</span>
+        <span id="tenant-banner-meta" class="text-slate-400 hidden md:inline">GSTIN: 36AABCA8921M1Z5 • Active Modules: CRM, Inventory, GST Invoicing, WhatsApp Recovery</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="openSlideDrawer('jsonb-preview')" class="text-brand-400 hover:text-brand-300 font-medium underline underline-offset-2 cursor-pointer">
+          Inspect Tenant JSONB →
+        </button>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- KITCHEN SINK VIEWPORT CONTAINER                                       -->
+    <!-- ===================================================================== -->
+    <main class="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto space-y-8">
+
+      <!-- =================================================================== -->
+      <!-- SECTION 1: FOUNDATION, COLOR TOKENS & TYPOGRAPHY                    -->
+      <!-- =================================================================== -->
+      <section id="sec-foundation" class="ks-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-brand-600">01 • Foundation</span>
+            <h2 class="text-lg font-semibold text-slate-950 tracking-tight">Color Tokens, Typography &amp; Surface Hierarchy</h2>
+          </div>
+          <span class="text-xs text-slate-500">Click any color swatch to copy hex &amp; Tailwind token</span>
+        </div>
+
+        <!-- Color Palette Swatches Grid -->
+        <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-slate-950">Core &amp; Semantic Color Tokens</h3>
+            <span class="text-xs font-mono text-slate-500">High-Contrast B2B Light Theme</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+            <!-- Swatch 1 -->
+            <button onclick="copyString('#f8fafc', 'bg-slate-50 (#f8fafc)')" class="group text-left rounded-xl border border-slate-200 overflow-hidden hover:border-slate-400 transition-all cursor-pointer">
+              <div class="h-14 bg-slate-50 border-b border-slate-200 flex items-end p-2">
+                <span class="text-[10px] font-mono text-slate-500">Canvas</span>
+              </div>
+              <div class="p-2.5 bg-white">
+                <div class="text-xs font-semibold text-slate-900">Slate 50</div>
+                <div class="text-[11px] font-mono text-slate-500">#f8fafc</div>
+              </div>
+            </button>
+
+            <!-- Swatch 2 -->
+            <button onclick="copyString('#ffffff', 'bg-white (#ffffff)')" class="group text-left rounded-xl border border-slate-200 overflow-hidden hover:border-slate-400 transition-all cursor-pointer">
+              <div class="h-14 bg-white border-b border-slate-200 flex items-end p-2">
+                <span class="text-[10px] font-mono text-slate-500">Surface</span>
+              </div>
+              <div class="p-2.5 bg-white">
+                <div class="text-xs font-semibold text-slate-900">Pure White</div>
+                <div class="text-[11px] font-mono text-slate-500">#ffffff</div>
+              </div>
+            </button>
+
+            <!-- Swatch 3 -->
+            <button onclick="copyString('#e2e8f0', 'border-slate-200 (#e2e8f0)')" class="group text-left rounded-xl border border-slate-200 overflow-hidden hover:border-slate-400 transition-all cursor-pointer">
+              <div class="h-14 bg-slate-200 border-b border-slate-200 flex items-end p-2">
+                <span class="text-[10px] font-mono text-slate-700">Hairline</span>
+              </div>
+              <div class="p-2.5 bg-white">
+                <div class="text-xs font-semibold text-slate-900">Slate 200</div>
+                <div class="text-[11px] font-mono text-slate-500">#e2e8f0</div>
+              </div>
+            </button>
+
+            <!-- Swatch 4 -->
+            <button onclick="copyString('#020617', 'bg-slate-950 (#020617)')" class="group text-left rounded-xl border border-slate-200 overflow-hidden hover:border-slate-400 transition-all cursor-pointer">
+              <div class="h-14 bg-slate-950 flex items-end p-2">
+                <span class="text-[10px] font-mono text-slate-300">Primary</span>
+              </div>
+              <div class="p-2.5 bg-white">
+                <div class="text-xs font-semibold text-slate-900">Slate 950</div>
+                <div class="text-[11px] font-mono text-slate-500">#020617</div>
+              </div>
+            </button>
+
+            <!-- Swatch 5 -->
+            <button onclick="copyString('#2563eb', 'bg-brand-600 (#2563eb)')" class="group text-left rounded-xl border border-slate-200 overflow-hidden hover:border-slate-400 transition-all cursor-pointer">
+              <div class="h-14 bg-brand-600 flex items-end p-2">
+                <span class="text-[10px] font-mono text-white">Brand</span>
+              </div>
+              <div class="p-2.5 bg-white">
+                <div class="text-xs font-semibold text-slate-900">Brand 600</div>
+                <div class="text-[11px] font-mono text-slate-500">#2563eb</div>
+              </div>
+            </button>
+
+            <!-- Swatch 6 -->
+            <button onclick="copyString('#059669', 'text-emerald-600 (#059669)')" class="group text-left rounded-xl border border-slate-200 overflow-hidden hover:border-slate-400 transition-all cursor-pointer">
+              <div class="h-14 bg-emerald-600 flex items-end p-2">
+                <span class="text-[10px] font-mono text-white">Paid/OK</span>
+              </div>
+              <div class="p-2.5 bg-white">
+                <div class="text-xs font-semibold text-slate-900">Emerald 600</div>
+                <div class="text-[11px] font-mono text-slate-500">#059669</div>
+              </div>
+            </button>
+
+            <!-- Swatch 7 -->
+            <button onclick="copyString('#d97706', 'text-amber-600 (#d97706)')" class="group text-left rounded-xl border border-slate-200 overflow-hidden hover:border-slate-400 transition-all cursor-pointer">
+              <div class="h-14 bg-amber-500 flex items-end p-2">
+                <span class="text-[10px] font-mono text-white">Pending</span>
+              </div>
+              <div class="p-2.5 bg-white">
+                <div class="text-xs font-semibold text-slate-900">Amber 500</div>
+                <div class="text-[11px] font-mono text-slate-500">#f59e0b</div>
+              </div>
+            </button>
+
+            <!-- Swatch 8 -->
+            <button onclick="copyString('#e11d48', 'text-rose-600 (#e11d48)')" class="group text-left rounded-xl border border-slate-200 overflow-hidden hover:border-slate-400 transition-all cursor-pointer">
+              <div class="h-14 bg-rose-600 flex items-end p-2">
+                <span class="text-[10px] font-mono text-white">Overdue</span>
+              </div>
+              <div class="p-2.5 bg-white">
+                <div class="text-xs font-semibold text-slate-900">Rose 600</div>
+                <div class="text-[11px] font-mono text-slate-500">#e11d48</div>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Typography Scale & Code Syntax Preview -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Inter & Tabular Currency Hierarchy -->
+          <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h3 class="text-sm font-semibold text-slate-950">Typography Scale (Inter + Tabular Numerals)</h3>
+              <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">font-sans</span>
+            </div>
+
+            <div class="divide-y divide-slate-100">
+              <div class="py-2.5 flex items-baseline justify-between gap-4">
+                <div>
+                  <div class="text-xl font-bold tracking-tight text-slate-950">Page &amp; KPI Display Heading</div>
+                  <div class="text-[11px] font-mono text-slate-400">text-xl font-bold tracking-tight text-slate-950</div>
+                </div>
+                <span class="text-xl font-bold tabular-nums text-slate-950">₹14,85,000</span>
+              </div>
+
+              <div class="py-2.5 flex items-baseline justify-between gap-4">
+                <div>
+                  <div class="text-base font-semibold text-slate-950">Card &amp; Section Header</div>
+                  <div class="text-[11px] font-mono text-slate-400">text-base font-semibold text-slate-950</div>
+                </div>
+                <span class="text-sm font-semibold tabular-nums text-emerald-600">+18.4% MoM</span>
+              </div>
+
+              <div class="py-2.5 flex items-baseline justify-between gap-4">
+                <div>
+                  <div class="text-sm font-medium text-slate-800">Table Row &amp; Primary Control Text</div>
+                  <div class="text-[11px] font-mono text-slate-400">text-sm font-medium text-slate-800</div>
+                </div>
+                <span class="text-xs font-mono text-slate-600">INV/26-27/0419</span>
+              </div>
+
+              <div class="py-2.5 flex items-baseline justify-between gap-4">
+                <div>
+                  <div class="text-xs text-slate-600">Secondary Helper &amp; Metadata Description</div>
+                  <div class="text-[11px] font-mono text-slate-400">text-xs text-slate-600 leading-relaxed</div>
+                </div>
+                <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">MICRO LABEL</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: JetBrains Mono Technical & SQL Block -->
+          <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs flex flex-col justify-between">
+            <div class="px-4 py-3 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-semibold text-slate-900">JetBrains Mono — SQL &amp; RLS Policy Block</span>
+              </div>
+              <button onclick="copyTextById('ks-sql-sample', 'RLS Policy SQL')" class="px-2.5 py-1 rounded-md bg-white border border-slate-200 hover:bg-slate-100 text-xs font-medium text-slate-700 cursor-pointer">Copy SQL</button>
+            </div>
+            <pre id="ks-sql-sample" class="p-4 text-xs leading-relaxed overflow-x-auto bg-white text-slate-800 flex-1"><span class="sql-cmt">-- Enforce PostgreSQL Row-Level Security (RLS) on every tenant table</span>
+<span class="sql-kw">ALTER TABLE</span> invoices <span class="sql-kw">ENABLE ROW LEVEL SECURITY</span>;
+<span class="sql-kw">ALTER TABLE</span> invoices <span class="sql-kw">FORCE ROW LEVEL SECURITY</span>;
+
+<span class="sql-kw">CREATE POLICY</span> tenant_isolation_invoices <span class="sql-kw">ON</span> invoices
+    <span class="sql-kw">USING</span> (tenant_id = <span class="sql-fn">NULLIF</span>(<span class="sql-fn">current_setting</span>(<span class="sql-str">'app.current_tenant'</span>, <span class="sql-kw">true</span>), <span class="sql-str">''</span>)::<span class="sql-type">UUID</span>)
+    <span class="sql-kw">WITH CHECK</span> (tenant_id = <span class="sql-fn">NULLIF</span>(<span class="sql-fn">current_setting</span>(<span class="sql-str">'app.current_tenant'</span>, <span class="sql-kw">true</span>), <span class="sql-str">''</span>)::<span class="sql-type">UUID</span>);</pre>
+            <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex items-center justify-between text-[11px] text-slate-500">
+              <span>Inline Monospace: <code class="text-brand-600 font-medium">custom_data JSONB</code> • <code class="text-slate-800">36AABCA8921M1Z5</code></span>
+              <span class="font-mono">12px / 1.6 line-height</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 2: BUTTONS, BADGES, CONTROLS & DYNAMIC FORMS                -->
+      <!-- =================================================================== -->
+      <section id="sec-forms" class="ks-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-brand-600">02 • Actions &amp; Inputs</span>
+            <h2 class="text-lg font-semibold text-slate-950 tracking-tight">Buttons, Status Pills, ERP Inputs &amp; Dynamic JSONB Fields</h2>
+          </div>
+          <span class="text-xs text-slate-500">Interactive states, live GSTIN validation &amp; custom field builder</span>
+        </div>
+
+        <!-- Button Matrix & Status Badges -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Button Variants -->
+          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-slate-950">Button Hierarchy &amp; Interactive States</h3>
+              <button onclick="toggleDemoLoading(this)" id="demo-loading-btn" class="px-3 py-1.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors cursor-pointer inline-flex items-center gap-1.5">
+                <span id="demo-loading-spinner" class="hidden w-3.5 h-3.5 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+                <span id="demo-loading-text">Test Async Spinner</span>
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <!-- Primary Dark -->
+              <button onclick="showToast('Primary Action triggered')" class="px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-white text-xs font-semibold transition-colors shadow-xs cursor-pointer">
+                Primary (Slate 950)
+              </button>
+
+              <!-- Brand Action -->
+              <button onclick="showToast('Brand Workflow Action triggered')" class="px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold transition-colors shadow-xs cursor-pointer inline-flex items-center gap-1.5">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+                <span>Create GST Invoice</span>
+              </button>
+
+              <!-- Secondary Outline -->
+              <button onclick="showToast('Secondary Action triggered')" class="px-3.5 py-2 rounded-lg bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 text-xs font-semibold transition-colors cursor-pointer">
+                Secondary Outline
+              </button>
+
+              <!-- Subtle / Muted -->
+              <button onclick="showToast('Subtle Action triggered')" class="px-3.5 py-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-medium transition-colors cursor-pointer">
+                Subtle Fill
+              </button>
+
+              <!-- Destructive -->
+              <button onclick="openModal('confirm-modal')" class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition-colors cursor-pointer">
+                Void / Delete
+              </button>
+
+              <!-- Disabled -->
+              <button disabled class="px-3.5 py-2 rounded-lg bg-slate-100 text-slate-400 border border-slate-200 text-xs font-medium cursor-not-allowed">
+                Disabled State
+              </button>
+            </div>
+
+            <!-- Segmented Control & Icon Buttons -->
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex p-1 rounded-lg bg-slate-100 border border-slate-200">
+                <button onclick="selectSegment(this)" class="seg-btn px-3 py-1 rounded-md text-xs font-semibold bg-white text-slate-950 shadow-2xs cursor-pointer">Monthly</button>
+                <button onclick="selectSegment(this)" class="seg-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer">Quarterly (GSTR-1)</button>
+                <button onclick="selectSegment(this)" class="seg-btn px-3 py-1 rounded-md text-xs font-medium text-slate-600 hover:text-slate-900 cursor-pointer">FY 2026–27</button>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button onclick="showToast('Downloaded GST Invoice PDF')" title="Download PDF" class="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                </button>
+                <button onclick="showToast('Sent payment link on WhatsApp')" title="Share via WhatsApp" class="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-emerald-600 cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                </button>
+                <button onclick="openSlideDrawer('jsonb-preview')" title="Inspect Raw Metadata" class="p-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-600 cursor-pointer">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Status Badges & Semantic Pills -->
+          <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <h3 class="text-sm font-semibold text-slate-950">Badges, Status Pills &amp; Module Tags</h3>
+
+            <div class="space-y-3">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Financial &amp; Ledger Statuses</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Paid (UPI)
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-50 text-brand-700 border border-brand-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>Issued • IRN OK
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700 border border-amber-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>Due in 3 Days
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>Overdue (14d)
+                  </span>
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-700 border border-slate-200">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>Draft
+                  </span>
+                </div>
+              </div>
+
+              <div class="pt-2 border-t border-slate-100">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Architectural &amp; GTM Tags</div>
+                <div class="flex flex-wrap gap-2">
+                  <span class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded bg-brand-600 text-white">WEDGE #1</span>
+                  <span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-brand-50 text-brand-700 border border-brand-200">RLS ENFORCED</span>
+                  <span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-slate-900 text-emerald-300">JSONB GIN</span>
+                  <span class="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-slate-100 text-slate-700 border border-slate-200">HSN 3004</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Comprehensive Form Inputs & Dynamic Custom Field Engine -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Standard & India-ERP Domain Inputs -->
+          <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <h3 class="text-sm font-semibold text-slate-950">ERP Form Primitives &amp; Live Validators</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <!-- Live GSTIN Validator -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-800 mb-1">Customer GSTIN (Live Regex)</label>
+                <input id="gstin-input" type="text" maxlength="15" value="36AABCA8921M1Z5" oninput="validateGSTIN(this.value)" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs uppercase text-slate-900 focus:outline-none focus:bg-white focus:border-brand-600" />
+                <div id="gstin-feedback" class="text-[11px] text-emerald-600 font-medium mt-1">✓ Valid Telangana (36) GSTIN format</div>
+              </div>
+
+              <!-- Indian Currency Input -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-800 mb-1">Taxable Invoice Value (INR)</label>
+                <div class="relative flex items-center">
+                  <span class="absolute left-3 text-xs font-mono font-semibold text-slate-500">₹</span>
+                  <input id="inr-amount-input" type="number" value="125000" oninput="calculateGSTPreview()" class="w-full pl-7 pr-14 py-2 rounded-lg border border-slate-200 bg-slate-50 font-mono text-xs tabular-nums text-slate-900 focus:outline-none focus:bg-white focus:border-brand-600" />
+                  <span id="gst-calc-badge" class="absolute right-2 text-[10px] font-mono px-1.5 py-0.5 rounded bg-brand-50 text-brand-700">+18% GST</span>
+                </div>
+                <div id="gst-total-feedback" class="text-[11px] text-slate-500 font-mono mt-1">Gross Total: ₹1,47,500.00 (14750000 paise)</div>
+              </div>
+
+              <!-- Select Dropdown -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-800 mb-1">Payment Terms &amp; Auto-Recovery</label>
+                <select class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-medium text-slate-900 focus:outline-none focus:border-brand-600">
+                  <option>Net 15 Days + WhatsApp T-3 Drip</option>
+                  <option>Net 30 Days + Razorpay Virtual UPI</option>
+                  <option>Immediate on Delivery (COD / UPI QR)</option>
+                </select>
+              </div>
+
+              <!-- Date Picker Input -->
+              <div>
+                <label class="block text-xs font-semibold text-slate-800 mb-1">Invoice Due Date</label>
+                <input type="date" value="2026-12-15" class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white font-mono text-xs text-slate-900 focus:outline-none focus:border-brand-600" />
+              </div>
+            </div>
+
+            <!-- Toggles & Checkboxes Row -->
+            <div class="pt-3 border-t border-slate-100 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 bg-slate-50/60 cursor-pointer">
+                <div>
+                  <div class="text-xs font-semibold text-slate-900">Auto-Generate E-Invoice IRN</div>
+                  <div class="text-[11px] text-slate-500">Sync with NIC IRP portal on issue</div>
+                </div>
+                <input type="checkbox" checked class="w-4 h-4 accent-brand-600 cursor-pointer" />
+              </label>
+
+              <label class="flex items-center justify-between p-2.5 rounded-lg border border-slate-200 bg-slate-50/60 cursor-pointer">
+                <div>
+                  <div class="text-xs font-semibold text-slate-900">WhatsApp Payment Link</div>
+                  <div class="text-[11px] text-slate-500">Attach Razorpay UPI QR automatically</div>
+                </div>
+                <input type="checkbox" checked class="w-4 h-4 accent-brand-600 cursor-pointer" />
+              </label>
+            </div>
+
+            <!-- Document Dropzone (Cloudflare R2) -->
+            <div onclick="showToast('Simulated file picker: Ready to upload PDF/Receipt to Cloudflare R2')" class="p-4 rounded-xl border border-dashed border-slate-300 hover:border-brand-500 bg-slate-50/50 hover:bg-brand-50/20 transition-colors text-center cursor-pointer">
+              <div class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-white border border-slate-200 text-slate-600 mb-1.5">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/></svg>
+              </div>
+              <div class="text-xs font-semibold text-slate-900">Drop signed Delivery Challan or Expense Receipt</div>
+              <div class="text-[11px] text-slate-500 mt-0.5">Uploads directly to Cloudflare R2 under <code class="text-slate-700">/{tenant_id}/docs/</code> (PDF, PNG, JPG up to 10MB)</div>
+            </div>
+          </div>
+
+          <!-- Live Dynamic Custom Field Builder (JSONB Metadata) -->
+          <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between space-y-4">
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-sm font-semibold text-slate-950">Dynamic Tenant Custom Fields (<span id="ks-tenant-label" class="text-brand-600">Apex Pharma</span>)</h3>
+                  <p class="text-xs text-slate-500">Rendered from <code class="text-slate-700">custom_field_definitions</code> without DB migrations.</p>
+                </div>
+                <span class="text-[11px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">JSONB</span>
+              </div>
+
+              <div id="ks-dynamic-fields-list" class="space-y-2.5">
+                <!-- Populated via JS -->
+              </div>
+
+              <!-- Add Field Inline Bar -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500">+ Inject Custom Attribute</div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <input id="ks-new-field-name" type="text" placeholder="Field Label" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:border-brand-600" />
+                  <input id="ks-new-field-val" type="text" placeholder="Default Value" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs focus:outline-none focus:border-brand-600" />
+                  <button onclick="addKsCustomField()" class="px-3 py-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">
+                    Add to Schema
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live JSONB Output Box -->
+            <div class="rounded-xl bg-slate-950 text-emerald-300 p-3.5 font-mono text-xs overflow-x-auto">
+              <div class="flex items-center justify-between text-[11px] text-slate-400 pb-1.5 mb-1.5 border-b border-slate-800">
+                <span>invoices.custom_data (GIN Indexed)</span>
+                <button onclick="copyTextById('ks-live-jsonb', 'JSONB Payload')" class="text-slate-300 hover:text-white cursor-pointer">Copy</button>
+              </div>
+              <pre id="ks-live-jsonb" class="leading-relaxed whitespace-pre-wrap"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 3: DATA TABLES, KPI METRICS & FINANCIAL LEDGERS             -->
+      <!-- =================================================================== -->
+      <section id="sec-tables" class="ks-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-brand-600">03 • Data Display</span>
+            <h2 class="text-lg font-semibold text-slate-950 tracking-tight">KPI Metric Cards &amp; Interactive GST Invoice Ledger Table</h2>
+          </div>
+          <span class="text-xs text-slate-500">Filter, search, sort, bulk-select &amp; inspect row JSONB</span>
+        </div>
+
+        <!-- 4 KPI Metric Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-medium text-slate-500">Total Receivables (MTD)</span>
+              <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">+14.2%</span>
+            </div>
+            <div class="text-xl font-bold tabular-nums text-slate-950">₹28,45,900</div>
+            <div class="text-[11px] text-slate-500 mt-1">Across 42 active B2B GST invoices</div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-medium text-slate-500">Collected via UPI Auto-Sync</span>
+              <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-brand-50 text-brand-700 font-semibold">68% Share</span>
+            </div>
+            <div class="text-xl font-bold tabular-nums text-slate-950">₹19,35,200</div>
+            <div class="text-[11px] text-slate-500 mt-1">Zero manual bank reconciliation</div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-medium text-slate-500">Overdue (&gt; Net 15)</span>
+              <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-rose-50 text-rose-700 font-semibold">5 Clients</span>
+            </div>
+            <div class="text-xl font-bold tabular-nums text-rose-600">₹3,12,450</div>
+            <div class="text-[11px] text-slate-500 mt-1">WhatsApp recovery drip active</div>
+          </div>
+
+          <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-xs font-medium text-slate-500">Avg. Collection Cycle (DSO)</span>
+              <span class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">-9 Days</span>
+            </div>
+            <div class="text-xl font-bold tabular-nums text-slate-950">11.4 Days</div>
+            <div class="text-[11px] text-slate-500 mt-1">Down from 20.5 days pre-automation</div>
+          </div>
+        </div>
+
+        <!-- Full Interactive ERP Data Table -->
+        <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-2xs">
+          <!-- Table Toolbar -->
+          <div class="p-4 border-b border-slate-200 flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <!-- Status Filter Tabs -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="filterInvoiceTable('all')" data-inv-filter="all" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-950 text-white cursor-pointer">All (6)</button>
+              <button onclick="filterInvoiceTable('paid')" data-inv-filter="paid" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Paid</button>
+              <button onclick="filterInvoiceTable('issued')" data-inv-filter="issued" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Issued</button>
+              <button onclick="filterInvoiceTable('overdue')" data-inv-filter="overdue" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Overdue</button>
+              <button onclick="filterInvoiceTable('empty')" data-inv-filter="empty" class="inv-filter-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer">Preview Empty State</button>
+            </div>
+
+            <!-- Search Input -->
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1 sm:w-64">
+                <svg class="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <input id="invoice-search-input" type="text" placeholder="Search invoice #, client, GSTIN..." oninput="renderInvoiceTable()" class="w-full pl-8 pr-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 text-xs focus:outline-none focus:bg-white focus:border-brand-600" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Bulk Action Bar (Shown when rows checked) -->
+          <div id="table-bulk-bar" class="hidden px-4 py-2.5 bg-brand-50 border-b border-brand-200 flex items-center justify-between gap-2 text-xs">
+            <span id="bulk-selected-count" class="font-semibold text-brand-700">0 invoices selected</span>
+            <div class="flex items-center gap-2">
+              <button onclick="showToast('Queued WhatsApp payment reminders for selected invoices')" class="px-2.5 py-1 rounded-md bg-brand-600 hover:bg-brand-700 text-white font-semibold cursor-pointer">
+                Send WhatsApp Reminder
+              </button>
+              <button onclick="showToast('Exported selected invoices to GSTR-1 JSON')" class="px-2.5 py-1 rounded-md bg-white border border-brand-200 text-brand-700 font-semibold cursor-pointer">
+                Export GSTR-1
+              </button>
+            </div>
+          </div>
+
+          <!-- Responsive Table Wrapper -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
+                  <th class="py-3 px-4 w-10">
+                    <input id="select-all-invoices" type="checkbox" onchange="toggleAllInvoices(this.checked)" class="w-3.5 h-3.5 accent-brand-600 cursor-pointer" />
+                  </th>
+                  <th class="py-3 px-4">Invoice #</th>
+                  <th class="py-3 px-4">Customer &amp; GSTIN</th>
+                  <th class="py-3 px-4">Custom JSONB Tag</th>
+                  <th class="py-3 px-4">Status</th>
+                  <th class="py-3 px-4 text-right">Amount (INR)</th>
+                  <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="invoice-table-body" class="divide-y divide-slate-100 text-xs">
+                <!-- Populated via JS -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Table Footer Pagination -->
+          <div class="px-4 py-3 bg-slate-50/60 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+            <span id="table-pagination-info">Showing 1–6 of 6 tenant-isolated records (RLS Active)</span>
+            <div class="flex items-center gap-1.5">
+              <button disabled class="px-2.5 py-1 rounded border border-slate-200 bg-white text-slate-400 cursor-not-allowed">Previous</button>
+              <button class="px-2.5 py-1 rounded border border-slate-950 bg-slate-950 text-white font-semibold">1</button>
+              <button onclick="showToast('Page 2 loaded')" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer">2</button>
+              <button onclick="showToast('Next page loaded')" class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer">Next</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 4: OVERLAYS, MODALS, ALERTS & PROGRESS FEEDBACK             -->
+      <!-- =================================================================== -->
+      <section id="sec-overlays" class="ks-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-brand-600">04 • Feedback &amp; Overlays</span>
+            <h2 class="text-lg font-semibold text-slate-950 tracking-tight">Modals, Slide-Over Drawers, Alerts, Steppers &amp; Skeletons</h2>
+          </div>
+          <span class="text-xs text-slate-500">Zero native browser alert() calls — custom non-blocking UI</span>
+        </div>
+
+        <!-- Interactive Overlay Triggers & Inline Callout Banners -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Left: Modal, Drawer & Toast Triggers -->
+          <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <h3 class="text-sm font-semibold text-slate-950">Interactive Overlays &amp; Toast Triggers</h3>
+            <p class="text-xs text-slate-500">Click any button below to test modals, slide-over drawers, command palette, and toast feedback.</p>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button onclick="openModal('irn-modal')" class="px-3 py-2.5 rounded-lg bg-slate-950 hover:bg-slate-800 text-white text-xs font-semibold text-left flex items-center justify-between cursor-pointer">
+                <span>Generate E-Invoice Modal</span>
+                <span>↗</span>
+              </button>
+
+              <button onclick="openSlideDrawer('jsonb-preview')" class="px-3 py-2.5 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold text-left flex items-center justify-between cursor-pointer">
+                <span>Slide-Over Inspector</span>
+                <span>→</span>
+              </button>
+
+              <button onclick="openModal('cmd-modal')" class="px-3 py-2.5 rounded-lg bg-white hover:bg-slate-50 border border-slate-200 text-slate-800 text-xs font-semibold text-left flex items-center justify-between cursor-pointer">
+                <span>Command Palette (⌘K)</span>
+                <kbd class="font-mono text-[10px] bg-slate-100 px-1.5 py-0.5 rounded">⌘K</kbd>
+              </button>
+
+              <button onclick="openModal('confirm-modal')" class="px-3 py-2.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold text-left flex items-center justify-between cursor-pointer">
+                <span>Destructive Confirm</span>
+                <span>!</span>
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-slate-100 space-y-2">
+              <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Toast Notification Variants</div>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="showToast('Invoice APX/26-27/0419 marked Paid via Razorpay UPI', 'success')" class="px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-medium cursor-pointer">Success Toast</button>
+                <button onclick="showToast('WhatsApp template queued in Redis worker', 'info')" class="px-2.5 py-1 rounded-md bg-brand-50 text-brand-700 border border-brand-200 text-xs font-medium cursor-pointer">Info Toast</button>
+                <button onclick="showToast('Batch BCH-904X expires in 45 days', 'warning')" class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-700 border border-amber-200 text-xs font-medium cursor-pointer">Warning Toast</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Inline Callout Banners & Tooltips -->
+          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-slate-950">Contextual Alert Banners &amp; Tooltips</h3>
+              <div class="has-tooltip inline-block">
+                <span class="text-xs font-medium text-brand-600 underline decoration-dotted cursor-help">Hover for RLS Tooltip</span>
+                <div class="tooltip-box absolute right-0 bottom-full mb-2 w-64 p-2.5 rounded-lg bg-slate-950 text-white text-[11px] shadow-lg z-20 pointer-events-none">
+                  PostgreSQL enforces <code class="text-brand-400">tenant_id = current_setting('app.current_tenant')</code> on every query.
+                </div>
+              </div>
+            </div>
+
+            <!-- Info Callout -->
+            <div class="p-3.5 rounded-xl bg-brand-50/70 border border-brand-200 flex items-start gap-3">
+              <svg class="w-4 h-4 text-brand-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div class="text-xs">
+                <div class="font-semibold text-slate-950">Row-Level Security (RLS) Isolation Active</div>
+                <p class="text-slate-600 mt-0.5">All queries in this workspace are scoped to <code class="font-mono text-brand-700">org_9f8a2b1c-distributor</code> inside a single PostgreSQL 16 transaction.</p>
+              </div>
+            </div>
+
+            <!-- Warning Callout -->
+            <div class="p-3.5 rounded-xl bg-amber-50/80 border border-amber-200 flex items-start gap-3">
+              <svg class="w-4 h-4 text-amber-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              <div class="text-xs">
+                <div class="font-semibold text-amber-950">E-Way Bill Required for Consignments &gt; ₹50,000</div>
+                <p class="text-amber-800 mt-0.5">Invoice <span class="font-mono font-semibold">APX/26-27/0419</span> exceeds ₹50,000 inter-district threshold. Generate Part-B transporter details before dispatch.</p>
+              </div>
+            </div>
+
+            <!-- Success Callout -->
+            <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-200 flex items-start gap-3">
+              <svg class="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <div class="text-xs">
+                <div class="font-semibold text-emerald-950">Razorpay Virtual UPI Webhook Reconciled</div>
+                <p class="text-emerald-800 mt-0.5">UTR <span class="font-mono font-semibold">433289104412</span> matched automatically and WhatsApp receipt was delivered in 1.4s.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stepper Progress Checklist & Skeleton Loading State -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Interactive Milestone Progress Bar -->
+          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-sm font-semibold text-slate-950">Interactive Onboarding &amp; MVP Progress Stepper</h3>
+                <p class="text-xs text-slate-500">Click items to update completion bar dynamically.</p>
+              </div>
+              <span id="ks-stepper-label" class="text-xs font-mono font-semibold text-brand-600">2 / 4 (50%)</span>
+            </div>
+
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+              <div id="ks-stepper-bar" class="h-full bg-brand-600 transition-all duration-300" style="width: 50%"></div>
+            </div>
+
+            <div id="ks-stepper-items" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+
+          <!-- Skeleton Loader Preview -->
+          <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-3">
+            <div class="flex items-center justify-between">
+              <h3 class="text-sm font-semibold text-slate-950">Async Skeleton Loading State</h3>
+              <span class="text-[11px] font-mono text-slate-400">animate-pulse</span>
+            </div>
+            <p class="text-xs text-slate-500">Used while lazy-loading ERP domain bundles or querying heavy GSTR reports.</p>
+            <div class="p-4 rounded-xl border border-slate-200 bg-slate-50/50 space-y-3 animate-pulse">
+              <div class="flex items-center justify-between">
+                <div class="h-3.5 bg-slate-200 rounded w-1/3"></div>
+                <div class="h-5 bg-slate-200 rounded-full w-16"></div>
+              </div>
+              <div class="h-6 bg-slate-200 rounded w-1/2"></div>
+              <div class="space-y-2 pt-2">
+                <div class="h-2.5 bg-slate-200 rounded w-full"></div>
+                <div class="h-2.5 bg-slate-200 rounded w-5/6"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- SECTION 5: ALL-MODULE ERP DOMAIN WIDGETS                            -->
+      <!-- =================================================================== -->
+      <section id="sec-erp-widgets" class="ks-section space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-slate-200 pb-3">
+          <div>
+            <span class="text-[11px] font-mono font-semibold uppercase tracking-wider text-brand-600">05 • Modular ERP Suite</span>
+            <h2 class="text-lg font-semibold text-slate-950 tracking-tight">Domain Widgets Across Core, CRM, Inventory, People &amp; Workflows</h2>
+          </div>
+          <span class="text-xs text-slate-500">Unified look &amp; feel across every pluggable vertical module</span>
+        </div>
+
+        <!-- Row 1: CRM Kanban Deal Pipeline + Inventory Batch & Stock Widget -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- CRM / Front Office Kanban Pipeline Cards -->
+          <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-mono font-semibold text-brand-600">MODULE • CRM &amp; FRONT OFFICE</span>
+                <h3 class="text-sm font-semibold text-slate-950">B2B Deal Pipeline &amp; Lead Capture</h3>
+              </div>
+              <button onclick="showToast('Converted Quote QT-882 to GST Invoice')" class="px-2.5 py-1 rounded-lg bg-slate-950 text-white text-xs font-medium cursor-pointer">+ New Deal</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <!-- Column 1 -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+                  <span>Qualified (IndiaMART)</span>
+                  <span class="font-mono text-[11px] bg-white px-1.5 py-0.5 rounded border border-slate-200">2</span>
+                </div>
+                <div class="p-3 rounded-lg bg-white border border-slate-200 shadow-2xs space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-brand-50 text-brand-700">WhatsApp Lead</span>
+                    <span class="text-xs font-bold tabular-nums text-slate-950">₹4,50,000</span>
+                  </div>
+                  <div class="text-xs font-semibold text-slate-900">MedPlus Regional Stockist</div>
+                  <div class="text-[11px] text-slate-500">120 Cartons • Hyderabad Hub</div>
+                </div>
+              </div>
+
+              <!-- Column 2 -->
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-700">
+                  <span>Quote Sent (GST)</span>
+                  <span class="font-mono text-[11px] bg-white px-1.5 py-0.5 rounded border border-slate-200">1</span>
+                </div>
+                <div class="p-3 rounded-lg bg-white border-2 border-brand-600/60 shadow-2xs space-y-1.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700">Opened 4m ago</span>
+                    <span class="text-xs font-bold tabular-nums text-slate-950">₹8,20,000</span>
+                  </div>
+                  <div class="text-xs font-semibold text-slate-900">Apollo Clinics Supply</div>
+                  <div class="text-[11px] text-slate-500">Annual Diagnostics Contract</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Operations & Inventory Batch Ledger Widget -->
+          <div class="lg:col-span-6 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-mono font-semibold text-brand-600">MODULE • OPERATIONS &amp; INVENTORY</span>
+                <h3 class="text-sm font-semibold text-slate-950">Warehouse Batch &amp; Reorder Guardrails</h3>
+              </div>
+              <span class="text-xs font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-700">WH-HYD-01</span>
+            </div>
+
+            <div class="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
+              <div class="p-3 bg-white flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold text-slate-950">Amoxicillin 500mg Strips (Box of 100)</div>
+                  <div class="text-[11px] font-mono text-slate-500">SKU: MED-401 • Batch: BCH-904X • Exp: 08/2027</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-bold tabular-nums text-emerald-600">1,420 Boxes</div>
+                  <div class="text-[10px] text-slate-400">Healthy Stock</div>
+                </div>
+              </div>
+
+              <div class="p-3 bg-amber-50/40 flex items-center justify-between gap-2">
+                <div>
+                  <div class="text-xs font-semibold text-slate-950">Insulin Glargine 100IU Cartridges (Cold Chain)</div>
+                  <div class="text-[11px] font-mono text-slate-500">SKU: CLD-109 • Batch: BCH-221A • 2°C–8°C</div>
+                </div>
+                <div class="text-right">
+                  <div class="text-xs font-bold tabular-nums text-amber-600">38 Units (Low)</div>
+                  <button onclick="showToast('Draft Purchase Order created for Cold Chain Supplier')" class="text-[10px] font-semibold text-brand-600 underline cursor-pointer">Auto-PO →</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Row 2: People & Field Geo-Attendance + Workflow Node & Immutable Audit Stream -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- People & HR Field Geo-Attendance Card -->
+          <div class="lg:col-span-5 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-mono font-semibold text-brand-600">MODULE • PEOPLE &amp; FIELD OPS</span>
+                <h3 class="text-sm font-semibold text-slate-950">GPS Check-In &amp; WhatsApp Expense Approval</h3>
+              </div>
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-3">
+              <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-full bg-slate-900 text-white text-xs font-semibold flex items-center justify-center">RK</div>
+                  <div>
+                    <div class="text-xs font-semibold text-slate-950">Rohan Kulkarni (Field Sales)</div>
+                    <div class="text-[11px] text-slate-500">Punched in at 09:42 AM • Banjara Hills, Hyd</div>
+                  </div>
+                </div>
+                <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">GPS OK</span>
+              </div>
+
+              <div class="pt-2.5 border-t border-slate-200 flex items-center justify-between gap-2">
+                <div class="text-xs">
+                  <span class="text-slate-500">Fuel &amp; Client Visit Claim:</span>
+                  <span class="font-mono font-bold tabular-nums text-slate-950 ml-1">₹1,840</span>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="showToast('Expense claim ₹1,840 approved & synced to Payroll')" class="px-2.5 py-1 rounded-md bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-semibold cursor-pointer">Approve</button>
+                  <button onclick="showToast('Claim flagged for receipt review')" class="px-2.5 py-1 rounded-md bg-white border border-slate-200 text-slate-700 text-[11px] font-medium cursor-pointer">Reject</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Engine: Workflow Automation Node + Immutable Audit Trail -->
+          <div class="lg:col-span-7 bg-white rounded-xl border border-slate-200 p-5 shadow-2xs space-y-4">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[11px] font-mono font-semibold text-brand-600">MODULE • CORE AUTOMATION &amp; AUDIT</span>
+                <h3 class="text-sm font-semibold text-slate-950">Immutable Audit Log Stream (Before / After JSON Diff)</h3>
+              </div>
+              <span class="text-[11px] font-mono text-slate-400">Append-Only</span>
+            </div>
+
+            <div class="space-y-2.5">
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex items-start gap-2.5">
+                  <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-mono text-[10px] font-semibold mt-0.5">UPDATE</span>
+                  <div>
+                    <div class="font-semibold text-slate-900">Invoice <span class="font-mono">APX/26-27/0419</span> transitioned to <span class="text-emerald-700">PAID</span></div>
+                    <div class="text-[11px] font-mono text-slate-500 mt-0.5">diff: {"status": "issued" → "paid", "utr": "433289104412"}</div>
+                  </div>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400 shrink-0">2 mins ago</span>
+              </div>
+
+              <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/60 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+                <div class="flex items-start gap-2.5">
+                  <span class="px-1.5 py-0.5 rounded bg-brand-100 text-brand-800 font-mono text-[10px] font-semibold mt-0.5">EVENT</span>
+                  <div>
+                    <div class="font-semibold text-slate-900">Workflow Rule <span class="font-mono">gst_payment_reminder_v2</span> executed</div>
+                    <div class="text-[11px] font-mono text-slate-500 mt-0.5">actor: system_worker • target: +91-98490-XXXXX</div>
+                  </div>
+                </div>
+                <span class="text-[11px] font-mono text-slate-400 shrink-0">14 mins ago</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- OVERLAY 1: SLIDE-OVER DETAIL & JSONB INSPECTOR DRAWER                   -->
+  <!-- ======================================================================= -->
+  <div id="slide-drawer-backdrop" onclick="closeSlideDrawer()" class="fixed inset-0 bg-slate-900/40 z-40 hidden backdrop-blur-xs"></div>
+  <aside id="slide-drawer" class="fixed top-0 right-0 z-50 h-screen w-full max-w-md bg-white border-l border-slate-200 shadow-2xl transform translate-x-full transition-transform duration-200 flex flex-col justify-between">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-brand-600">RLS Row Inspector</span>
+        <h3 id="drawer-title" class="text-sm font-semibold text-slate-950">Tenant Metadata &amp; JSONB Payload</h3>
+      </div>
+      <button onclick="closeSlideDrawer()" class="p-1.5 rounded-lg text-slate-500 hover:bg-slate-100 cursor-pointer" aria-label="Close Drawer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="drawer-body" class="p-5 overflow-y-auto flex-1 space-y-4 text-xs">
+      <!-- Populated dynamically -->
+    </div>
+
+    <div class="p-4 border-t border-slate-200 bg-slate-50 flex items-center justify-end gap-2">
+      <button onclick="closeSlideDrawer()" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-700 cursor-pointer">Close</button>
+      <button onclick="copyDrawerPayload()" class="px-3.5 py-2 rounded-lg bg-slate-950 hover:bg-slate-800 text-white text-xs font-semibold cursor-pointer">Copy JSON Row</button>
+    </div>
+  </aside>
+
+  <!-- ======================================================================= -->
+  <!-- OVERLAY 2: MODALS (E-Invoice IRN, Destructive Confirm, Command Palette) -->
+  <!-- ======================================================================= -->
+  <div id="modal-backdrop" onclick="closeAllModals()" class="fixed inset-0 bg-slate-900/50 z-40 hidden backdrop-blur-xs"></div>
+
+  <!-- Modal A: Generate GST E-Invoice IRN -->
+  <div id="irn-modal" class="app-modal fixed inset-0 z-50 hidden flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden pointer-events-auto">
+      <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-sm font-semibold text-slate-950">Generate GST E-Invoice IRN &amp; QR</h3>
+        <button onclick="closeAllModals()" class="text-slate-400 hover:text-slate-600 cursor-pointer">✕</button>
+      </div>
+      <div class="p-5 space-y-3 text-xs">
+        <p class="text-slate-600 leading-relaxed">
+          This will submit invoice <span class="font-mono font-semibold text-slate-900">APX/26-27/0419</span> to the NIC Invoice Registration Portal (IRP) via GSP API and lock core tax fields.
+        </p>
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 font-mono text-[11px] space-y-1 text-slate-700">
+          <div>Supplier GSTIN: 36AABCA8921M1Z5</div>
+          <div>Recipient GSTIN: 29AAJFP4412K1Z8</div>
+          <div>Total Invoice Value: ₹1,48,500.00</div>
+        </div>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button onclick="closeAllModals()" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer">Cancel</button>
+        <button onclick="closeAllModals(); showToast('IRN 9f8a2b1c8841e09a... generated & QR embedded in PDF!')" class="px-3.5 py-2 rounded-lg bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold cursor-pointer">Sign &amp; Generate IRN</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal B: Destructive Confirmation -->
+  <div id="confirm-modal" class="app-modal fixed inset-0 z-50 hidden flex items-center justify-center p-4 pointer-events-none">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-sm w-full overflow-hidden pointer-events-auto">
+      <div class="p-5 space-y-2.5">
+        <div class="w-9 h-9 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center font-bold">!</div>
+        <h3 class="text-sm font-semibold text-slate-950">Void Draft Invoice?</h3>
+        <p class="text-xs text-slate-600 leading-relaxed">
+          This action marks the draft as void and writes an immutable entry to <code class="text-slate-800">audit_logs</code>. Issued GST invoices require a Credit Note instead.
+        </p>
+      </div>
+      <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2">
+        <button onclick="closeAllModals()" class="px-3.5 py-2 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-700 cursor-pointer">Keep Draft</button>
+        <button onclick="closeAllModals(); showToast('Draft voided & logged in audit trail')" class="px-3.5 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">Confirm Void</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal C: Command Palette (Cmd+K) -->
+  <div id="cmd-modal" class="app-modal fixed inset-0 z-50 hidden flex items-start justify-center pt-20 p-4 pointer-events-none">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-lg w-full overflow-hidden pointer-events-auto">
+      <div class="px-4 py-3 border-b border-slate-200 flex items-center gap-2.5">
+        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="cmd-search-input" type="text" placeholder="Jump to component, module, or switch tenant..." oninput="filterCommandPalette(this.value)" class="w-full text-xs text-slate-900 focus:outline-none" />
+        <button onclick="closeAllModals()" class="text-[11px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-500 cursor-pointer">ESC</button>
+      </div>
+      <div id="cmd-results-list" class="p-2 max-h-72 overflow-y-auto divide-y divide-slate-100 text-xs">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                            -->
+  <!-- ======================================================================= -->
+  <script>
+    // -------------------------------------------------------------------------
+    // 1. MULTI-TENANT PRESETS & SAMPLE DATA
+    // -------------------------------------------------------------------------
+    const TENANTS = {
+      distributor: {
+        id: 'org_9f8a2b1c-distributor',
+        name: 'Apex Pharma Distributors',
+        gstin: '36AABCA8921M1Z5',
+        modules: 'CRM, Inventory, GST Invoicing, WhatsApp Recovery',
+        customFields: [
+          { key: 'drug_license_no', label: 'Buyer Drug License No.', value: 'TS-HYD-20B-11492' },
+          { key: 'batch_code', label: 'Primary Batch Code', value: 'BCH-904X' },
+          { key: 'eway_bill_no', label: 'GST E-Way Bill #', value: '141008942119' }
+        ]
+      },
+      agency: {
+        id: 'org_3c7d1e9a-agency',
+        name: 'PixelCraft Digital LLP',
+        gstin: '29AAJFP4412K1Z8',
+        modules: 'CRM, Projects, Time Tracking, Retainer Invoicing',
+        customFields: [
+          { key: 'client_po_number', label: 'Client Purchase Order #', value: 'PO-2026-FINTECH-88' },
+          { key: 'retainer_sprint', label: 'Billing Month / Sprint', value: 'November 2026' },
+          { key: 'tds_194j_rate', label: 'TDS Section 194J (%)', value: '10%' }
+        ]
+      },
+      clinic: {
+        id: 'org_7a1b5f0e-clinic',
+        name: 'LifeCare Diagnostics',
+        gstin: '36AAACL7719R1Z1',
+        modules: 'Appointments, Patient CRM, Lab Inventory, Billing',
+        customFields: [
+          { key: 'patient_uhid', label: 'Patient UHID Code', value: 'UHID-2026-77412' },
+          { key: 'referring_doctor', label: 'Referring Physician', value: 'Dr. Ananya Rao (MD)' },
+          { key: 'tpa_insurer', label: 'Corporate TPA / Insurer', value: 'MediAssist Cashless' }
+        ]
+      }
+    };
+
+    const INVOICES_DATA = [
+      { id: 'inv_01', number: 'APX/26-27/0419', client: 'MedPlus Regional Stockist', gstin: '36AABCM4190Q1Z2', tag: 'Batch: BCH-904X', status: 'paid', amount: 148500, selected: false, jsonb: { drug_license_no: 'TS-HYD-20B-11492', batch: 'BCH-904X', upi_utr: '433289104412' } },
+      { id: 'inv_02', number: 'APX/26-27/0420', client: 'Apollo Clinics Supply', gstin: '36AAACA9912L1Z9', tag: 'Cold Chain 2°C–8°C', status: 'issued', amount: 312000, selected: true, jsonb: { cold_storage: true, eway_bill: '141008942119', irn_status: 'SIGNED' } },
+      { id: 'inv_03', number: 'APX/26-27/0415', client: 'Sri Sai Pharma Agencies', gstin: '37AAJFS7123M1Z4', tag: 'WhatsApp Drip #2', status: 'overdue', amount: 89450, selected: false, jsonb: { overdue_days: 14, whatsapp_reminders_sent: 2, credit_hold: true } },
+      { id: 'inv_04', number: 'APX/26-27/0421', client: 'Carewell Hospital Stores', gstin: '36AAACC3310P1Z7', tag: 'Net 30 Institutional', status: 'issued', amount: 540200, selected: false, jsonb: { po_ref: 'CWH-PO-991', department: 'Surgical ICU' } },
+      { id: 'inv_05', number: 'APX/26-27/0411', client: 'Vijaya Diagnostics Hub', gstin: '36AAACV8821R1Z3', tag: 'Auto-UPI Matched', status: 'paid', amount: 215000, selected: false, jsonb: { razorpay_va: 'rzp_va_vijaya88', settled: true } },
+      { id: 'inv_06', number: 'APX/26-27/0412', client: 'Deccan Medical Mart', gstin: '36AAJFD5520K1Z1', tag: 'Overdue > 15d', status: 'overdue', amount: 64800, selected: false, jsonb: { overdue_days: 19, sales_rep: 'Rohan Kulkarni' } }
+    ];
+
+    const STEPPER_ITEMS = [
+      { title: 'PostgreSQL RLS Policies Enabled', desc: 'Tenant isolation active', done: true },
+      { title: 'Custom JSONB Schema Configured', desc: '3 vertical fields active', done: true },
+      { title: 'Razorpay Virtual UPI Linked', desc: 'Webhook endpoint verified', done: false },
+      { title: 'WhatsApp Recovery Templates Approved', desc: 'Meta Cloud API utility tier', done: false }
+    ];
+
+    const CMD_ITEMS = [
+      { label: '01. Foundation: Color Tokens & Typography', action: () => switchSection('foundation'), tag: 'Section' },
+      { label: '02. Buttons, Badges & Live GSTIN Validator', action: () => switchSection('forms'), tag: 'Section' },
+      { label: '03. Interactive GST Invoice Ledger Table', action: () => switchSection('tables'), tag: 'Section' },
+      { label: '04. Overlays, Modals & Alert Banners', action: () => switchSection('overlays'), tag: 'Section' },
+      { label: '05. Modular ERP Widgets (CRM, Inventory, HR)', action: () => switchSection('erp-widgets'), tag: 'Section' },
+      { label: 'Switch Tenant → Apex Pharma Distributors', action: () => changeGlobalTenant('distributor'), tag: 'Tenant RLS' },
+      { label: 'Switch Tenant → PixelCraft Digital LLP', action: () => changeGlobalTenant('agency'), tag: 'Tenant RLS' },
+      { label: 'Switch Tenant → LifeCare Diagnostics', action: () => changeGlobalTenant('clinic'), tag: 'Tenant RLS' },
+      { label: 'Open E-Invoice IRN Generator Modal', action: () => openModal('irn-modal'), tag: 'Action' }
+    ];
+
+    let activeTenant = 'distributor';
+    let invoiceFilter = 'all';
+    let currentDrawerJson = '';
+
+    // -------------------------------------------------------------------------
+    // 2. NAVIGATION & SIDEBAR
+    // -------------------------------------------------------------------------
+    function switchSection(sectionKey) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.getAttribute('data-nav') === sectionKey;
+        btn.classList.toggle('bg-slate-950', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('text-slate-600', !active);
+        btn.classList.toggle('hover:bg-slate-100', !active);
+      });
+
+      const sections = document.querySelectorAll('.ks-section');
+      if (sectionKey === 'all') {
+        sections.forEach(s => s.classList.remove('hidden'));
+      } else {
+        sections.forEach(s => {
+          s.classList.toggle('hidden', s.id !== 'sec-' + sectionKey);
+        });
+      }
+      toggleSidebar(false);
+    }
+
+    function toggleSidebar(open) {
+      const sidebar = document.getElementById('sidebar');
+      const backdrop = document.getElementById('mobile-backdrop');
+      if (open) {
+        sidebar.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    // -------------------------------------------------------------------------
+    // 3. TENANT CONTEXT & DYNAMIC JSONB BUILDER
+    // -------------------------------------------------------------------------
+    function changeGlobalTenant(key) {
+      activeTenant = key;
+      const t = TENANTS[key];
+      document.getElementById('global-tenant-select').value = key;
+      document.getElementById('tenant-banner-id').textContent = `'${t.id}'`;
+      document.getElementById('tenant-banner-meta').textContent = `GSTIN: ${t.gstin} • Active Modules: ${t.modules}`;
+      document.getElementById('ks-tenant-label').textContent = t.name;
+      renderKsDynamicFields();
+      showToast(`RLS Context switched → ${t.name}`);
+    }
+
+    function renderKsDynamicFields() {
+      const t = TENANTS[activeTenant];
+      const container = document.getElementById('ks-dynamic-fields-list');
+      container.innerHTML = t.customFields.map((f, idx) => `
+        <div class="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-lg border border-slate-200">
+          <div class="w-1/2 min-w-0">
+            <div class="text-xs font-medium text-slate-900 truncate">${f.label}</div>
+            <div class="text-[10px] font-mono text-slate-400 truncate">${f.key}</div>
+          </div>
+          <input type="text" value="${f.value}" oninput="updateKsField(${idx}, this.value)" class="w-1/2 px-2.5 py-1 rounded bg-white border border-slate-200 font-mono text-xs text-slate-800 focus:outline-none focus:border-brand-600" />
+        </div>
+      `).join('');
+      updateKsJsonbPreview();
+    }
+
+    function updateKsField(idx, val) {
+      TENANTS[activeTenant].customFields[idx].value = val;
+      updateKsJsonbPreview();
+    }
+
+    function addKsCustomField() {
+      const nameEl = document.getElementById('ks-new-field-name');
+      const valEl = document.getElementById('ks-new-field-val');
+      const label = nameEl.value.trim();
+      if (!label) {
+        showToast('Enter a custom field label first', 'warning');
+        return;
+      }
+      const key = label.toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+      const value = valEl.value.trim() || 'Configured';
+      TENANTS[activeTenant].customFields.push({ key, label, value });
+      nameEl.value = '';
+      valEl.value = '';
+      renderKsDynamicFields();
+      showToast(`Added "${key}" to tenant JSONB schema`, 'success');
+    }
+
+    function updateKsJsonbPreview() {
+      const t = TENANTS[activeTenant];
+      const obj = {};
+      t.customFields.forEach(f => { obj[f.key] = f.value; });
+      document.getElementById('ks-live-jsonb').textContent = JSON.stringify(obj, null, 2);
+    }
+
+    // -------------------------------------------------------------------------
+    // 4. FORM VALIDATORS & BUTTON INTERACTIONS
+    // -------------------------------------------------------------------------
+    function validateGSTIN(val) {
+      const clean = val.toUpperCase().trim();
+      const regex = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/;
+      const fb = document.getElementById('gstin-feedback');
+      if (regex.test(clean)) {
+        fb.className = 'text-[11px] text-emerald-600 font-medium mt-1';
+        fb.textContent = `✓ Valid State (${clean.slice(0, 2)}) 15-char GSTIN checksum format`;
+      } else {
+        fb.className = 'text-[11px] text-rose-600 font-medium mt-1';
+        fb.textContent = `✕ Invalid GSTIN (${clean.length}/15 chars) — Expected e.g. 36AABCA8921M1Z5`;
+      }
+    }
+
+    function calculateGSTPreview() {
+      const base = Number(document.getElementById('inr-amount-input').value) || 0;
+      const total = base * 1.18;
+      const paise = Math.round(total * 100);
+      const formatted = total.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      document.getElementById('gst-total-feedback').textContent = `Gross Total: ₹${formatted} (${paise} paise)`;
+    }
+
+    function toggleDemoLoading(btn) {
+      const spinner = document.getElementById('demo-loading-spinner');
+      const text = document.getElementById('demo-loading-text');
+      spinner.classList.remove('hidden');
+      text.textContent = 'Syncing IRP...';
+      btn.disabled = true;
+      setTimeout(() => {
+        spinner.classList.add('hidden');
+        text.textContent = 'Test Async Spinner';
+        btn.disabled = false;
+        showToast('Async API roundtrip completed (140ms)', 'success');
+      }, 1100);
+    }
+
+    function selectSegment(el) {
+      document.querySelectorAll('.seg-btn').forEach(b => {
+        b.classList.remove('bg-white', 'text-slate-950', 'font-semibold', 'shadow-2xs');
+        b.classList.add('text-slate-600', 'font-medium');
+      });
+      el.classList.add('bg-white', 'text-slate-950', 'font-semibold', 'shadow-2xs');
+      el.classList.remove('text-slate-600', 'font-medium');
+    }
+
+    // -------------------------------------------------------------------------
+    // 5. INTERACTIVE INVOICE LEDGER TABLE
+    // -------------------------------------------------------------------------
+    function filterInvoiceTable(status) {
+      invoiceFilter = status;
+      document.querySelectorAll('.inv-filter-btn').forEach(btn => {
+        const active = btn.getAttribute('data-inv-filter') === status;
+        btn.classList.toggle('bg-slate-950', active);
+        btn.classList.toggle('text-white', active);
+        btn.classList.toggle('bg-slate-100', !active);
+        btn.classList.toggle('text-slate-700', !active);
+      });
+      renderInvoiceTable();
+    }
+
+    function renderInvoiceTable() {
+      const tbody = document.getElementById('invoice-table-body');
+      const query = document.getElementById('invoice-search-input').value.toLowerCase().trim();
+
+      if (invoiceFilter === 'empty') {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-12 px-4 text-center">
+              <div class="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-slate-100 text-slate-500 mb-2">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.75" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+              </div>
+              <div class="text-sm font-semibold text-slate-950">No GST invoices match this filter</div>
+              <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">Create your first GST invoice with auto-generated Razorpay UPI links or switch back to "All".</p>
+              <button onclick="filterInvoiceTable('all')" class="mt-3 px-3 py-1.5 rounded-lg bg-slate-950 text-white text-xs font-semibold cursor-pointer">Reset Table Filter</button>
+            </td>
+          </tr>
+        `;
+        updateBulkBar();
+        return;
+      }
+
+      const filtered = INVOICES_DATA.filter(inv => {
+        const matchesStatus = invoiceFilter === 'all' || inv.status === invoiceFilter;
+        const matchesSearch = !query || inv.number.toLowerCase().includes(query) || inv.client.toLowerCase().includes(query) || inv.gstin.toLowerCase().includes(query);
+        return matchesStatus && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-xs text-slate-500">No matching invoices found for "${query}".</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(inv => {
+        const statusBadge = inv.status === 'paid'
+          ? `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 border border-emerald-200"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>Paid</span>`
+          : inv.status === 'issued'
+          ? `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-brand-50 text-brand-700 border border-brand-200"><span class="w-1.5 h-1.5 rounded-full bg-brand-600"></span>Issued</span>`
+          : `<span class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-medium bg-rose-50 text-rose-700 border border-rose-200"><span class="w-1.5 h-1.5 rounded-full bg-rose-600"></span>Overdue</span>`;
+
+        const formattedAmt = inv.amount.toLocaleString('en-IN', { minimumFractionDigits: 2 });
+
+        return `
+          <tr class="hover:bg-slate-50/90 transition-colors ${inv.selected ? 'bg-brand-50/30' : ''}">
+            <td class="py-3 px-4">
+              <input type="checkbox" ${inv.selected ? 'checked' : ''} onchange="toggleSingleInvoice('${inv.id}', this.checked)" class="w-3.5 h-3.5 accent-brand-600 cursor-pointer" />
+            </td>
+            <td class="py-3 px-4 font-mono font-semibold text-slate-950">${inv.number}</td>
+            <td class="py-3 px-4">
+              <div class="font-semibold text-slate-900">${inv.client}</div>
+              <div class="text-[11px] font-mono text-slate-400">${inv.gstin}</div>
+            </td>
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200 font-mono text-[11px] text-slate-700">${inv.tag}</span>
+            </td>
+            <td class="py-3 px-4">${statusBadge}</td>
+            <td class="py-3 px-4 text-right font-mono font-semibold tabular-nums text-slate-950">₹${formattedAmt}</td>
+            <td class="py-3 px-4 text-right">
+              <button onclick="inspectInvoiceRow('${inv.id}')" class="px-2.5 py-1 rounded-md border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700 cursor-pointer">
+                Inspect
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      updateBulkBar();
+    }
+
+    function toggleSingleInvoice(id, checked) {
+      const item = INVOICES_DATA.find(i => i.id === id);
+      if (item) item.selected = checked;
+      renderInvoiceTable();
+    }
+
+    function toggleAllInvoices(checked) {
+      INVOICES_DATA.forEach(i => { i.selected = checked; });
+      renderInvoiceTable();
+    }
+
+    function updateBulkBar() {
+      const count = INVOICES_DATA.filter(i => i.selected).length;
+      const bar = document.getElementById('table-bulk-bar');
+      if (count > 0) {
+        bar.classList.remove('hidden');
+        document.getElementById('bulk-selected-count').textContent = `${count} invoice${count > 1 ? 's' : ''} selected`;
+      } else {
+        bar.classList.add('hidden');
+      }
+    }
+
+    function inspectInvoiceRow(id) {
+      const inv = INVOICES_DATA.find(i => i.id === id);
+      if (!inv) return;
+      openSlideDrawer('invoice', inv);
+    }
+
+    // -------------------------------------------------------------------------
+    // 6. STEPPER CHECKLIST
+    // -------------------------------------------------------------------------
+    function renderStepper() {
+      const doneCount = STEPPER_ITEMS.filter(s => s.done).length;
+      const pct = Math.round((doneCount / STEPPER_ITEMS.length) * 100);
+      document.getElementById('ks-stepper-label').textContent = `${doneCount} / ${STEPPER_ITEMS.length} (${pct}%)`;
+      document.getElementById('ks-stepper-bar').style.width = `${pct}%`;
+
+      document.getElementById('ks-stepper-items').innerHTML = STEPPER_ITEMS.map((item, idx) => `
+        <div onclick="toggleStepper(${idx})" class="p-3 rounded-xl border transition-all cursor-pointer flex items-start gap-2.5 ${item.done ? 'bg-slate-50 border-slate-200' : 'bg-white border-slate-200 hover:border-slate-300'}">
+          <input type="checkbox" ${item.done ? 'checked' : ''} onclick="event.stopPropagation(); toggleStepper(${idx})" class="mt-0.5 w-3.5 h-3.5 accent-brand-600 cursor-pointer" />
+          <div>
+            <div class="text-xs font-semibold ${item.done ? 'line-through text-slate-500' : 'text-slate-950'}">${item.title}</div>
+            <div class="text-[11px] text-slate-500">${item.desc}</div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleStepper(idx) {
+      STEPPER_ITEMS[idx].done = !STEPPER_ITEMS[idx].done;
+      renderStepper();
+    }
+
+    // -------------------------------------------------------------------------
+    // 7. SLIDE-OVER DRAWER, MODALS & COMMAND PALETTE
+    // -------------------------------------------------------------------------
+    function openSlideDrawer(mode, invoiceObj = null) {
+      const drawer = document.getElementById('slide-drawer');
+      const backdrop = document.getElementById('slide-drawer-backdrop');
+      const body = document.getElementById('drawer-body');
+
+      if (mode === 'invoice' && invoiceObj) {
+        document.getElementById('drawer-title').textContent = `Invoice ${invoiceObj.number}`;
+        const rowPayload = {
+          id: invoiceObj.id,
+          tenant_id: TENANTS[activeTenant].id,
+          invoice_number: invoiceObj.number,
+          customer_name: invoiceObj.client,
+          gstin: invoiceObj.gstin,
+          total_paise: invoiceObj.amount * 100,
+          status: invoiceObj.status,
+          custom_data: invoiceObj.jsonb
+        };
+        currentDrawerJson = JSON.stringify(rowPayload, null, 2);
+        body.innerHTML = `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+            <div class="text-[11px] text-slate-500">Customer Entity</div>
+            <div class="font-semibold text-slate-950">${invoiceObj.client}</div>
+            <div class="font-mono text-[11px] text-slate-600">GSTIN: ${invoiceObj.gstin}</div>
+          </div>
+          <div>
+            <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1.5">PostgreSQL RLS Row + JSONB</div>
+            <pre class="p-3.5 rounded-xl bg-slate-950 text-emerald-300 font-mono text-[11px] overflow-x-auto leading-relaxed">${currentDrawerJson}</pre>
+          </div>
+        `;
+      } else {
+        const t = TENANTS[activeTenant];
+        document.getElementById('drawer-title').textContent = `${t.name} — Tenant Schema`;
+        const metaObj = { tenant_id: t.id, gstin: t.gstin, custom_field_definitions: t.customFields };
+        currentDrawerJson = JSON.stringify(metaObj, null, 2);
+        body.innerHTML = `
+          <p class="text-slate-600 leading-relaxed">
+            Active PostgreSQL session context <code class="text-brand-600">SET LOCAL app.current_tenant = '${t.id}'</code> filters all queries automatically.
+          </p>
+          <pre class="p-3.5 rounded-xl bg-slate-950 text-emerald-300 font-mono text-[11px] overflow-x-auto leading-relaxed">${currentDrawerJson}</pre>
+        `;
+      }
+
+      backdrop.classList.remove('hidden');
+      drawer.classList.remove('translate-x-full');
+    }
+
+    function closeSlideDrawer() {
+      document.getElementById('slide-drawer').classList.add('translate-x-full');
+      document.getElementById('slide-drawer-backdrop').classList.add('hidden');
+    }
+
+    function copyDrawerPayload() {
+      copyString(currentDrawerJson, 'Drawer JSON Payload');
+    }
+
+    function openModal(modalId) {
+      closeAllModals();
+      document.getElementById('modal-backdrop').classList.remove('hidden');
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.remove('hidden');
+      if (modalId === 'cmd-modal') {
+        renderCommandPalette('');
+        setTimeout(() => document.getElementById('cmd-search-input').focus(), 50);
+      }
+    }
+
+    function closeAllModals() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      document.querySelectorAll('.app-modal').forEach(m => m.classList.add('hidden'));
+    }
+
+    function renderCommandPalette(q) {
+      const list = document.getElementById('cmd-results-list');
+      const filtered = CMD_ITEMS.filter(item => item.label.toLowerCase().includes(q.toLowerCase()));
+      list.innerHTML = filtered.map((item, idx) => `
+        <button onclick="executeCmd(${CMD_ITEMS.indexOf(item)})" class="w-full px-3 py-2.5 hover:bg-slate-50 flex items-center justify-between text-left rounded-lg cursor-pointer">
+          <span class="font-medium text-slate-900">${item.label}</span>
+          <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 text-slate-600">${item.tag}</span>
+        </button>
+      `).join('') || `<div class="p-4 text-center text-slate-400">No matching commands</div>`;
+    }
+
+    function filterCommandPalette(val) {
+      renderCommandPalette(val);
+    }
+
+    function executeCmd(idx) {
+      closeAllModals();
+      CMD_ITEMS[idx].action();
+    }
+
+    // Keyboard shortcut Cmd+K / Ctrl+K & Escape
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openModal('cmd-modal');
+      } else if (e.key === 'Escape') {
+        closeAllModals();
+        closeSlideDrawer();
+      }
+    });
+
+    // -------------------------------------------------------------------------
+    // 8. CLIPBOARD & TOAST UTILITIES
+    // -------------------------------------------------------------------------
+    function copyString(text, label) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied ${label} to clipboard`, 'success');
+      } catch (err) {
+        showToast('Clipboard copy failed', 'warning');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function copyTextById(id, label) {
+      const el = document.getElementById(id);
+      if (el) copyString(el.textContent, label);
+    }
+
+    function copyDesignTokensCSS() {
+      const cssTokens = `:root {
+  --bos-canvas: #f8fafc;
+  --bos-surface: #ffffff;
+  --bos-border: #e2e8f0;
+  --bos-primary: #020617;
+  --bos-brand: #2563eb;
+  --bos-success: #059669;
+  --bos-warning: #f59e0b;
+  --bos-danger: #e11d48;
+  --bos-font-sans: 'Inter', sans-serif;
+  --bos-font-mono: 'JetBrains Mono', monospace;
+}`;
+      copyString(cssTokens, 'Business OS Design Tokens CSS');
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const dotColor = type === 'success' ? 'bg-emerald-400' : type === 'warning' ? 'bg-amber-400' : 'bg-brand-500';
+      const toast = document.createElement('div');
+      toast.className = 'pointer-events-auto px-4 py-2.5 rounded-xl bg-slate-950 text-white text-xs font-medium shadow-lg border border-slate-800 flex items-center gap-2.5 transition-all duration-200';
+      toast.innerHTML = `<span class="w-2 h-2 rounded-full ${dotColor} shrink-0"></span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        setTimeout(() => toast.remove(), 200);
+      }, 2800);
+    }
+
+    // -------------------------------------------------------------------------
+    // 9. INITIALIZE KITCHEN SINK
+    // -------------------------------------------------------------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      renderKsDynamicFields();
+      renderInvoiceTable();
+      renderStepper();
+    });
+  </script>
+</body>
+</html>
