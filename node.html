@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backups — Design System Kitchen Sink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* ============ TOKENS (mirror src/app/globals.css) ============ */
+:root {
+  --bg: #fafaf7; --surface: #ffffff; --text: #161616; --muted: #8a8a85; --line: #e8e7e1;
+  --accent: #3c873a; --accent-soft: #e7f1e6; --on-accent: #ffffff;
+  --warn: #e0a526; --warn-text: #98690a; --danger: #d9534f; --danger-text: #b93c38;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / .03), 0 12px 32px -12px rgb(0 0 0 / .08);
+  --r-card: 14px; --r-field: 8px; --r-pill: 999px; --r-bar: 3px;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg: #0f1110; --surface: #171a18; --text: #f1f1ec; --muted: #7d807a; --line: #272b28;
+    --accent: #6cc26a; --accent-soft: #1b2a1b; --on-accent: #0f1110;
+    --warn-text: #e0a526; --danger-text: #ef7a76;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1110; --surface: #171a18; --text: #f1f1ec; --muted: #7d807a; --line: #272b28;
+  --accent: #6cc26a; --accent-soft: #1b2a1b; --on-accent: #0f1110;
+  --warn-text: #e0a526; --danger-text: #ef7a76;
+}
+
+/* ============ BASE ============ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { background: var(--bg); color: var(--text); font: 400 16px/1.5 var(--font-sans); -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+a[href], button:not(:disabled), summary, select, label[for], input[type=checkbox], input[type=radio], input[type=date] { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+svg.i { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+svg.i.lg { width: 18px; height: 18px; }
+svg.i.sm { width: 14px; height: 14px; }
+.t-accent { color: var(--accent); } .t-warn { color: var(--warn); } .t-danger { color: var(--danger); } .t-muted { color: var(--muted); }
+
+/* ============ COMPONENTS ============ */
+.card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-card); }
+.card-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; border-bottom: 1px solid var(--line); }
+.card-head h3 { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 600; }
+.card-head h3 svg { color: var(--muted); }
+.card-head .right { font-size: 13px; color: var(--muted); }
+.card-body { padding: 20px; }
+
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border: 1px solid var(--line); border-radius: var(--r-pill); background: var(--surface); font-size: 13px; font-weight: 500; color: var(--muted); }
+.pill i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.pill.warn i { background: var(--warn); box-shadow: 0 0 0 3px rgb(224 165 38 / .2); }
+.pill.down i { background: var(--danger); box-shadow: 0 0 0 3px rgb(217 83 79 / .18); }
+.pill svg { color: var(--accent); width: 14px; height: 14px; }
+
+.btn-primary, .btn-ghost { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border-radius: var(--r-pill); font-size: 14px; transition: opacity .15s, color .15s; text-decoration: none; }
+.btn-primary { background: var(--accent); color: var(--on-accent); padding: 8px 20px; font-weight: 600; border: 0; }
+.btn-primary:hover { opacity: .8; }
+.btn-primary:disabled { opacity: .5; }
+.btn-ghost { background: transparent; border: 1px solid var(--line); padding: 6px 16px; color: var(--muted); gap: 6px; }
+.btn-ghost:hover { color: var(--text); }
+.btn-link { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 0; font-size: 14px; color: var(--muted); transition: color .15s; }
+.btn-link:hover { color: var(--text); }
+.btn-danger { color: var(--danger-text); }
+
+.field { width: 100%; border: 1px solid var(--line); border-radius: var(--r-field); background: var(--bg); padding: 8px 12px; font-size: 14px; outline: 0; transition: border-color .15s; }
+.field::placeholder { color: var(--muted); }
+.field:focus { border-color: var(--accent); }
+.field.invalid { border-color: var(--danger); }
+.field:disabled { opacity: .5; cursor: not-allowed; }
+.label { display: block; margin-bottom: 6px; font-size: 13px; font-weight: 500; }
+.hint { margin-top: 6px; font-size: 12px; color: var(--muted); }
+.err { display: flex; align-items: center; gap: 6px; margin-top: 6px; font-size: 14px; color: var(--danger-text); }
+input[type=checkbox], input[type=radio] { accent-color: var(--accent); width: 16px; height: 16px; }
+.check { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+
+.status { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 500; text-transform: capitalize; }
+.status svg { width: 16px; height: 16px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.spin { animation: spin 1s linear infinite; }
+@keyframes pulse-soft { 50% { opacity: .45; } }
+.pulse-soft { animation: pulse-soft 1.4s ease-in-out infinite; }
+
+.strip { display: flex; height: 34px; gap: 3px; }
+.strip > * { flex: 1; border-radius: var(--r-bar); transition: opacity .15s; }
+.strip a:hover { opacity: .6; }
+.b-ok { background: var(--accent); } .b-warn { background: var(--warn); } .b-fail { background: var(--danger); } .b-none { background: var(--line); }
+.strip-legend { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
+
+table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+th { padding: 12px; font-size: 12px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); border-bottom: 1px solid var(--line); }
+td { padding: 12px; border-bottom: 1px solid var(--line); }
+tr:last-child td { border-bottom: 0; }
+th:first-child, td:first-child { padding-left: 20px; } th:last-child, td:last-child { padding-right: 20px; }
+.r { text-align: right; }
+.mono { font-family: var(--font-mono); font-size: 12px; }
+.lv-INFO { color: var(--muted); } .lv-SUCCESS { color: var(--accent); } .lv-WARN { color: var(--warn-text); } .lv-ERROR { color: var(--danger-text); }
+.table-scroll { overflow-x: auto; }
+
+.alert { display: flex; align-items: flex-start; gap: 10px; padding: 20px; border: 1px solid color-mix(in srgb, var(--danger) 40%, transparent); border-radius: var(--r-card); background: var(--surface); font-size: 14px; color: var(--danger-text); }
+
+.topbar { border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 85%, transparent); }
+.topbar .in { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; }
+.brand { display: flex; align-items: center; gap: 10px; font: 400 24px/1 var(--font-serif); text-decoration: none; }
+.brand svg { color: var(--accent); width: 20px; height: 20px; }
+.brand small { align-self: flex-end; padding-bottom: 2px; font: 400 11px var(--font-sans); color: var(--muted); }
+.nav { display: flex; gap: 20px; font-size: 14px; color: var(--muted); }
+.nav a { display: flex; align-items: center; gap: 6px; text-decoration: none; transition: color .15s; }
+.nav a:hover, .nav a.on { color: var(--text); }
+
+.hero { padding: 48px 0; text-align: center; }
+.hero h1, .h-display { margin: 24px 0 16px; font: 400 clamp(44px, 9vw, 72px)/1 var(--font-serif); letter-spacing: -.02em; }
+.hero h1 em, .h-display em { color: var(--accent); }
+.hero p { max-width: 448px; margin: 0 auto; font-size: 17px; line-height: 1.6; color: var(--muted); }
+
+.stat { padding: 20px; }
+.stat .k { font-size: 13px; color: var(--muted); }
+.stat .v { margin-top: 4px; font: 400 36px/1.1 var(--font-serif); }
+
+/* ============ KITCHEN-SINK CHROME ============ */
+.shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 48px; max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+.toc { position: sticky; top: 0; align-self: start; padding: 32px 0; max-height: 100vh; overflow-y: auto; }
+.toc h4 { font: 400 22px var(--font-serif); margin-bottom: 4px; }
+.toc p { font-size: 12px; color: var(--muted); margin-bottom: 20px; }
+.toc a { display: block; padding: 4px 0; font-size: 14px; color: var(--muted); text-decoration: none; transition: color .15s; }
+.toc a:hover { color: var(--text); }
+.seg { display: inline-flex; margin-top: 20px; border: 1px solid var(--line); border-radius: var(--r-pill); overflow: hidden; }
+.seg button { background: none; border: 0; padding: 4px 12px; font-size: 12px; color: var(--muted); }
+.seg button[aria-pressed=true] { background: var(--accent); color: var(--on-accent); }
+main { padding: 32px 0 96px; min-width: 0; }
+section.ds { padding: 40px 0; border-top: 1px solid var(--line); }
+section.ds:first-of-type { border-top: 0; padding-top: 0; }
+section.ds > h2 { font: 400 34px/1.1 var(--font-serif); letter-spacing: -.01em; margin-bottom: 6px; }
+section.ds > h2 em { color: var(--accent); }
+section.ds > .lede { max-width: 620px; margin-bottom: 24px; color: var(--muted); font-size: 15px; }
+h5 { margin: 28px 0 10px; font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.swatch { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.swatch .c { height: 64px; border-bottom: 1px solid var(--line); }
+.swatch .m { padding: 10px 12px; font-size: 12px; line-height: 1.5; }
+.swatch .m b { display: block; font-size: 13px; }
+.swatch .m code, code.inline { font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+code.inline { background: var(--accent-soft); color: var(--accent); padding: 1px 6px; border-radius: 4px; }
+.spec { display: grid; grid-template-columns: 150px 1fr; gap: 12px 24px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.spec:last-child { border-bottom: 0; }
+.spec .n { font-size: 12px; color: var(--muted); }
+.spec .n code { display: block; margin-top: 2px; font-family: var(--font-mono); font-size: 11px; }
+.demo { padding: 24px; border: 1px dashed var(--line); border-radius: var(--r-card); }
+.demo.plain { padding: 0; border: 0; }
+.rad { width: 72px; height: 72px; background: var(--accent-soft); border: 1px solid var(--accent); display: grid; place-items: center; font-size: 11px; color: var(--accent); }
+.shadow-box { height: 90px; display: grid; place-items: center; font-size: 12px; color: var(--muted); }
+.icon-cell { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 16px 8px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); font-size: 11px; color: var(--muted); }
+.icon-cell svg { width: 20px; height: 20px; color: var(--text); }
+@media (max-width: 860px) { .shell { grid-template-columns: 1fr; gap: 0; } .toc { position: static; max-height: none; padding-bottom: 0; } .spec { grid-template-columns: 1fr; gap: 4px; } }
+@media (prefers-reduced-motion: reduce) { .spin, .pulse-soft { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+
+<!-- Icon sprite (Lucide, as used by the app) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+  <symbol id="i-minus-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></symbol>
+  <symbol id="i-dashed" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" stroke-dasharray="3 3.2"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5V19A9 3 0 0 0 21 19V5"/><path d="M3 12A9 3 0 0 0 21 12"/></symbol>
+  <symbol id="i-dash" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+</svg>
+
+<div class="shell">
+  <aside class="toc">
+    <h4>Backups</h4>
+    <p>Design system · kitchen sink</p>
+    <a href="#principles">Principles</a>
+    <a href="#color">Color</a>
+    <a href="#type">Typography</a>
+    <a href="#shape">Radius &amp; shadow</a>
+    <a href="#buttons">Buttons</a>
+    <a href="#forms">Form controls</a>
+    <a href="#status">Pills &amp; status</a>
+    <a href="#cards">Cards</a>
+    <a href="#strip">Run strip</a>
+    <a href="#tables">Tables &amp; logs</a>
+    <a href="#feedback">Alerts &amp; feedback</a>
+    <a href="#nav">Navigation</a>
+    <a href="#hero">Hero</a>
+    <a href="#motion">Motion</a>
+    <a href="#icons">Icons</a>
+    <a href="#page">Page example</a>
+    <div class="seg" role="group" aria-label="Theme">
+      <button data-t="auto" aria-pressed="true">Auto</button>
+      <button data-t="light" aria-pressed="false">Light</button>
+      <button data-t="dark" aria-pressed="false">Dark</button>
+    </div>
+  </aside>
+
+  <main>
+
+  <section class="ds" id="principles">
+    <h2>Warm, calm, <em>legible.</em></h2>
+    <p class="lede">A quiet dashboard for a job that should mostly be boring. Warm off-white surfaces, a single green accent, serif headlines with one italic accent word, 14px cards, and state that is never conveyed by color alone. Dark mode follows the OS.</p>
+    <div class="grid g3">
+      <div class="card card-body"><b>One accent.</b><p class="hint">Green means healthy / primary action. Amber and red are reserved for partial and failed.</p></div>
+      <div class="card card-body"><b>Icon + word.</b><p class="hint">Every status pairs an icon with a label so color-blind users never guess.</p></div>
+      <div class="card card-body"><b>Tokens first.</b><p class="hint">All colors come from CSS variables in <code class="inline">globals.css</code>; never hard-code hex in components.</p></div>
+    </div>
+  </section>
+
+  <section class="ds" id="color">
+    <h2>Color</h2>
+    <p class="lede">Eleven semantic tokens. Values flip automatically in dark mode. Use the Tailwind utility on the right (e.g. <code class="inline">bg-surface</code>, <code class="inline">text-muted</code>).</p>
+    <h5>Surfaces &amp; text</h5>
+    <div class="grid g4" id="sw-base"></div>
+    <h5>Accent</h5>
+    <div class="grid g4" id="sw-accent"></div>
+    <h5>Status</h5>
+    <div class="grid g4" id="sw-status"></div>
+  </section>
+
+  <section class="ds" id="type">
+    <h2>Typography</h2>
+    <p class="lede">Inter for UI, Instrument Serif for headlines and numerals, system mono for logs and paths. The italic <code class="inline">&lt;em&gt;</code> in a serif headline is always accent green.</p>
+    <div class="card card-body">
+      <div class="spec"><div class="n">Display<code>serif · clamp(44–72px) · -0.02em</code></div><div class="h-display" style="margin:0">Backups, <em>quietly</em> done</div></div>
+      <div class="spec"><div class="n">Heading L<code>serif · 34px</code></div><div style="font:400 34px/1.1 var(--font-serif)">Last run was a <em style="color:var(--accent)">success</em></div></div>
+      <div class="spec"><div class="n">Brand<code>serif · 24px</code></div><div style="font:400 24px/1 var(--font-serif)">Backups</div></div>
+      <div class="spec"><div class="n">Stat numeral<code>serif · 36px</code></div><div style="font:400 36px/1.1 var(--font-serif)">12 / 12</div></div>
+      <div class="spec"><div class="n">Card title<code>sans · 15px / 600</code></div><div style="font-size:15px;font-weight:600">Recent runs</div></div>
+      <div class="spec"><div class="n">Lead<code>sans · 17px · muted</code></div><div style="font-size:17px;color:var(--muted);line-height:1.6">Zips every configured source folder on schedule.</div></div>
+      <div class="spec"><div class="n">Body<code>sans · 16px / 400</code></div><div>The quick brown fox jumps over the lazy dog. 0123456789</div></div>
+      <div class="spec"><div class="n">UI / table<code>sans · 14px</code></div><div style="font-size:14px">Source folder · Zip name · Client</div></div>
+      <div class="spec"><div class="n">Label<code>sans · 13px / 500</code></div><div style="font-size:13px;font-weight:500">Schedule (cron)</div></div>
+      <div class="spec"><div class="n">Caption<code>sans · 12px · muted</code></div><div style="font-size:12px;color:var(--muted)">30 runs ago · Latest</div></div>
+      <div class="spec"><div class="n">Overline<code>sans · 12px · upper · .04em</code></div><div style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)">Backup · Status · Progress</div></div>
+      <div class="spec"><div class="n">Mono<code>ui-monospace · 12px</code></div><div class="mono">E:\Clients\Acme → D:\Dropbox\2026-12-07\Acme\data.zip</div></div>
+    </div>
+  </section>
+
+  <section class="ds" id="shape">
+    <h2>Radius &amp; shadow</h2>
+    <p class="lede">Rounded cards, fully round pills and buttons, small radius on bars and fields.</p>
+    <div class="row" style="align-items:flex-end;gap:24px">
+      <div><div class="rad" style="border-radius:3px">3px</div><p class="hint">Strip bar</p></div>
+      <div><div class="rad" style="border-radius:8px">8px</div><p class="hint">Field</p></div>
+      <div><div class="rad" style="border-radius:14px">14px</div><p class="hint">Card</p></div>
+      <div><div class="rad" style="border-radius:999px">pill</div><p class="hint">Button / pill</p></div>
+    </div>
+    <h5>Shadow</h5>
+    <div class="card shadow-box" style="max-width:320px">--shadow-card</div>
+    <h5>Spacing</h5>
+    <p class="lede" style="margin:0">Page max-width <code class="inline">max-w-4xl</code> (896px), 24px gutters. Card padding 20px; header 16/20px. Gaps follow Tailwind's 4px scale (2 · 3 · 4 · 5 · 8).</p>
+  </section>
+
+  <section class="ds" id="buttons">
+    <h2>Buttons</h2>
+    <p class="lede">Primary is a filled green pill — one per view. Ghost is for secondary actions; text links for tertiary. Always show the pointer cursor.</p>
+    <div class="card card-body">
+      <h5 style="margin-top:0">Primary</h5>
+      <div class="row">
+        <button class="btn-primary">Save changes</button>
+        <button class="btn-primary"><svg class="i"><use href="#i-play"/></svg>Run now</button>
+        <button class="btn-primary" disabled>Disabled</button>
+        <button class="btn-primary" disabled><svg class="i spin"><use href="#i-loader"/></svg>Running…</button>
+      </div>
+      <h5>Ghost</h5>
+      <div class="row">
+        <button class="btn-ghost">Cancel</button>
+        <button class="btn-ghost"><svg class="i"><use href="#i-plus"/></svg>Add backup</button>
+        <button class="btn-ghost btn-danger"><svg class="i"><use href="#i-trash"/></svg>Remove</button>
+      </div>
+      <h5>Text / nav button</h5>
+      <div class="row">
+        <button class="btn-link"><svg class="i"><use href="#i-out"/></svg>Sign out</button>
+        <button class="btn-link btn-danger"><svg class="i"><use href="#i-trash"/></svg>Delete</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds" id="forms">
+    <h2>Form controls</h2>
+    <p class="lede">Fields sit on <code class="inline">--bg</code> inside a surface card; the border turns green on focus, red when invalid.</p>
+    <div class="card card-body">
+      <div class="grid g2">
+        <div><label class="label" for="f1">Client</label><input id="f1" class="field" value="Acme Ltd"></div>
+        <div><label class="label" for="f2">Zip name</label><input id="f2" class="field" placeholder="e.g. data"></div>
+        <div><label class="label" for="f3">Schedule (cron)</label><input id="f3" class="field mono" value="5 0 * * 1,4"><p class="hint">Server local time. Mon &amp; Thu at 00:05.</p></div>
+        <div><label class="label" for="f4">Backup date</label><input id="f4" type="date" class="field" value="2026-12-07"></div>
+        <div><label class="label" for="f5">Invalid</label><input id="f5" class="field invalid" value="not a cron"><p class="err"><svg class="i sm"><use href="#i-alert"/></svg>Invalid cron expression</p></div>
+        <div><label class="label" for="f6">Disabled</label><input id="f6" class="field" value="Read only" disabled></div>
+        <div><label class="label" for="f7">Keep newest</label><select id="f7" class="field"><option>7 date folders</option><option>14 date folders</option></select></div>
+        <div><label class="label" for="f8">Password</label><input id="f8" type="password" class="field" value="secret"></div>
+      </div>
+      <h5>Checkbox &amp; radio</h5>
+      <div class="row" style="gap:24px">
+        <label class="check"><input type="checkbox" checked>Enabled</label>
+        <label class="check"><input type="checkbox">Disabled entry</label>
+        <label class="check"><input type="radio" name="r" checked>Today</label>
+        <label class="check"><input type="radio" name="r">Pick a date</label>
+      </div>
+      <h5>Inline action row</h5>
+      <div class="row">
+        <input type="date" class="field" style="width:auto" value="2026-12-07">
+        <button class="btn-primary"><svg class="i"><use href="#i-play"/></svg>Run now</button>
+        <span class="t-muted" style="font-size:13px">Backs up to the picked date folder</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds" id="status">
+    <h2>Pills &amp; status</h2>
+    <p class="lede">The pill communicates system health with a glowing dot. Status badges pair an icon with a capitalised word.</p>
+    <h5>Pill</h5>
+    <div class="row">
+      <span class="pill"><i></i>Scheduler running</span>
+      <span class="pill warn"><i></i>Partial failure</span>
+      <span class="pill down"><i></i>Scheduler stopped</span>
+      <span class="pill"><svg class="i"><use href="#i-lock"/></svg>Private dashboard</span>
+    </div>
+    <h5>Status badge</h5>
+    <div class="card card-body"><div class="row" style="gap:28px">
+      <span class="status"><svg class="i t-accent spin"><use href="#i-loader"/></svg>running</span>
+      <span class="status"><svg class="i t-accent"><use href="#i-check-circle"/></svg>success</span>
+      <span class="status"><svg class="i t-warn"><use href="#i-alert"/></svg>partial</span>
+      <span class="status"><svg class="i t-danger"><use href="#i-x-circle"/></svg>failed</span>
+      <span class="status"><svg class="i t-muted"><use href="#i-minus-circle"/></svg>skipped</span>
+      <span class="status"><svg class="i t-muted"><use href="#i-dashed"/></svg>pending</span>
+    </div></div>
+  </section>
+
+  <section class="ds" id="cards">
+    <h2>Cards</h2>
+    <p class="lede">14px radius, 1px line border, soft shadow. Optional header with icon, title and right-aligned meta.</p>
+    <div class="grid g2">
+      <div class="card">
+        <div class="card-head"><h3><svg class="i lg"><use href="#i-file"/></svg>Card with header</h3><div class="right">Meta</div></div>
+        <div class="card-body">Body content sits on the surface color with 20px padding.</div>
+      </div>
+      <div class="card"><div class="card-body">Plain card, no header.</div></div>
+    </div>
+    <h5>Stat tiles</h5>
+    <div class="grid g3">
+      <div class="card stat"><div class="k">Last run</div><div class="v"><span class="status" style="font-family:var(--font-sans)"><svg class="i t-accent"><use href="#i-check-circle"/></svg>success</span></div></div>
+      <div class="card stat"><div class="k">Next run</div><div class="v">Thu 00:05</div></div>
+      <div class="card stat"><div class="k">Backups</div><div class="v">12 <span style="font-size:18px;color:var(--muted)">/ 12 ok</span></div></div>
+    </div>
+  </section>
+
+  <section class="ds" id="strip">
+    <h2>Run strip</h2>
+    <p class="lede">The last 30 runs, oldest on the left. Empty slots are <code class="inline">--line</code>; a running slot pulses.</p>
+    <div class="card card-body">
+      <div class="strip" id="strip-demo"></div>
+      <div class="strip-legend"><span>30 runs ago</span><span>Latest</span></div>
+      <div class="row" style="margin-top:16px;gap:20px;font-size:12px;color:var(--muted)">
+        <span class="row" style="gap:6px"><i class="b-ok" style="width:10px;height:10px;border-radius:3px"></i>Success</span>
+        <span class="row" style="gap:6px"><i class="b-warn" style="width:10px;height:10px;border-radius:3px"></i>Partial</span>
+        <span class="row" style="gap:6px"><i class="b-fail" style="width:10px;height:10px;border-radius:3px"></i>Failed</span>
+        <span class="row" style="gap:6px"><i class="b-ok pulse-soft" style="width:10px;height:10px;border-radius:3px"></i>Running</span>
+        <span class="row" style="gap:6px"><i class="b-none" style="width:10px;height:10px;border-radius:3px"></i>No data</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds" id="tables">
+    <h2>Tables &amp; logs</h2>
+    <p class="lede">Tables live inside cards with no outer padding; first and last cells get 20px edge padding. Logs use mono 12px with level colors.</p>
+    <div class="card">
+      <div class="card-head"><h3><svg class="i lg"><use href="#i-dash"/></svg>Recent runs</h3><div class="right">Last 4</div></div>
+      <div class="table-scroll"><table>
+        <thead><tr><th>Started</th><th>Status</th><th class="r">Succeeded</th><th class="r">Failed</th><th class="r">Duration</th></tr></thead>
+        <tbody>
+          <tr><td>07 Dec 00:05</td><td><span class="status"><svg class="i t-accent"><use href="#i-check-circle"/></svg>success</span></td><td class="r">12</td><td class="r">0 failed</td><td class="r">4m 12s</td></tr>
+          <tr><td>04 Dec 00:05</td><td><span class="status"><svg class="i t-warn"><use href="#i-alert"/></svg>partial</span></td><td class="r">11</td><td class="r" style="color:var(--danger-text);font-weight:500">1 failed</td><td class="r">5m 03s</td></tr>
+          <tr><td>01 Dec 00:05</td><td><span class="status"><svg class="i t-danger"><use href="#i-x-circle"/></svg>failed</span></td><td class="r">0</td><td class="r" style="color:var(--danger-text);font-weight:500">12 failed</td><td class="r">0m 09s</td></tr>
+          <tr><td>28 Nov 00:05</td><td><span class="status"><svg class="i t-accent spin"><use href="#i-loader"/></svg>running</span></td><td class="r">3</td><td class="r">0 failed</td><td class="r">1m 20s</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+    <h5>Log table</h5>
+    <div class="card"><div class="table-scroll"><table class="mono">
+      <tbody>
+        <tr><td class="t-muted">00:05:01</td><td class="lv-INFO">INFO</td><td>Starting backup run for 2026-12-07</td></tr>
+        <tr><td class="t-muted">00:05:14</td><td class="lv-SUCCESS">SUCCESS</td><td>Acme: data.zip created (1.2 GB)</td></tr>
+        <tr><td class="t-muted">00:06:40</td><td class="lv-WARN">WARN</td><td>Globex: zip exists, skipping</td></tr>
+        <tr><td class="t-muted">00:07:02</td><td class="lv-ERROR">ERROR</td><td>Initech: source folder not found — partial zip deleted</td></tr>
+      </tbody>
+    </table></div></div>
+  </section>
+
+  <section class="ds" id="feedback">
+    <h2>Alerts &amp; feedback</h2>
+    <p class="lede">Errors use a danger-tinted border on a surface card, with an icon. Inline messages sit beside the action that caused them.</p>
+    <div class="alert" role="alert"><svg class="i lg"><use href="#i-x-circle"/></svg><div><b>Run failed</b><br>Destination folder is not writable. Check the path on the Configuration page.</div></div>
+    <h5>Inline</h5>
+    <div class="row" style="gap:24px">
+      <span class="status" style="color:var(--accent);font-size:14px;text-transform:none"><svg class="i"><use href="#i-check"/></svg>Saved</span>
+      <span class="status" style="color:var(--danger-text);font-size:14px;text-transform:none"><svg class="i"><use href="#i-alert"/></svg>Invalid username or password</span>
+      <span class="status" style="color:var(--muted);font-size:14px;text-transform:none"><svg class="i"><use href="#i-info"/></svg>A run is already in progress</span>
+    </div>
+  </section>
+
+  <section class="ds" id="nav">
+    <h2>Navigation</h2>
+    <p class="lede">Sticky, translucent top bar with serif brand + version, icon links (labels hide under 640px), and sign-out on the right.</p>
+    <div class="card"><div class="topbar"><div class="in">
+      <div class="row" style="gap:32px">
+        <a class="brand" href="#nav"><svg class="i"><use href="#i-db"/></svg>Backups<small>v1.0.0</small></a>
+        <nav class="nav">
+          <a class="on" href="#nav"><svg class="i"><use href="#i-dash"/></svg>Dashboard</a>
+          <a href="#nav"><svg class="i"><use href="#i-file"/></svg>Logs</a>
+          <a href="#nav"><svg class="i"><use href="#i-plus"/></svg>Configuration</a>
+        </nav>
+      </div>
+      <button class="btn-link"><svg class="i"><use href="#i-out"/></svg>Sign out</button>
+    </div></div></div>
+  </section>
+
+  <section class="ds" id="hero">
+    <h2>Hero</h2>
+    <p class="lede">Used on the login page: status pill, serif headline with a green italic word, muted lead.</p>
+    <div class="card card-body">
+      <div class="hero">
+        <span class="pill"><svg class="i"><use href="#i-lock"/></svg>Private dashboard</span>
+        <h1>Your backups, <em>watched</em></h1>
+        <p>Sign in to see the latest runs, logs and schedule.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds" id="motion">
+    <h2>Motion</h2>
+    <p class="lede">Restrained. 150ms color/opacity transitions on hover; spinner for running; soft pulse for the running strip slot. All animation is disabled under <code class="inline">prefers-reduced-motion</code>.</p>
+    <div class="row" style="gap:32px">
+      <span class="status"><svg class="i t-accent spin"><use href="#i-loader"/></svg>spin · 1s linear</span>
+      <span class="status"><i class="b-ok pulse-soft" style="width:24px;height:12px;border-radius:3px"></i>pulse-soft · 1.4s</span>
+      <button class="btn-primary">hover: opacity .8</button>
+      <button class="btn-ghost">hover: text → ink</button>
+    </div>
+  </section>
+
+  <section class="ds" id="icons">
+    <h2>Icons</h2>
+    <p class="lede">Lucide, 2px stroke, 16px inline (18px in card heads, 20px for the brand mark). Decorative icons are <code class="inline">aria-hidden</code>.</p>
+    <div class="grid g4" id="icon-grid"></div>
+  </section>
+
+  <section class="ds" id="page">
+    <h2>Page example</h2>
+    <p class="lede">The pieces assembled into a dashboard.</p>
+    <div class="card" style="background:var(--bg)">
+      <div class="topbar"><div class="in">
+        <a class="brand" href="#page"><svg class="i"><use href="#i-db"/></svg>Backups<small>v1.0.0</small></a>
+        <button class="btn-link"><svg class="i"><use href="#i-out"/></svg>Sign out</button>
+      </div></div>
+      <div style="padding:24px;display:grid;gap:16px">
+        <div class="row" style="justify-content:space-between">
+          <div><span class="pill"><i></i>Scheduler running</span><div style="font:400 34px/1.1 var(--font-serif);margin-top:12px">Dashboard</div></div>
+          <div class="row"><input type="date" class="field" style="width:auto" value="2026-12-07"><button class="btn-primary"><svg class="i"><use href="#i-play"/></svg>Run now</button></div>
+        </div>
+        <div class="grid g3">
+          <div class="card stat"><div class="k">Last run</div><div class="v" style="font-size:20px;margin-top:8px"><span class="status"><svg class="i t-accent"><use href="#i-check-circle"/></svg>success</span></div></div>
+          <div class="card stat"><div class="k">Next run</div><div class="v">Thu 00:05</div></div>
+          <div class="card stat"><div class="k">Retention</div><div class="v">7 <span style="font-size:18px;color:var(--muted)">days</span></div></div>
+        </div>
+        <div class="card"><div class="card-head"><h3><svg class="i lg"><use href="#i-dash"/></svg>Last 30 runs</h3></div><div class="card-body"><div class="strip" id="strip-page"></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  </main>
+</div>
+
+<script>
+// Theme switch
+const root = document.documentElement;
+document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
+  root.dataset.theme = b.dataset.t;
+  document.querySelectorAll('.seg button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  renderSwatches();
+}));
+
+// Swatches read the live computed values so they follow the theme
+const groups = {
+  'sw-base': [['Background','--bg','bg-bg'],['Surface','--surface','bg-surface'],['Text / ink','--text','text-ink'],['Muted','--muted','text-muted'],['Line','--line','border-line']],
+  'sw-accent': [['Accent','--accent','bg-accent'],['Accent soft','--accent-soft','bg-accent-soft'],['On accent','--on-accent','text-on-accent']],
+  'sw-status': [['Warn','--warn','bg-warn'],['Warn text','--warn-text','text-warn-text'],['Danger','--danger','bg-danger'],['Danger text','--danger-text','text-danger-text']]
+};
+function renderSwatches() {
+  const cs = getComputedStyle(root);
+  for (const [id, items] of Object.entries(groups)) {
+    document.getElementById(id).innerHTML = items.map(([n, v, tw]) =>
+      `<div class="swatch"><div class="c" style="background:var(${v})"></div><div class="m"><b>${n}</b><code>${v}</code><br><code>${cs.getPropertyValue(v).trim()}</code><br><code>${tw}</code></div></div>`).join('');
+  }
+}
+renderSwatches();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', renderSwatches);
+
+// Run strip demo
+function strip(el, data) {
+  el.innerHTML = data.map(s => s === 'none' ? '<div class="b-none" title="No data"></div>'
+    : `<a href="#strip" class="${{ok:'b-ok',warn:'b-warn',fail:'b-fail',run:'b-ok pulse-soft'}[s]}" title="${s}"></a>`).join('');
+}
+const demo = [...Array(6).fill('none'), ...'ok ok ok ok warn ok ok ok ok ok fail ok ok ok ok ok ok warn ok ok ok ok ok run'.split(' ')];
+strip(document.getElementById('strip-demo'), demo);
+strip(document.getElementById('strip-page'), demo);
+
+// Icon grid
+const icons = [['db','database / brand'],['dash','dashboard'],['file','logs'],['lock','lock'],['out','sign out'],['play','run now'],['plus','add'],['trash','remove'],['check','saved'],['x','close'],['info','info'],['check-circle','success'],['alert','partial / warn'],['x-circle','failed'],['minus-circle','skipped'],['dashed','pending'],['loader','running']];
+document.getElementById('icon-grid').innerHTML = icons.map(([id, n]) => `<div class="icon-cell"><svg class="i"><use href="#i-${id}"/></svg>${n}</div>`).join('');
+</script>
+</body>
+</html>
