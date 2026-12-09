@@ -1,0 +1,1900 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design System — Kitchen Sink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* =====================================================================
+   FONTS — Google Fonts: Poppins (Latin) + Noto Sans Arabic (RTL)
+   ===================================================================== */
+:root { --font-en: 'Poppins'; --font-ar: 'Noto Sans Arabic'; }
+
+/* =====================================================================
+   TOKENS — light defaults + .dark overrides
+   ===================================================================== */
+:root {
+  --terracotta: #D94E28;
+  --terracotta-focus: #E05A36;
+  --coral-peach: #EE7644;
+  --soft-peach: #F3B28E;
+  --taupe-mist: #B9B5B5;
+  --charcoal-btn: #2B2B2E;
+  --link: #C85A3B;
+  --cream: #FFF3EA;
+
+  --canvas: #F6F6F6;
+  --card: #FFFFFF;
+  --field: #F4F4F5;
+  --field-focus: #FFFFFF;
+  --row: #F6F6F6;
+  --studio: #EAE6E2;
+
+  --text: #18181b;     /* zinc-900 */
+  --text-2: #3f3f46;   /* zinc-700 labels */
+  --text-3: #71717a;   /* zinc-500 secondary */
+  --text-4: #a1a1aa;   /* zinc-400 placeholder / icon */
+  --line: #e4e4e7;     /* zinc-200 */
+  --line-soft: #f4f4f5;/* zinc-100 */
+  --skeleton: rgba(228,228,231,.7);
+
+  --card-border: rgba(255,255,255,.8);
+  --link-c: var(--link);
+  --switch-on: var(--charcoal-btn);
+  --filter-on-bg: var(--charcoal-btn);
+
+  --shadow-soft: 0 12px 32px -8px rgba(0,0,0,.06);
+  --shadow-chip: 0 3px 8px -2px rgba(0,0,0,.07), 0 1px 2px rgba(0,0,0,.04);
+  --shadow-2xl: 0 25px 50px -12px rgba(0,0,0,.25);
+
+  --ok-bg: rgba(16,185,129,.15);  --ok-fg: #047857;
+  --warn-bg: rgba(245,158,11,.15); --warn-fg: #b45309;
+  --err-bg: rgba(217,78,40,.15);  --err-fg: var(--link);
+  --info-bg: rgba(14,165,233,.12); --info-fg: #0369a1;
+  --neu-bg: rgba(228,228,231,.7); --neu-fg: #3f3f46;
+  --muted-bg: rgba(228,228,231,.7); --muted-fg: #71717a;
+
+  --r-input: 16px; --r-card: 28px; --r-ecard: 22px; --r-hcard: 26px; --r-frame: 44px;
+  --ease-spring: cubic-bezier(0.34, 1.45, 0.5, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: light;
+}
+.dark {
+  --canvas: #161618;
+  --card: #1E1E20;
+  --field: #28282B;
+  --field-focus: #27272a;
+  --row: #242428;
+  --studio: #141312;
+  --cream: #28282B;
+
+  --text: #f4f4f5;
+  --text-2: #d4d4d8;
+  --text-3: #a1a1aa;
+  --text-4: #71717a;
+  --line: #3f3f46;
+  --line-soft: #27272a;
+  --skeleton: #27272a;
+
+  --card-border: rgba(39,39,42,.9);
+  --link-c: #F3B28E;
+  --switch-on: var(--terracotta);
+  --filter-on-bg: var(--terracotta);
+  --shadow-soft: 0 14px 34px -8px rgba(0,0,0,.45);
+
+  --ok-fg: #6ee7b7; --warn-fg: #fcd34d; --err-fg: #F3B28E; --info-fg: #7dd3fc;
+  --neu-bg: rgba(63,63,70,.6); --neu-fg: #e4e4e7;
+  --muted-bg: rgba(63,63,70,.6); --muted-fg: #a1a1aa;
+  color-scheme: dark;
+}
+
+/* =====================================================================
+   BASE
+   ===================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; font-family: 'Poppins', 'Noto Sans Arabic', system-ui, sans-serif;
+  background: var(--studio); color: var(--text); font-size: 14px; line-height: 1.5;
+  transition: background-color .3s, color .3s; -webkit-font-smoothing: antialiased;
+}
+[dir="rtl"] body { font-family: 'Noto Sans Arabic', 'Poppins', system-ui, sans-serif; }
+h1,h2,h3,h4,p,dl,dd,ul,ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; padding: 0; }
+a { color: inherit; text-decoration: none; }
+input, select, textarea { font: inherit; font-size: max(16px, 1em); color: inherit; }
+.ltr { direction: ltr; text-align: start; unicode-bidi: isolate; }
+.sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+.no-scrollbar { scrollbar-width: none; } .no-scrollbar::-webkit-scrollbar { display: none; }
+
+/* Lucide icons from the inline sprite */
+.i { width: 16px; height: 16px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; display: inline-block; vertical-align: middle; }
+.i-12 { width: 12px; height: 12px; } .i-14 { width: 14px; height: 14px; } .i-20 { width: 20px; height: 20px; } .i-22 { width: 22px; height: 22px; } .i-24 { width: 24px; height: 24px; } .i-32 { width: 32px; height: 32px; }
+[dir="rtl"] .flip-rtl { transform: scaleX(-1); }
+.spin { animation: spin 1s linear infinite; } @keyframes spin { to { transform: rotate(360deg); } }
+
+/* =====================================================================
+   DOC CHROME (kitchen-sink page only — not part of the product)
+   ===================================================================== */
+.doc-top {
+  position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 12px; padding: 12px 24px;
+  background: color-mix(in srgb, var(--studio) 80%, transparent); backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent);
+}
+.doc-top .brand { display: flex; align-items: center; gap: 10px; }
+.doc-top .grow { flex: 1; }
+.doc-top small { color: var(--text-3); font-size: 11px; }
+.doc-wrap { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 32px; max-width: 1280px; margin: 0 auto; padding: 24px; }
+.doc-nav { position: sticky; top: 84px; align-self: start; max-height: calc(100vh - 100px); overflow-y: auto; }
+.doc-nav a { display: block; padding: 7px 12px; border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--text-3); transition: background .2s, color .2s; }
+.doc-nav a:hover { color: var(--text); background: color-mix(in srgb, var(--card) 70%, transparent); }
+.doc-nav a.on { color: #fff; background: var(--terracotta); }
+.doc-nav .grp { margin: 14px 12px 4px; font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-4); }
+@media (max-width: 900px) { .doc-wrap { grid-template-columns: 1fr; } .doc-nav { display: none; } }
+
+.doc-sec { scroll-margin-top: 80px; margin-bottom: 56px; }
+.doc-sec > header { margin-bottom: 16px; }
+.doc-sec > header .kicker { font-size: 10px; font-weight: 600; letter-spacing: .18em; text-transform: uppercase; color: var(--terracotta); }
+.doc-sec > header h2 { font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.2; margin-top: 2px; }
+.doc-sec > header p { margin-top: 6px; color: var(--text-3); max-width: 70ch; }
+.extra-tag { display: inline-flex; align-items: center; gap: 4px; margin-inline-start: 8px; padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 600; letter-spacing: .04em; vertical-align: middle; background: rgba(243,178,142,.35); color: #B54120; }
+.dark .extra-tag { color: var(--soft-peach); background: rgba(217,78,40,.2); }
+
+.panel { background: var(--canvas); border-radius: 28px; padding: 24px; border: 1px solid color-mix(in srgb, var(--line) 50%, transparent); transition: background-color .3s; }
+.panel + .panel { margin-top: 16px; }
+.panel-title { font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text-3); margin-bottom: 14px; display: flex; align-items: center; gap: 6px; }
+.grid { display: grid; gap: 16px; }
+.g2 { grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+.g3 { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.g4 { grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.stack { display: flex; flex-direction: column; gap: 14px; }
+.mobile-col { max-width: 380px; width: 100%; }
+.recipe { display: block; margin-top: 10px; font-family: ui-monospace, 'Cascadia Code', Consolas, monospace; font-size: 11px; line-height: 1.6; color: var(--text-3); background: var(--card); border-radius: 12px; padding: 8px 10px; direction: ltr; text-align: left; white-space: pre-wrap; word-break: break-word; border: 1px solid var(--line-soft); }
+.label-sm { font-size: 11px; color: var(--text-3); font-weight: 600; }
+
+/* =====================================================================
+   FOUNDATION SPECIMENS
+   ===================================================================== */
+.swatch { border-radius: 22px; overflow: hidden; background: var(--card); box-shadow: var(--shadow-soft); border: 1px solid var(--card-border); cursor: pointer; transition: transform .2s; text-align: start; width: 100%; }
+.swatch:active { transform: scale(.98); }
+.swatch .chip-c { height: 84px; position: relative; }
+.swatch .meta { padding: 10px 12px 12px; }
+.swatch .meta b { display: block; font-size: 13px; }
+.swatch .meta code { font-size: 11px; color: var(--text-3); font-family: ui-monospace, Consolas, monospace; }
+.swatch .meta span { display: block; font-size: 11px; color: var(--text-3); margin-top: 2px; line-height: 1.4; }
+.swatch .copied { position: absolute; inset-inline-end: 8px; top: 8px; font-size: 10px; font-weight: 600; background: rgba(0,0,0,.55); color: #fff; padding: 2px 8px; border-radius: 999px; opacity: 0; transition: opacity .2s; }
+.swatch.did .copied { opacity: 1; }
+
+.type-row { display: grid; grid-template-columns: 170px 1fr; gap: 16px; align-items: baseline; padding: 14px 0; border-bottom: 1px solid var(--line-soft); }
+.type-row:last-child { border-bottom: 0; }
+.type-row .spec { font-size: 11px; color: var(--text-3); font-family: ui-monospace, Consolas, monospace; direction: ltr; text-align: start; }
+@media (max-width: 600px) { .type-row { grid-template-columns: 1fr; gap: 4px; } }
+
+.radius-box { height: 84px; background: var(--card); border: 2px solid var(--terracotta); display: flex; align-items: end; padding: 10px; font-size: 11px; font-weight: 600; color: var(--text-3); }
+.shadow-box { height: 110px; border-radius: 22px; background: var(--card); display: flex; align-items: end; padding: 12px; font-size: 11px; font-weight: 600; color: var(--text-3); }
+.space-bar { height: 12px; border-radius: 4px; background: linear-gradient(90deg, var(--coral-peach), var(--terracotta)); }
+.icon-cell { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 12px 6px; border-radius: 16px; background: var(--card); font-size: 10px; color: var(--text-3); text-align: center; }
+.icon-cell .i { width: 20px; height: 20px; color: var(--text); }
+
+/* =====================================================================
+   SIGNATURE SURFACES
+   ===================================================================== */
+.mesh-header {
+  background-color: #EE7644;
+  background-image:
+    radial-gradient(at 15% 12%, #D94E28 0px, transparent 58%),
+    radial-gradient(at 88% 18%, #F3B28E 0px, transparent 54%),
+    radial-gradient(at 45% 52%, #EE7644 0px, transparent 62%),
+    radial-gradient(at 10% 78%, #B9B5B5 0px, transparent 65%),
+    radial-gradient(at 85% 82%, #E89B74 0px, transparent 58%);
+}
+.dark .mesh-header {
+  background-color: #9C3A1E;
+  background-image:
+    radial-gradient(at 15% 12%, #6E2511 0px, transparent 58%),
+    radial-gradient(at 88% 18%, #A85232 0px, transparent 54%),
+    radial-gradient(at 45% 52%, #7D2D17 0px, transparent 62%),
+    radial-gradient(at 10% 78%, #2E2B2B 0px, transparent 65%),
+    radial-gradient(at 85% 82%, #8C3B22 0px, transparent 58%);
+}
+.pattern-premium { position: relative; isolation: isolate; }
+.pattern-premium::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 260' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='white' stroke-linecap='round'%3E%3Cpath d='M-20 190 C60 120 140 250 230 170 S370 90 430 140' stroke-opacity='.30' stroke-width='1.4'/%3E%3Cpath d='M-20 215 C70 150 150 275 240 195 S375 115 430 165' stroke-opacity='.22' stroke-width='1.2'/%3E%3Cpath d='M-20 240 C80 180 160 300 250 220 S380 140 430 190' stroke-opacity='.15' stroke-width='1'/%3E%3Cpath d='M-20 165 C50 90 130 225 220 145 S365 65 430 115' stroke-opacity='.22' stroke-width='1.2'/%3E%3Cpath d='M-20 140 C40 60 120 200 210 120 S360 40 430 90' stroke-opacity='.14' stroke-width='1'/%3E%3Ccircle cx='330' cy='50' r='92' stroke-opacity='.20' stroke-width='1.4'/%3E%3Ccircle cx='330' cy='50' r='60' stroke-opacity='.16' stroke-width='1.2'/%3E%3Ccircle cx='330' cy='50' r='28' stroke-opacity='.14' stroke-width='1'/%3E%3C/g%3E%3Ccircle cx='330' cy='50' r='92' fill='white' fill-opacity='.06'/%3E%3Ccircle cx='40' cy='235' r='70' fill='white' fill-opacity='.07'/%3E%3C/svg%3E") center / cover no-repeat;
+}
+.pattern-premium::after { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(135deg, rgb(255 255 255/.18) 0%, transparent 38%); box-shadow: inset 0 1px 1px rgb(255 255 255/.45); }
+.policy-card { background-color: #17171a; background-image: radial-gradient(120% 90% at 100% 0%, rgba(238,118,68,.55) 0%, transparent 55%), radial-gradient(90% 70% at 0% 100%, rgba(217,78,40,.38) 0%, transparent 60%), linear-gradient(160deg, #2b2b30 0%, #17171a 70%); }
+.policy-card-expired { background-color: #2a2a2d; background-image: linear-gradient(160deg, #3a3a3e 0%, #232326 80%); }
+.policy-card-sheen { background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.09) 50%, transparent 62%); }
+.policy-chip { background: linear-gradient(135deg, #f6d9a8 0%, #d9a45b 55%, #f1cf94 100%); }
+
+.glass { background: rgba(255,255,255,.2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.3); }
+
+/* =====================================================================
+   COMPONENTS
+   ===================================================================== */
+/* ---- Card ---- */
+.card { background: var(--card); border-radius: var(--r-card); padding: 20px; box-shadow: var(--shadow-soft); border: 1px solid var(--card-border); transition: background-color .3s; }
+.card-sm { border-radius: var(--r-ecard); }
+.card-title { font-size: 18px; font-weight: 700; }
+.section-title { font-size: 16px; font-weight: 700; }
+.muted { color: var(--text-3); font-size: 12px; }
+.icon-tile { width: 44px; height: 44px; border-radius: 16px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; background: rgba(217,78,40,.1); color: var(--terracotta); }
+.icon-tile.lg { width: 56px; height: 56px; }
+.icon-tile.neutral { background: var(--field); }
+.icon-tile.sm { width: 40px; height: 40px; }
+
+/* ---- Buttons ---- */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: 999px; font-size: 14px; font-weight: 600; transition: transform .2s, box-shadow .2s, opacity .2s, background-color .2s; -webkit-tap-highlight-color: transparent; white-space: nowrap; }
+.btn:disabled { opacity: .75; cursor: not-allowed; }
+.btn-block { width: 100%; padding-top: 14px; padding-bottom: 14px; }
+.btn-sm { min-height: 36px; padding: 0 14px; font-size: 12px; }
+.btn-3d { color: #fff; background: linear-gradient(180deg, #3A3A3E 0%, #2B2B2E 52%, #1D1D20 100%);
+  box-shadow: 0 8px 18px -6px rgba(24,24,27,.34), 0 2px 4px -1px rgba(24,24,27,.2), inset 0 1px 1px rgba(255,255,255,.24), inset 0 -1.5px 2px rgba(0,0,0,.55); }
+.btn-3d:active:not(:disabled) { transform: translateY(1px) scale(.985); box-shadow: 0 3px 8px -3px rgba(24,24,27,.28), inset 0 2px 4px rgba(0,0,0,.55); }
+.dark .btn-3d { background: linear-gradient(180deg, #F37D4C 0%, #E05A36 52%, #C44322 100%);
+  box-shadow: 0 8px 20px -6px rgba(217,78,40,.45), 0 2px 4px -1px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.38), inset 0 -1.5px 2px rgba(92,22,6,.65); }
+.btn-3d-light { color: #27272a; background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFA 58%, #F1F1F3 100%);
+  box-shadow: 0 4px 10px -3px rgba(24,24,27,.09), 0 1px 2px rgba(24,24,27,.04), inset 0 1px 1px rgba(255,255,255,.95), inset 0 -1px 1.5px rgba(24,24,27,.08); }
+.btn-3d-light:active:not(:disabled) { transform: translateY(1px) scale(.98); box-shadow: 0 1px 3px rgba(24,24,27,.08), inset 0 1.5px 3px rgba(24,24,27,.14); }
+.dark .btn-3d-light { color: #f4f4f5; background: linear-gradient(180deg, #2B2B2F 0%, #222226 58%, #1A1A1D 100%);
+  box-shadow: 0 5px 12px -4px rgba(0,0,0,.55), inset 0 1px 1px rgba(255,255,255,.12), inset 0 -1px 2px rgba(0,0,0,.65); }
+/* Brand (terracotta) 3D — extra: for single emphasis on mesh/hero contexts */
+.btn-brand { color: #fff; background: linear-gradient(180deg, #F37D4C 0%, #E05A36 52%, #C44322 100%);
+  box-shadow: 0 8px 20px -6px rgba(217,78,40,.45), 0 2px 4px -1px rgba(0,0,0,.18), inset 0 1px 1px rgba(255,255,255,.38), inset 0 -1.5px 2px rgba(92,22,6,.55); }
+.btn-brand:active:not(:disabled) { transform: translateY(1px) scale(.985); }
+.btn-field { background: var(--field); font-size: 12px; padding: 0 16px; }
+.btn-field:active { transform: scale(.95); }
+.btn-tint { background: rgba(217,78,40,.1); color: var(--terracotta); }
+.btn-tint:active { transform: scale(.95); }
+.btn-ghost { color: var(--terracotta); font-size: 12px; padding: 0 12px; }
+.btn-ghost:active { transform: scale(.95); }
+.btn-danger { background: var(--err-bg); color: var(--err-fg); }
+.btn-white { background: rgba(255,255,255,.9); color: #18181b; padding: 0 16px; }
+.btn-white:active { transform: scale(.95); }
+.link { color: var(--link-c); font-weight: 600; font-size: 12px; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; }
+.link:hover { text-decoration: underline; }
+.icon-btn { width: 44px; height: 44px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; position: relative; transition: transform .2s; flex-shrink: 0; }
+.icon-btn:active { transform: scale(.9); }
+.icon-btn.glass-pill, .glass-pill { background: rgba(255,255,255,.8); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.7); box-shadow: var(--shadow-soft); }
+.dark .glass-pill { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.15); }
+.glass-pill.text { width: auto; padding: 0 12px; gap: 6px; font-size: 12px; font-weight: 600; height: 44px; border-radius: 999px; display: inline-flex; align-items: center; }
+.icon-btn.plain:active { background: var(--field); }
+.count-badge { position: absolute; top: -4px; inset-inline-end: -4px; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; background: var(--terracotta); color: #fff; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.fab { width: 56px; height: 56px; border-radius: 20px; }
+
+/* ---- Form fields ---- */
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field > label, .f-label { margin-inline-start: 4px; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.f-help { margin-inline-start: 4px; font-size: 11px; color: var(--text-3); }
+.f-error { margin-inline-start: 4px; font-size: 11px; font-weight: 500; color: var(--err-fg); display: flex; align-items: center; gap: 4px; }
+.control { position: relative; }
+.control > .lead { position: absolute; inset-block: 0; inset-inline-start: 0; padding-inline-start: 14px; display: flex; align-items: center; pointer-events: none; color: var(--text-4); transition: color .2s; }
+.control > .lead.top { align-items: flex-start; padding-top: 15px; }
+.control:focus-within > .lead { color: var(--terracotta-focus); }
+.control > .trail { position: absolute; inset-block: 0; inset-inline-end: 0; padding-inline-end: 14px; display: flex; align-items: center; color: var(--text-4); }
+.control > button.trail:hover { color: var(--text-2); }
+.input {
+  width: 100%; padding: 12px 16px 12px 40px; padding-inline-start: 40px; padding-inline-end: 16px; font-size: 16px;
+  background: var(--field); border-radius: var(--r-input); border: 1px solid transparent; color: var(--text); outline: none;
+  transition: background-color .2s, border-color .2s, box-shadow .2s; appearance: none; -webkit-appearance: none;
+}
+.input::placeholder { color: var(--text-4); }
+.input.has-trail { padding-inline-end: 44px; }
+.input.no-lead { padding-inline-start: 16px; }
+.input:focus { background: var(--field-focus); border-color: var(--terracotta-focus); box-shadow: 0 0 0 4px rgba(224,90,54,.12); }
+.input.is-error { border-color: rgba(217,78,40,.6); background: rgba(217,78,40,.06); }
+.input.is-error:focus { box-shadow: 0 0 0 4px rgba(217,78,40,.14); }
+.input:disabled { opacity: .55; cursor: not-allowed; }
+textarea.input { resize: vertical; min-height: 96px; }
+select.input { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a1a1aa' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-inline-end: 40px; }
+[dir="rtl"] select.input { background-position: left 14px center; }
+.input-prefix { display: flex; align-items: center; border-radius: var(--r-input); background: var(--field); border: 1px solid transparent; transition: all .2s; direction: ltr; }
+.input-prefix:focus-within { background: var(--field-focus); border-color: var(--terracotta-focus); box-shadow: 0 0 0 4px rgba(224,90,54,.12); }
+.input-prefix .i { margin-inline-start: 16px; color: var(--text-4); }
+.input-prefix .pre { padding-inline-start: 10px; font-weight: 600; color: var(--text-3); }
+.input-prefix input { flex: 1; min-width: 0; background: transparent; border: 0; outline: none; padding: 12px 16px 12px 8px; letter-spacing: .03em; color: var(--text); }
+.otp { width: 100%; padding: 12px 16px; text-align: center; font-size: 18px; letter-spacing: .5em; background: var(--field); border-radius: var(--r-input); border: 1px solid transparent; outline: none; color: var(--text); transition: all .2s; direction: ltr; }
+.otp:focus { background: var(--field-focus); border-color: var(--terracotta-focus); box-shadow: 0 0 0 4px rgba(224,90,54,.12); }
+.otp-boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; direction: ltr; }
+.otp-boxes input { width: 100%; aspect-ratio: 1 / 1.15; text-align: center; font-size: 20px; font-weight: 700; border-radius: 16px; background: var(--field); border: 1px solid transparent; outline: none; color: var(--text); transition: all .2s; }
+.otp-boxes input:focus { background: var(--field-focus); border-color: var(--terracotta-focus); box-shadow: 0 0 0 4px rgba(224,90,54,.12); }
+
+/* ---- Switch (no checkboxes) ---- */
+.switch { position: relative; width: 40px; height: 22px; border-radius: 999px; background: #e4e4e7; flex-shrink: 0; transition: background-color .2s; }
+.dark .switch { background: #3f3f46; }
+.switch[aria-checked="true"] { background: var(--switch-on); }
+.switch .thumb { position: absolute; top: 2px; inset-inline-start: 2px; width: 18px; height: 18px; border-radius: 999px; background: #fff; transition: transform .2s; box-shadow: 0 2px 5px rgb(0 0 0/.22), inset 0 1px 0 rgb(255 255 255/.9); }
+.switch[aria-checked="true"] .thumb { transform: translateX(18px); }
+[dir="rtl"] .switch[aria-checked="true"] .thumb { transform: translateX(-18px); }
+.switch:disabled { opacity: .5; cursor: not-allowed; }
+.switch-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 44px; padding: 0 2px; }
+.switch-row > span { font-size: 14px; font-weight: 500; color: var(--text-2); }
+
+/* ---- Segmented toggle ---- */
+.segmented { position: relative; display: grid; grid-auto-columns: 1fr; grid-auto-flow: column; gap: 4px; padding: 4px; border-radius: 999px; background: var(--field); }
+.segmented .thumb { position: absolute; top: 4px; bottom: 4px; inset-inline-start: 4px; border-radius: 999px; background: #fff; box-shadow: var(--shadow-soft), 0 1px 2px rgba(0,0,0,.05); transition: transform .3s ease-out; }
+.dark .segmented .thumb { background: #3f3f46; }
+.segmented button { position: relative; z-index: 1; min-height: 44px; border-radius: 999px; padding: 0 12px; font-size: 14px; font-weight: 600; color: var(--text-3); transition: color .3s; }
+.segmented button[aria-selected="true"] { color: var(--text); }
+
+/* ---- Filter pills ---- */
+.filters { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 4px; }
+.filter { min-height: 44px; flex-shrink: 0; border-radius: 999px; padding: 0 16px; font-size: 12px; font-weight: 600; transition: all .2s; background: var(--card); color: var(--text-3); border: 1px solid var(--line-soft); }
+.dark .filter { color: #d4d4d8; border-color: #27272a; }
+.filter[aria-pressed="true"] { background: var(--filter-on-bg); color: #fff; border-color: transparent; }
+
+/* ---- Selectable option cards (radio replacement) — extra ---- */
+.opt-card { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 22px; background: var(--card); border: 1.5px solid var(--line-soft); text-align: start; width: 100%; transition: all .2s; }
+.opt-card .dot { width: 20px; height: 20px; border-radius: 999px; border: 2px solid var(--line); flex-shrink: 0; display: grid; place-items: center; transition: all .2s; margin-inline-start: auto; }
+.opt-card[aria-checked="true"] { border-color: var(--terracotta); background: color-mix(in srgb, var(--terracotta) 6%, var(--card)); box-shadow: 0 0 0 4px rgba(224,90,54,.08); }
+.opt-card[aria-checked="true"] .dot { border-color: var(--terracotta); background: var(--terracotta); box-shadow: inset 0 0 0 3px var(--card); }
+
+/* ---- Stepper (qty) — extra ---- */
+.qty { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 999px; background: var(--field); }
+.qty button { width: 36px; height: 36px; border-radius: 999px; display: grid; place-items: center; background: var(--card); box-shadow: var(--shadow-chip); }
+.qty button:active { transform: scale(.9); }
+.qty output { min-width: 32px; text-align: center; font-weight: 700; }
+
+/* ---- Range — extra ---- */
+.range { -webkit-appearance: none; appearance: none; width: 100%; height: 8px; border-radius: 999px; background: linear-gradient(to right, var(--terracotta) var(--p, 50%), var(--field) var(--p, 50%)); outline: none; }
+[dir="rtl"] .range { background: linear-gradient(to left, var(--terracotta) var(--p, 50%), var(--field) var(--p, 50%)); }
+.range::-webkit-slider-thumb { -webkit-appearance: none; width: 24px; height: 24px; border-radius: 999px; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0/.25), inset 0 1px 0 #fff; cursor: pointer; border: 0; }
+.range::-moz-range-thumb { width: 24px; height: 24px; border-radius: 999px; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0/.25); border: 0; cursor: pointer; }
+
+/* ---- Dropzone + file item ---- */
+.dropzone { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 128px; width: 100%; padding: 24px 16px; border-radius: 22px; border: 2px dashed rgba(217,78,40,.4); background: rgba(217,78,40,.05); color: var(--terracotta); transition: transform .2s; }
+.dropzone:active { transform: scale(.99); }
+.dropzone .circle { width: 48px; height: 48px; border-radius: 999px; background: rgba(217,78,40,.1); display: grid; place-items: center; }
+.file-item { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 16px; background: var(--field); }
+.file-item .ico { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--card); color: var(--terracotta); flex-shrink: 0; }
+.file-item .name { font-size: 14px; font-weight: 600; word-break: break-word; }
+.file-item .meta { font-size: 11px; color: var(--text-3); }
+.mini-progress { height: 4px; border-radius: 999px; background: var(--card); overflow: hidden; margin-top: 6px; }
+.mini-progress > i { display: block; height: 100%; background: var(--terracotta); border-radius: inherit; }
+
+/* ---- Chips / badges ---- */
+.chip { display: inline-flex; align-items: center; gap: 4px; padding: 4px 12px; border-radius: 999px; font-size: 11px; font-weight: 600; white-space: nowrap; }
+.chip-xs { padding: 2px 10px; font-size: 10px; }
+.chip-accent { background: rgba(243,178,142,.35); color: #B54120; }
+.dark .chip-accent { color: var(--soft-peach); background: rgba(217,78,40,.22); }
+.chip-neutral { background: var(--field); color: #52525b; }
+.dark .chip-neutral { color: #d4d4d8; }
+.chip-badge { background: rgba(238,118,68,.15); color: var(--link-c); }
+.chip-solid { background: var(--terracotta); color: #fff; }
+.chip-glass { background: rgba(255,255,255,.2); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,.35); color: #fff; }
+.ring { box-shadow: inset 0 0 0 1px rgba(0,0,0,.05); }
+.dark .ring { box-shadow: inset 0 0 0 1px rgba(255,255,255,.1); }
+.tone-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.tone-warn { background: var(--warn-bg); color: var(--warn-fg); }
+.tone-err { background: var(--err-bg); color: var(--err-fg); }
+.tone-info { background: var(--info-bg); color: var(--info-fg); }
+.tone-neu { background: var(--neu-bg); color: var(--neu-fg); }
+.tone-muted { background: var(--muted-bg); color: var(--muted-fg); }
+.dot-unread { width: 10px; height: 10px; border-radius: 999px; background: var(--terracotta); flex-shrink: 0; }
+.dot-live { width: 8px; height: 8px; border-radius: 999px; background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,.2); }
+
+/* ---- Avatar ---- */
+.avatar { width: 44px; height: 44px; border-radius: 16px; background: var(--field); display: grid; place-items: center; font-weight: 700; font-size: 14px; color: var(--terracotta); flex-shrink: 0; }
+.avatar.round { border-radius: 999px; }
+.avatar.xl { width: 80px; height: 80px; border-radius: 999px; padding: 4px; background: rgba(255,255,255,.2); box-shadow: 0 0 0 1px rgba(255,255,255,.5), 0 10px 24px -8px rgb(0 0 0/.35); }
+.avatar.xl > span { width: 100%; height: 100%; border-radius: 999px; background: #fff; display: grid; place-items: center; font-size: 24px; color: var(--terracotta); }
+.avatar-stack { display: flex; }
+.avatar-stack .avatar { width: 36px; height: 36px; border-radius: 999px; border: 2px solid var(--card); font-size: 12px; margin-inline-start: -10px; background: var(--cream); }
+.avatar-stack .avatar:first-child { margin-inline-start: 0; }
+.family-pick { display: flex; flex-direction: column; align-items: center; gap: 6px; width: 64px; flex-shrink: 0; font-size: 11px; font-weight: 600; color: var(--text-3); }
+.family-pick .avatar { width: 56px; height: 56px; border-radius: 999px; border: 2px solid transparent; transition: all .2s; }
+.family-pick[aria-pressed="true"] { color: var(--text); }
+.family-pick[aria-pressed="true"] .avatar { border-color: var(--terracotta); box-shadow: 0 0 0 4px rgba(224,90,54,.12); background: var(--cream); }
+
+/* ---- Banners ---- */
+.banner { display: flex; align-items: flex-start; gap: 8px; padding: 10px 14px; border-radius: 16px; font-size: 12px; font-weight: 500; }
+.banner .i { margin-top: 1px; }
+.banner b { font-weight: 700; }
+
+/* ---- List rows ---- */
+.list-card { background: var(--card); border-radius: var(--r-card); padding: 8px; box-shadow: var(--shadow-soft); border: 1px solid var(--card-border); }
+.list-row { display: flex; align-items: center; gap: 12px; min-height: 48px; width: 100%; padding: 8px; border-radius: 16px; text-align: start; transition: background .15s; }
+button.list-row:active, a.list-row:active { background: var(--field); }
+.list-row .t { flex: 1; font-size: 14px; font-weight: 600; min-width: 0; }
+.list-row .sub { display: block; font-size: 12px; font-weight: 400; color: var(--text-3); }
+.kv-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 10px 12px; border-radius: 16px; }
+.kv-row .k { font-size: 12px; font-weight: 600; color: var(--text-3); }
+.kv-row .v { font-size: 14px; font-weight: 600; text-align: end; word-break: break-all; }
+.group-label { padding: 0 8px; margin-bottom: 8px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .1em; color: var(--text-3); }
+.dir-item { display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 16px; background: var(--row); }
+
+/* ---- Info tiles ---- */
+.kv-tile { border-radius: 16px; background: var(--field); padding: 10px; min-width: 0; font-size: 11px; }
+.kv-tile dt { color: var(--text-3); }
+.kv-tile dd { margin-top: 4px; font-size: 12px; font-weight: 700; word-break: break-word; }
+.amount-box { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; border-radius: 16px; background: var(--cream); padding: 12px; }
+.amount-box .lbl { font-size: 11px; color: var(--text-3); }
+.amount-box .val { font-size: 16px; font-weight: 700; letter-spacing: -.01em; }
+
+/* ---- Progress ---- */
+.progress { height: 8px; width: 100%; border-radius: 999px; background: #fff; overflow: hidden; }
+.dark .progress { background: #3f3f46; }
+.progress.on-field { background: var(--field); }
+.progress > i { display: block; height: 100%; border-radius: 999px; background: var(--terracotta); transition: width .5s; }
+.progress.warn > i { background: #f59e0b; } .progress.ok > i { background: #10b981; }
+.ring-meter { --v: 64; width: 112px; height: 112px; border-radius: 999px; display: grid; place-items: center;
+  background: conic-gradient(var(--terracotta) calc(var(--v) * 1%), var(--field) 0); }
+.ring-meter > div { width: 88px; height: 88px; border-radius: 999px; background: var(--card); display: grid; place-items: center; text-align: center; }
+
+/* ---- Steps ---- */
+.steps { display: flex; align-items: flex-start; }
+.steps li { position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.steps li .bar { position: absolute; top: 20px; transform: translateY(-50%); height: 2px; border-radius: 999px; inset-inline-end: 50%; width: 100%; background: var(--line); transition: background .3s; }
+.steps li.done .bar, .steps li.cur .bar { background: var(--terracotta); }
+.steps .bubble { position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); color: var(--text-4); display: grid; place-items: center; transition: all .3s; }
+.steps li.cur .bubble { border-color: var(--terracotta); color: var(--terracotta); }
+.steps li.done .bubble { background: var(--terracotta); border-color: var(--terracotta); color: #fff; }
+.steps .lbl { font-size: 11px; font-weight: 600; color: var(--text-4); }
+.steps li.cur .lbl { color: var(--text); }
+
+/* ---- Timeline — extra ---- */
+.timeline li { position: relative; display: flex; gap: 12px; padding-bottom: 18px; }
+.timeline li:last-child { padding-bottom: 0; }
+.timeline li::before { content: ''; position: absolute; inset-inline-start: 15px; top: 32px; bottom: 0; width: 2px; background: var(--line); }
+.timeline li:last-child::before { display: none; }
+.timeline li.done::before { background: var(--terracotta); }
+.timeline .node { width: 32px; height: 32px; border-radius: 999px; display: grid; place-items: center; flex-shrink: 0; background: var(--field); color: var(--text-4); }
+.timeline li.done .node { background: var(--terracotta); color: #fff; }
+.timeline li.cur .node { background: rgba(217,78,40,.12); color: var(--terracotta); box-shadow: 0 0 0 4px rgba(224,90,54,.1); }
+.timeline .tt { font-size: 14px; font-weight: 600; } .timeline .td { font-size: 11px; color: var(--text-3); }
+
+/* ---- Carousel dots ---- */
+.dots { display: flex; justify-content: center; gap: 6px; }
+.dots span { height: 6px; width: 6px; border-radius: 999px; background: #d4d4d8; transition: all .3s; }
+.dark .dots span { background: #52525b; }
+.dots span.on { width: 20px; background: var(--terracotta); }
+
+/* ---- Accordion ---- */
+.acc { border-radius: var(--r-card); background: var(--card); box-shadow: var(--shadow-soft); border: 1px solid var(--card-border); overflow: hidden; position: relative; isolation: isolate; }
+.acc-head { display: flex; align-items: flex-start; gap: 12px; width: 100%; padding: 16px; text-align: start; }
+.acc-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s var(--ease-out); }
+.acc-body > div { overflow: hidden; }
+.acc.open .acc-body { grid-template-rows: 1fr; }
+.acc .chev { transition: transform .3s; }
+.acc.open .chev { transform: rotate(180deg); }
+.note { border-radius: 16px; padding: 12px; }
+.note .cap { font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .18em; color: var(--text-3); display: inline-flex; align-items: center; gap: 6px; }
+
+/* ---- Decor helpers ---- */
+.decor-blob { position: absolute; top: -64px; inset-inline-end: -64px; width: 176px; height: 176px; border-radius: 999px; background: rgba(217,78,40,.1); filter: blur(40px); z-index: -1; pointer-events: none; }
+.decor-icon { position: absolute; bottom: -24px; inset-inline-end: -24px; width: 144px; height: 144px; color: rgba(217,78,40,.07); z-index: -1; pointer-events: none; stroke-width: 2; }
+
+/* ---- Skeleton ---- */
+.sk { background: var(--skeleton); border-radius: 22px; animation: pulse 2s cubic-bezier(.4,0,.6,1) infinite; }
+@keyframes pulse { 50% { opacity: .5; } }
+
+/* ---- Glass tab bar ---- */
+.glass-nav { position: relative; border-radius: 28px; padding: 6px;
+  background: linear-gradient(135deg, rgba(255,255,255,.72), rgba(255,255,255,.46)); -webkit-backdrop-filter: blur(24px) saturate(180%); backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255,255,255,.65); box-shadow: 0 18px 40px -12px rgba(120,50,20,.28), 0 2px 8px rgba(0,0,0,.06), inset 0 1px 1px rgba(255,255,255,.9), inset 0 -1px 1px rgba(255,255,255,.25); }
+.dark .glass-nav { background: linear-gradient(135deg, rgba(48,48,54,.62), rgba(26,26,30,.45)); border-color: rgba(255,255,255,.14);
+  box-shadow: 0 18px 40px -12px rgba(0,0,0,.7), 0 2px 8px rgba(0,0,0,.35), inset 0 1px 1px rgba(255,255,255,.16), inset 0 -1px 1px rgba(255,255,255,.04); }
+.glass-nav ul { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); }
+.nav-pill { position: absolute; top: 6px; bottom: 6px; inset-inline-start: 6px; width: calc((100% - 12px) / 5); border-radius: 22px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(243,125,76,.95), rgba(217,78,40,.92)); box-shadow: 0 8px 18px -6px rgba(217,78,40,.55), inset 0 1px 1px rgba(255,255,255,.45);
+  transform: translateX(calc(var(--tab-i, 0) * 100%)); transition: transform 460ms var(--ease-spring); }
+[dir="rtl"] .nav-pill { transform: translateX(calc(var(--tab-i, 0) * -100%)); }
+.nav-item { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 56px; width: 100%; border-radius: 22px; color: #71717a; transition: color .25s; -webkit-tap-highlight-color: transparent; }
+.dark .nav-item { color: #a1a1aa; }
+.nav-item.is-active { color: #fff; }
+.nav-icon { display: inline-flex; transition: transform 460ms cubic-bezier(0.34,1.7,0.5,1); }
+.nav-item.is-active .nav-icon { transform: translateY(-2px) scale(1.12); }
+.nav-item:active .nav-icon { transform: scale(.88); }
+.nav-label { font-size: 10px; font-weight: 600; line-height: 1; opacity: .85; transition: opacity .25s, transform .35s; }
+.nav-item.is-active .nav-label { opacity: 1; transform: translateY(-1px); }
+
+/* ---- App bar ---- */
+.appbar { display: flex; align-items: center; gap: 8px; }
+.appbar h1 { flex: 1; font-size: 20px; font-weight: 700; letter-spacing: -.02em; }
+.page-title { font-size: 26px; font-weight: 700; letter-spacing: -.02em; }
+
+/* ---- Bottom action bar — extra ---- */
+.action-bar { display: flex; gap: 10px; padding: 12px; border-radius: 28px; }
+
+/* ---- Modal ---- */
+.modal-root { position: fixed; inset: 0; z-index: 100; display: none; align-items: center; justify-content: center; padding: 20px; }
+.modal-root.open { display: flex; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,.5); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); animation: fade .2s both; }
+.modal { position: relative; width: 100%; max-width: 384px; max-height: calc(100dvh - 40px); overflow-y: auto; border-radius: 28px; border: 1px solid var(--card-border); background: var(--card); padding: 20px; box-shadow: var(--shadow-2xl); animation: pop .32s var(--ease-out) both; }
+.modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.modal-head h2 { font-size: 18px; font-weight: 700; }
+.modal.glassy { background: rgba(255,255,255,.9); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); border-color: rgba(255,255,255,.6); text-align: center; padding: 24px; }
+.dark .modal.glassy { background: rgba(30,30,32,.9); border-color: rgba(63,63,70,.6); }
+@keyframes fade { from { opacity: 0; } } @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.97); } }
+.modal-static { position: relative; width: 100%; max-width: 384px; border-radius: 28px; border: 1px solid var(--card-border); background: var(--card); padding: 20px; box-shadow: var(--shadow-2xl); }
+.scan-wrap { position: relative; width: 88px; height: 88px; margin: 0 auto; border-radius: 26px; display: grid; place-items: center; background: rgba(217,78,40,.1); color: var(--terracotta); overflow: hidden; }
+.scan-line { position: absolute; left: 14px; right: 14px; top: 50%; height: 2px; background: #E05A36; box-shadow: 0 0 10px 2px rgba(224,90,54,.6); animation: scan-pulse 1.6s ease-in-out infinite alternate; }
+@keyframes scan-pulse { from { transform: translateY(-12px); } to { transform: translateY(12px); } }
+
+/* ---- Toast (hot-toast style) — extra ---- */
+.toast-host { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 200; display: flex; flex-direction: column; gap: 8px; align-items: center; pointer-events: none; width: min(92vw, 380px); }
+.toast { display: flex; align-items: center; gap: 10px; padding: 10px 14px 10px 10px; border-radius: 999px; background: var(--card); box-shadow: 0 10px 30px -8px rgba(0,0,0,.2), 0 2px 6px rgba(0,0,0,.06); border: 1px solid var(--card-border); font-size: 13px; font-weight: 600; pointer-events: auto; animation: toast-in .4s var(--ease-spring) both; }
+.toast .ti { width: 28px; height: 28px; border-radius: 999px; display: grid; place-items: center; flex-shrink: 0; }
+.toast.out { animation: toast-out .25s ease-in both; }
+@keyframes toast-in { from { opacity: 0; transform: translateY(-16px) scale(.9); } }
+@keyframes toast-out { to { opacity: 0; transform: translateY(-10px) scale(.95); } }
+
+/* ---- Tooltip / popover — extra ---- */
+.tip { position: relative; display: inline-flex; }
+.tip > .bubble { position: absolute; bottom: calc(100% + 10px); left: 50%; transform: translateX(-50%) translateY(4px); background: var(--charcoal-btn); color: #fff; font-size: 11px; font-weight: 600; padding: 6px 10px; border-radius: 10px; white-space: nowrap; opacity: 0; pointer-events: none; transition: all .2s; }
+.dark .tip > .bubble { background: #f4f4f5; color: #18181b; }
+.tip > .bubble::after { content: ''; position: absolute; top: 100%; left: 50%; margin-left: -5px; border: 5px solid transparent; border-top-color: var(--charcoal-btn); }
+.dark .tip > .bubble::after { border-top-color: #f4f4f5; }
+.tip:hover > .bubble, .tip:focus-within > .bubble { opacity: 1; transform: translateX(-50%); }
+.menu { min-width: 200px; padding: 6px; border-radius: 22px; background: var(--card); box-shadow: 0 18px 40px -12px rgba(0,0,0,.22), 0 2px 8px rgba(0,0,0,.05); border: 1px solid var(--card-border); }
+.menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 0 12px; border-radius: 16px; font-size: 14px; font-weight: 600; text-align: start; }
+.menu button:hover { background: var(--field); }
+.menu .sep { height: 1px; background: var(--line-soft); margin: 4px 8px; }
+
+/* ---- Date strip — extra ---- */
+.date-strip { display: flex; gap: 8px; overflow-x: auto; padding: 2px 2px 6px; }
+.date-strip button { flex-shrink: 0; width: 56px; padding: 10px 0; border-radius: 20px; background: var(--card); border: 1px solid var(--line-soft); display: flex; flex-direction: column; align-items: center; gap: 2px; transition: all .2s; }
+.date-strip button small { font-size: 10px; font-weight: 600; text-transform: uppercase; color: var(--text-3); letter-spacing: .06em; }
+.date-strip button b { font-size: 18px; }
+.date-strip button[aria-pressed="true"] { background: var(--filter-on-bg); color: #fff; border-color: transparent; box-shadow: 0 8px 18px -8px rgba(24,24,27,.5); }
+.date-strip button[aria-pressed="true"] small { color: rgba(255,255,255,.75); }
+
+/* ---- Rating — extra ---- */
+.stars { display: inline-flex; gap: 4px; direction: ltr; }
+.stars button { color: #d4d4d8; transition: transform .15s; }
+.dark .stars button { color: #52525b; }
+.stars button.on { color: var(--coral-peach); }
+.stars button.on .i { fill: currentColor; }
+.stars button:active { transform: scale(.85); }
+
+/* ---- Search — extra ---- */
+.search-bar { display: flex; align-items: center; gap: 8px; }
+.search-bar .control { flex: 1; }
+
+/* ---- Device frame ---- */
+.device { width: 390px; max-width: 100%; height: 800px; border-radius: 44px; border: 10px solid #0d0d0f; box-shadow: 0 40px 80px -30px rgba(80,30,10,.45), 0 0 0 1px rgba(0,0,0,.2); background: var(--canvas); overflow: hidden; position: relative; transition: background-color .3s; }
+.device-scroll { height: 100%; overflow-y: auto; }
+.device .tabbar-dock { position: absolute; left: 0; right: 0; bottom: 0; padding: 0 14px 12px; z-index: 5; }
+.notch { position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 110px; height: 30px; background: #0d0d0f; border-radius: 999px; z-index: 10; }
+
+.fade-up { animation: fade-up .4s ease-out both; }
+@keyframes fade-up { from { opacity: 0; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.qr { width: 100%; height: 100%; display: block; }
+</style>
+</head>
+<body>
+
+<!-- =====================================================================
+     LUCIDE ICON SPRITE (subset used by the system)
+     ===================================================================== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="shield-check" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/></symbol>
+  <symbol id="house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+  <symbol id="file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></symbol>
+  <symbol id="headset" viewBox="0 0 24 24"><path d="M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z"/><path d="M21 16v2a4 4 0 0 1-4 4h-5"/></symbol>
+  <symbol id="user-round" viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></symbol>
+  <symbol id="user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+  <symbol id="users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="eye-off" viewBox="0 0 24 24"><path d="M10.733 5.076a10.744 10.744 0 0 1 11.205 6.575 1 1 0 0 1 0 .696 10.747 10.747 0 0 1-1.444 2.49"/><path d="M14.084 14.158a3 3 0 0 1-4.242-4.242"/><path d="M17.479 17.499a10.75 10.75 0 0 1-15.417-5.151 1 1 0 0 1 0-.696 10.75 10.75 0 0 1 4.446-5.143"/><path d="m2 2 20 20"/></symbol>
+  <symbol id="arrow-right" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+  <symbol id="arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="loader" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></symbol>
+  <symbol id="chevron-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+  <symbol id="chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="bell" viewBox="0 0 24 24"><path d="M10.268 21a2 2 0 0 0 3.464 0"/><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"/></symbol>
+  <symbol id="moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+  <symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="languages" viewBox="0 0 24 24"><path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M12 5v14"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="check-check" viewBox="0 0 24 24"><path d="M18 6 7 17l-5-5"/><path d="m22 10-7.5 7.5L13 16"/></symbol>
+  <symbol id="circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="circle-x" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></symbol>
+  <symbol id="hourglass" viewBox="0 0 24 24"><path d="M5 22h14"/><path d="M5 2h14"/><path d="M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22"/><path d="M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2"/></symbol>
+  <symbol id="wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+  <symbol id="send" viewBox="0 0 24 24"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></symbol>
+  <symbol id="ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/></symbol>
+  <symbol id="paperclip" viewBox="0 0 24 24"><path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48"/></symbol>
+  <symbol id="upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" x2="12" y1="3" y2="15"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></symbol>
+  <symbol id="image" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/></symbol>
+  <symbol id="banknote" viewBox="0 0 24 24"><rect width="20" height="12" x="2" y="6" rx="2"/><circle cx="12" cy="12" r="2"/><path d="M6 12h.01M18 12h.01"/></symbol>
+  <symbol id="building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+  <symbol id="clipboard-list" viewBox="0 0 24 24"><rect width="8" height="4" x="8" y="2" rx="1" ry="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11h4"/><path d="M12 16h4"/><path d="M8 11h.01"/><path d="M8 16h.01"/></symbol>
+  <symbol id="landmark" viewBox="0 0 24 24"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18" y2="11"/><line x1="10" x2="10" y1="18" y2="11"/><line x1="14" x2="14" y1="18" y2="11"/><line x1="18" x2="18" y1="18" y2="11"/><polygon points="12 2 20 7 4 7"/></symbol>
+  <symbol id="credit-card" viewBox="0 0 24 24"><rect width="20" height="14" x="2" y="5" rx="2"/><line x1="2" x2="22" y1="10" y2="10"/></symbol>
+  <symbol id="receipt" viewBox="0 0 24 24"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8"/><path d="M12 17.5v-11"/></symbol>
+  <symbol id="stethoscope" viewBox="0 0 24 24"><path d="M11 2v2"/><path d="M5 2v2"/><path d="M5 3H4a2 2 0 0 0-2 2v4a6 6 0 0 0 12 0V5a2 2 0 0 0-2-2h-1"/><path d="M8 15a6 6 0 0 0 12 0v-3"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="heart-pulse" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+  <symbol id="smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="key-round" viewBox="0 0 24 24"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z"/><circle cx="16.5" cy="7.5" r=".5"/></symbol>
+  <symbol id="log-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" x2="9" y1="12" y2="12"/></symbol>
+  <symbol id="triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></symbol>
+  <symbol id="circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></symbol>
+  <symbol id="message-square" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="sliders" viewBox="0 0 24 24"><line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/></symbol>
+  <symbol id="fingerprint" viewBox="0 0 24 24"><path d="M12 10a2 2 0 0 0-2 2c0 1.02-.1 2.51-.26 4"/><path d="M14 13.12c0 2.38 0 6.38-1 8.88"/><path d="M17.29 21.02c.12-.6.43-2.3.5-3.02"/><path d="M2 12a10 10 0 0 1 18-6"/><path d="M2 16h.01"/><path d="M21.8 16c.2-2 .131-5.354 0-6"/><path d="M5 19.5C5.5 18 6 15 6 12a6 6 0 0 1 .34-2"/><path d="M8.65 22c.21-.66.45-1.32.57-2"/><path d="M9 6.8a6 6 0 0 1 9 5.2v2"/></symbol>
+  <symbol id="map-pin" viewBox="0 0 24 24"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+  <symbol id="pill" viewBox="0 0 24 24"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+  <symbol id="copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+  <symbol id="share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" x2="15.42" y1="13.51" y2="17.49"/><line x1="15.41" x2="8.59" y1="6.51" y2="10.49"/></symbol>
+  <symbol id="more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></symbol>
+</svg>
+
+<!-- =====================================================================
+     DOC TOP BAR
+     ===================================================================== -->
+<header class="doc-top">
+  <div class="brand">
+    <span class="icon-tile" style="background:linear-gradient(135deg,var(--coral-peach),var(--terracotta));color:#fff;box-shadow:var(--shadow-soft)"><svg class="i i-24"><use href="#shield-check"/></svg></span>
+    <div>
+      <div style="font-weight:700;font-size:16px;letter-spacing:-.01em">Design System</div>
+      <small>Soft-Minimalist · Kitchen sink</small>
+    </div>
+  </div>
+  <div class="grow"></div>
+  <button class="glass-pill text" id="btnDir" type="button"><svg class="i"><use href="#languages"/></svg><span>العربية / RTL</span></button>
+  <button class="icon-btn glass-pill" id="btnTheme" type="button" aria-label="Toggle theme"><svg class="i i-20" id="themeIco"><use href="#moon"/></svg></button>
+</header>
+
+<div class="doc-wrap">
+  <nav class="doc-nav" aria-label="Sections">
+    <div class="grp">Foundations</div>
+    <a href="#colors">Colour</a>
+    <a href="#type">Typography</a>
+    <a href="#shape">Shape &amp; elevation</a>
+    <a href="#spacing">Spacing &amp; motion</a>
+    <a href="#icons">Iconography</a>
+    <div class="grp">Signature</div>
+    <a href="#surfaces">Mesh &amp; surfaces</a>
+    <div class="grp">Components</div>
+    <a href="#buttons">Buttons</a>
+    <a href="#inputs">Inputs</a>
+    <a href="#selection">Selection controls</a>
+    <a href="#upload">Upload</a>
+    <a href="#chips">Chips &amp; status</a>
+    <a href="#avatars">Avatars</a>
+    <a href="#feedback">Banners &amp; feedback</a>
+    <a href="#cards">Cards</a>
+    <a href="#domain">Domain cards</a>
+    <a href="#lists">Lists &amp; rows</a>
+    <a href="#data">Data display</a>
+    <a href="#nav">Navigation</a>
+    <a href="#overlays">Overlays</a>
+    <div class="grp">Patterns</div>
+    <a href="#screens">Screens</a>
+    <a href="#rules">Rules</a>
+  </nav>
+
+  <main>
+    <!-- =================================================================
+         INTRO
+         ================================================================= -->
+    <section class="mesh-header pattern-premium" style="border-radius:28px;padding:32px 28px;color:#fff;margin-bottom:48px;overflow:hidden;box-shadow:var(--shadow-soft)">
+      <div class="row" style="gap:10px">
+        <span class="glass" style="width:48px;height:48px;border-radius:16px;display:grid;place-items:center"><svg class="i i-24"><use href="#shield-check"/></svg></span>
+        <span class="chip chip-glass">v1.0 · Light &amp; dark · LTR &amp; RTL</span>
+      </div>
+      <h1 style="font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.15;margin-top:18px">Warm, soft, tactile.</h1>
+      <p style="margin-top:8px;max-width:60ch;color:rgba(255,255,255,.9)">A terracotta-peach mesh dissolves into a light canvas; content sits on overlapping white cards with big radii; the primary action is a 3D pill. Every component below supports <b>light &amp; dark</b> and <b>LTR &amp; RTL</b> — use the toggles in the top bar.</p>
+      <div class="row" style="margin-top:18px">
+        <span class="chip chip-glass"><svg class="i i-12"><use href="#check"/></svg> Core</span>
+        <span class="chip" style="background:rgba(255,255,255,.9);color:#B54120">Extra — new, on-system</span>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         COLOURS
+         ================================================================= -->
+    <section class="doc-sec" id="colors">
+      <header><div class="kicker">Foundations</div><h2>Colour</h2><p>Defined once as design tokens. Click a swatch to copy its hex. Errors never use pure red fills — terracotta tints carry negative states.</p></header>
+      <div class="panel">
+        <div class="panel-title">Brand</div>
+        <div class="grid g4" id="brandSwatches"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Surfaces — light / dark</div>
+        <div class="grid g4" id="surfaceSwatches"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Text ramp (zinc)</div>
+        <div class="grid g4" id="textSwatches"></div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Status tones — soft tint fill + matching text</div>
+        <div class="row">
+          <span class="chip ring tone-neu"><svg class="i i-12"><use href="#send"/></svg>Submitted</span>
+          <span class="chip ring tone-warn"><svg class="i i-12"><use href="#hourglass"/></svg>Under review</span>
+          <span class="chip ring tone-ok"><svg class="i i-12"><use href="#circle-check"/></svg>Approved</span>
+          <span class="chip ring tone-ok"><svg class="i i-12"><use href="#wallet"/></svg>Paid</span>
+          <span class="chip ring tone-err"><svg class="i i-12"><use href="#circle-x"/></svg>Rejected</span>
+          <span class="chip ring tone-muted"><svg class="i i-12"><use href="#ban"/></svg>Cancelled</span>
+          <span class="chip ring tone-info"><svg class="i i-12"><use href="#info"/></svg>Info <span class="extra-tag" style="margin:0">extra</span></span>
+        </div>
+        <code class="recipe">ok: bg-emerald-500/15 text-emerald-700 (dark:300) · warn: bg-amber-500/15 text-amber-700 · err: bg-terracotta/15 text-link (dark: soft-peach) · neutral: bg-zinc-200/70 text-zinc-700 · info: bg-sky-500/12 text-sky-700</code>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         TYPOGRAPHY
+         ================================================================= -->
+    <section class="doc-sec" id="type">
+      <header><div class="kicker">Foundations</div><h2>Typography</h2><p><b>Poppins</b> (400 / 600) for Latin and <b>Noto Sans Arabic</b> for RTL — loaded from Google Fonts. Form fields are never below 16px (iOS zoom guard).</p></header>
+      <div class="panel">
+        <div class="type-row"><div class="spec">Hero · 34px / 700 / -3%</div><div style="font-size:34px;font-weight:700;letter-spacing:-.03em;line-height:1.15">Your Health <span style="color:var(--terracotta)">Our Priority</span></div></div>
+        <div class="type-row"><div class="spec">Screen headline · 26–28px / 700</div><div style="font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Welcome back, Alex</div></div>
+        <div class="type-row"><div class="spec">Sub-page title · 20px / 700</div><div style="font-size:20px;font-weight:700;letter-spacing:-.02em">Raise a claim</div></div>
+        <div class="type-row"><div class="spec">Card title · 18px / 700</div><div class="card-title">Verification</div></div>
+        <div class="type-row"><div class="spec">Section · 16px / 700</div><div class="section-title">Health cards</div></div>
+        <div class="type-row"><div class="spec">Amount · 16px / 700 / -1%</div><div style="font-size:16px;font-weight:700;letter-spacing:-.01em">$1,250.00</div></div>
+        <div class="type-row"><div class="spec">Input · 16px / 400 (min)</div><div style="font-size:16px">name@example.com</div></div>
+        <div class="type-row"><div class="spec">Body · 14px / 400–600</div><div style="font-size:14px">Submit a reimbursement claim with your invoice and documents.</div></div>
+        <div class="type-row"><div class="spec">Label · 12px / 600 / zinc-700</div><div style="font-size:12px;font-weight:600;color:var(--text-2)">Password</div></div>
+        <div class="type-row"><div class="spec">Helper · 12px / zinc-500</div><div class="muted">We are here to help.</div></div>
+        <div class="type-row"><div class="spec">Chip / caption · 11px / 600</div><div style="font-size:11px;font-weight:600">Valid until 31 Dec 2026</div></div>
+        <div class="type-row"><div class="spec">Overline · 10px / 600 / caps / 18%</div><div style="font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--text-3)">Policy</div></div>
+        <div class="type-row"><div class="spec">Arabic · Noto Sans Arabic</div><div dir="rtl" style="font-family:'Noto Sans Arabic';font-size:22px;font-weight:700">صحتك أولويتنا — بطاقة التأمين الرقمية</div></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SHAPE & ELEVATION
+         ================================================================= -->
+    <section class="doc-sec" id="shape">
+      <header><div class="kicker">Foundations</div><h2>Shape &amp; elevation</h2><p>Big radii everywhere. Interactive elements are full pills; containers step from 16 → 22 → 28px. Shadows are diffuse and low-opacity.</p></header>
+      <div class="panel">
+        <div class="panel-title">Radii</div>
+        <div class="grid g4">
+          <div><div class="radius-box" style="border-radius:12px">12 · file icon, sub-select</div></div>
+          <div><div class="radius-box" style="border-radius:16px">16 · input, banner, tile</div></div>
+          <div><div class="radius-box" style="border-radius:22px">22 · e-card, quick action</div></div>
+          <div><div class="radius-box" style="border-radius:26px">26 · health card</div></div>
+          <div><div class="radius-box" style="border-radius:28px">28 · card, modal, tab bar</div></div>
+          <div><div class="radius-box" style="border-radius:44px">44 · device frame</div></div>
+          <div><div class="radius-box" style="border-radius:999px;justify-content:center;align-items:center">full · button, chip</div></div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Shadows</div>
+        <div class="grid g4">
+          <div class="shadow-box" style="box-shadow:var(--shadow-soft)">soft-elevation</div>
+          <div class="shadow-box" style="box-shadow:var(--shadow-chip)">pill-chip</div>
+          <div class="shadow-box" style="box-shadow:0 8px 18px -6px rgba(217,78,40,.55)">terracotta glow</div>
+          <div class="shadow-box" style="box-shadow:0 18px 40px -12px rgba(120,50,20,.28),0 2px 8px rgba(0,0,0,.06)">glass-nav</div>
+          <div class="shadow-box" style="box-shadow:var(--shadow-2xl)">modal · 2xl</div>
+        </div>
+        <code class="recipe">--shadow-soft-elevation: 0 12px 32px -8px rgb(0 0 0/.06)   dark: 0 14px 34px -8px rgb(0 0 0/.45)</code>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SPACING & MOTION
+         ================================================================= -->
+    <section class="doc-sec" id="spacing">
+      <header><div class="kicker">Foundations</div><h2>Spacing &amp; motion</h2><p>Single-column rhythm on a 4px grid. Motion is subtle and springy; everything honours <code>prefers-reduced-motion</code>.</p></header>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="panel-title">Spacing scale</div>
+          <div class="stack" style="gap:10px" id="spaceScale"></div>
+          <code class="recipe">gutter px-5 · card p-5 · fields space-y-3.5 · label→input space-y-1.5 · CTA pt-1.5 · touch ≥ 44px</code>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Motion tokens</div>
+          <div class="stack" style="gap:8px;font-size:13px">
+            <div class="kv-row" style="background:var(--card)"><span class="k">Theme switch</span><span class="v">colors 300ms</span></div>
+            <div class="kv-row" style="background:var(--card)"><span class="k">Buttons / switch</span><span class="v">200ms</span></div>
+            <div class="kv-row" style="background:var(--card)"><span class="k">Segmented thumb</span><span class="v">300ms ease-out</span></div>
+            <div class="kv-row" style="background:var(--card)"><span class="k">Tab pill</span><span class="v">460ms spring (.34,1.45,.5,1)</span></div>
+            <div class="kv-row" style="background:var(--card)"><span class="k">Page in / fade-up</span><span class="v">320–400ms, stagger 50–60ms</span></div>
+            <div class="kv-row" style="background:var(--card)"><span class="k">Press</span><span class="v">active:scale-90 … 98</span></div>
+          </div>
+          <button class="btn btn-3d-light" style="margin-top:12px" id="replayFade" type="button">Replay fade-up</button>
+          <div class="grid g3" style="margin-top:12px" id="fadeDemo"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ICONS
+         ================================================================= -->
+    <section class="doc-sec" id="icons">
+      <header><div class="kicker">Foundations</div><h2>Iconography</h2><p>Lucide , 2px stroke. 22px tab bar · 20px header / tiles · 16px forms · 14px small · 12px chips. Directional icons flip in RTL.</p></header>
+      <div class="panel"><div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px" id="iconGrid"></div></div>
+    </section>
+
+    <!-- =================================================================
+         SURFACES
+         ================================================================= -->
+    <section class="doc-sec" id="surfaces">
+      <header><div class="kicker">Signature</div><h2>Mesh &amp; surfaces</h2><p>The terracotta mesh is the brand's signature: five radial gradients on a coral base, soft-light wave overlay, and a dissolve into the canvas.</p></header>
+      <div class="grid g2">
+        <div class="panel" style="padding:0;overflow:hidden">
+          <div class="mesh-header" style="position:relative;height:260px;color:#fff;text-align:center;padding-top:38px;overflow:hidden">
+            <svg viewBox="0 0 400 220" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.35;mix-blend-mode:soft-light"><path d="M0 150 C 90 90, 170 210, 260 140 S 360 110, 400 150 V220 H0Z" fill="white"/><path d="M0 110 C 80 60, 170 150, 270 90 S 360 60, 400 100" fill="none" stroke="white" stroke-width="2"/></svg>
+            <div style="position:relative">
+              <span class="glass" style="width:48px;height:48px;border-radius:16px;display:inline-grid;place-items:center"><svg class="i i-24"><use href="#shield-check"/></svg></span>
+              <p style="font-size:12px;font-weight:500;color:rgba(255,255,255,.9);margin-top:10px">Brand</p>
+              <p style="font-size:26px;font-weight:700;letter-spacing:-.02em">Welcome back</p>
+              <span class="chip chip-glass" style="margin-top:10px;padding:4px 12px 4px 4px;gap:8px"><span style="width:28px;height:28px;border-radius:999px;background:var(--coral-peach);display:grid;place-items:center"><svg class="i i-14"><use href="#fingerprint"/></svg></span>Face ID ready<svg class="i i-14 flip-rtl"><use href="#chevron-right"/></svg></span>
+            </div>
+            <div style="position:absolute;left:0;right:0;bottom:0;height:80px;background:linear-gradient(to top,var(--canvas),transparent)"></div>
+          </div>
+          <div style="padding:0 20px 20px;margin-top:-36px;position:relative">
+            <div class="card"><p class="section-title">Card overlaps mesh</p><p class="muted">-mt-9 · px-5 gutter · p-5 · border-white/80</p></div>
+          </div>
+        </div>
+        <div class="stack">
+          <div class="mesh-header pattern-premium" style="border-radius:28px;padding:24px;color:#fff;overflow:hidden;min-height:150px">
+            <p style="font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.8)">pattern-premium</p>
+            <p style="font-size:20px;font-weight:700;margin-top:4px">Contour waves + concentric circles</p>
+            <p style="font-size:12px;color:rgba(255,255,255,.85);margin-top:4px">Hero cards, profile header</p>
+          </div>
+          <div class="policy-card" style="border-radius:28px;padding:24px;color:#fff;position:relative;overflow:hidden;min-height:150px">
+            <div class="policy-card-sheen" style="position:absolute;inset:0"></div>
+            <div style="position:relative;display:flex;justify-content:space-between;align-items:start">
+              <div><p style="font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.7)">policy-card</p><p style="font-size:20px;font-weight:700;margin-top:4px">Premium ticket</p></div>
+              <span class="policy-chip" style="width:42px;height:32px;border-radius:8px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)"></span>
+            </div>
+            <p style="position:relative;font-size:12px;color:rgba(255,255,255,.7);margin-top:24px">Charcoal + terracotta glow + sheen + gold chip</p>
+          </div>
+          <div class="row">
+            <div style="flex:1;height:90px;border-radius:22px;background:linear-gradient(to bottom,#FFF3EA,var(--canvas));border:1px solid var(--line-soft);display:flex;align-items:end;padding:10px;font-size:11px;font-weight:600;color:var(--text-3)">Auth gradient</div>
+            <div style="flex:1;height:90px;border-radius:22px;background:var(--canvas);position:relative;overflow:hidden;border:1px solid var(--line-soft);display:flex;align-items:end;padding:10px;font-size:11px;font-weight:600;color:var(--text-3)"><span style="position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:999px;background:linear-gradient(135deg,var(--coral-peach),var(--terracotta))"></span><span style="position:absolute;top:10px;right:20px;width:70px;height:70px;border-radius:999px;background:rgba(243,178,142,.6);filter:blur(16px)"></span><span style="position:relative">Blob backdrop</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         BUTTONS
+         ================================================================= -->
+    <section class="doc-sec" id="buttons">
+      <header><div class="kicker">Components</div><h2>Buttons</h2><p>The 3D pill is the primary action — charcoal in light, terracotta in dark. One primary per view, full-width at the bottom of its card.</p></header>
+      <div class="panel">
+        <div class="panel-title">Primary · 3D pill</div>
+        <div class="grid g2">
+          <div class="stack mobile-col">
+            <button class="btn btn-3d btn-block" type="button"><span>Sign in</span><svg class="i flip-rtl"><use href="#arrow-right"/></svg></button>
+            <button class="btn btn-3d btn-block" type="button" id="loadBtn"><span>Click to load</span><svg class="i flip-rtl"><use href="#arrow-right"/></svg></button>
+            <button class="btn btn-3d btn-block" type="button" disabled><span>Disabled</span><svg class="i flip-rtl"><use href="#arrow-right"/></svg></button>
+          </div>
+          <div class="stack">
+            <div class="row">
+              <button class="btn btn-3d" type="button"><svg class="i"><use href="#plus"/></svg>Raise a claim</button>
+              <button class="btn btn-3d btn-sm" type="button">Small</button>
+              <button class="btn btn-3d" type="button" aria-label="Loading"><svg class="i spin"><use href="#loader"/></svg>Saving</button>
+            </div>
+            <div class="row">
+              <button class="btn btn-brand" type="button"><svg class="i"><use href="#send"/></svg>Brand 3D</button>
+              <span class="extra-tag">extra · mesh/hero contexts</span>
+            </div>
+            <code class="recipe">.btn-3d w-full py-3.5 px-5 rounded-full text-white text-sm font-semibold · label + arrow · spinner replaces arrow · disabled:opacity-75 · pressed translateY(1px) scale(.985)</code>
+          </div>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="panel-title">Secondary &amp; tertiary</div>
+        <div class="row">
+          <button class="btn btn-3d-light" type="button"><svg class="i" viewBox="0 0 24 24" style="stroke:none"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.27-4.74 3.27-8.1z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.230 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84A11 11 0 0 0 12 23z"/><path fill="#FBBC05" d="M5.84 14.1a6.6 6.6 0 0 1 0-4.2V7.06H2.18a11 11 0 0 0 0 9.88l3.66-2.84z"/><path fill="#EA4335" d="M12 5.380c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1A11 11 0 0 0 2.180 7.06l3.66 2.84C6.71 7.31 9.14 5.38 12 5.38z"/></svg>Google</button>
+          <button class="btn btn-3d-light" type="button">Secondary 3D</button>
+          <button class="btn btn-field" type="button">Contact us</button>
+          <button class="btn btn-tint" type="button"><svg class="i"><use href="#download"/></svg>Tint <span class="extra-tag" style="margin:0">extra</span></button>
+          <button class="btn btn-ghost" type="button"><svg class="i"><use href="#check-check"/></svg>Mark all as read</button>
+          <button class="btn btn-danger" type="button"><svg class="i"><use href="#trash"/></svg>Remove <span class="extra-tag" style="margin:0">extra</span></button>
+          <a class="link" href="#buttons">View all<svg class="i i-14 flip-rtl"><use href="#chevron-right"/></svg></a>
+          <a class="link" href="#buttons" style="font-size:14px">Forgot your password?</a>
+        </div>
+      </div>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="panel-title">Icon buttons</div>
+          <div class="row">
+            <button class="glass-pill text" type="button"><svg class="i"><use href="#languages"/></svg>العربية</button>
+            <button class="icon-btn glass-pill" type="button" aria-label="Theme"><svg class="i i-20"><use href="#moon"/></svg></button>
+            <button class="icon-btn glass-pill" type="button" aria-label="Notifications"><svg class="i i-20"><use href="#bell"/></svg><span class="count-badge">3</span></button>
+            <button class="icon-btn glass-pill" type="button" aria-label="Notifications"><svg class="i i-20"><use href="#bell"/></svg><span class="count-badge">99+</span></button>
+            <button class="icon-btn plain" type="button" aria-label="Back"><svg class="i i-20 flip-rtl"><use href="#arrow-left"/></svg></button>
+            <button class="icon-btn plain" type="button" aria-label="Close" style="color:var(--text-3)"><svg class="i i-20"><use href="#x"/></svg></button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">On mesh <span class="extra-tag">FAB extra</span></div>
+          <div class="mesh-header" style="border-radius:22px;padding:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+            <button class="btn btn-white" type="button"><svg class="i"><use href="#plus"/></svg>Add policy</button>
+            <button class="icon-btn glass" type="button" aria-label="Share" style="color:#fff"><svg class="i i-20"><use href="#share"/></svg></button>
+            <button class="btn btn-3d fab" type="button" aria-label="New" style="padding:0"><svg class="i i-24"><use href="#plus"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         INPUTS
+         ================================================================= -->
+    <section class="doc-sec" id="inputs">
+      <header><div class="kicker">Components</div><h2>Inputs</h2><p>Filled field (<code>bg-field</code>), 16px radius, leading icon that turns terracotta on focus, 4px soft focus ring. Font size is always ≥ 16px.</p></header>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="panel-title">Text fields</div>
+          <div class="stack" style="gap:14px">
+            <div class="field"><label for="f1">Username</label>
+              <div class="control"><span class="lead"><svg class="i"><use href="#user-round"/></svg></span><input id="f1" class="input" autocomplete="off" placeholder="Enter username"></div></div>
+            <div class="field"><label for="f2">Password</label>
+              <div class="control"><span class="lead"><svg class="i"><use href="#lock"/></svg></span><input id="f2" class="input has-trail" type="password" value="supersecret" placeholder="••••••••••••">
+                <button class="trail" type="button" data-eye="f2" aria-label="Toggle password visibility"><svg class="i"><use href="#eye"/></svg></button></div>
+              <p class="f-help">At least 8 characters with letters and digits.</p></div>
+            <div class="field"><label for="f3">Email <span class="extra-tag" style="margin:0">error state · extra</span></label>
+              <div class="control"><span class="lead"><svg class="i"><use href="#mail"/></svg></span><input id="f3" class="input is-error" value="alex@" aria-invalid="true"></div>
+              <p class="f-error"><svg class="i i-12"><use href="#circle-x"/></svg>Enter a valid email address.</p></div>
+            <div class="field"><label for="f4">Disabled</label>
+              <div class="control"><span class="lead"><svg class="i"><use href="#building"/></svg></span><input id="f4" class="input" value="Read-only value" disabled></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Select · date · amount · textarea</div>
+          <div class="stack" style="gap:14px">
+            <div class="field"><label for="f5">Claim for *</label>
+              <div class="control"><span class="lead"><svg class="i"><use href="#user"/></svg></span><select id="f5" class="input"><option>Alex Morgan · M-1002931</option><option>Sam Morgan · M-1002932</option></select></div></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+              <div class="field"><label for="f6">Service date *</label>
+                <div class="control"><span class="lead"><svg class="i"><use href="#calendar"/></svg></span><input id="f6" class="input" type="date" value="2026-12-01"></div></div>
+              <div class="field"><label for="f7">Price paid ($) *</label>
+                <div class="control"><span class="lead"><svg class="i"><use href="#banknote"/></svg></span><input id="f7" class="input ltr" inputmode="decimal" placeholder="0.00"></div></div>
+            </div>
+            <div class="field"><label for="f8">What was the treatment or expense? *</label>
+              <div class="control"><span class="lead top"><svg class="i"><use href="#stethoscope"/></svg></span><textarea id="f8" class="input" rows="3" placeholder="e.g. Consultation and blood test"></textarea></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Prefixed · OTP</div>
+          <div class="stack" style="gap:14px">
+            <div class="field"><label for="f9">Account number *</label>
+              <div class="input-prefix"><svg class="i"><use href="#credit-card"/></svg><span class="pre">#</span><input id="f9" inputmode="numeric" maxlength="21" placeholder="0000 0000 0000"></div></div>
+            <div class="field"><label for="f10">Mobile <span class="extra-tag" style="margin:0">extra</span></label>
+              <div class="input-prefix"><svg class="i"><use href="#smartphone"/></svg><span class="pre">+1</span><input id="f10" inputmode="tel" placeholder="555 123 4567"></div></div>
+            <div class="field"><span class="f-label">OTP (single field — app)</span><input class="otp" maxlength="6" inputmode="numeric" value="482" aria-label="OTP"></div>
+            <div class="field"><span class="f-label">OTP boxes <span class="extra-tag" style="margin:0">extra</span></span>
+              <div class="otp-boxes" id="otpBoxes"><input maxlength="1" inputmode="numeric" aria-label="Digit 1"><input maxlength="1" inputmode="numeric" aria-label="Digit 2"><input maxlength="1" inputmode="numeric" aria-label="Digit 3"><input maxlength="1" inputmode="numeric" aria-label="Digit 4"><input maxlength="1" inputmode="numeric" aria-label="Digit 5"><input maxlength="1" inputmode="numeric" aria-label="Digit 6"></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Search &amp; filter <span class="extra-tag">extra</span></div>
+          <div class="stack" style="gap:14px">
+            <div class="search-bar">
+              <div class="control"><span class="lead"><svg class="i"><use href="#search"/></svg></span><input class="input" type="search" placeholder="Search hospitals, clinics…" aria-label="Search"></div>
+              <button class="icon-btn btn-3d" type="button" aria-label="Filters" style="width:48px;height:48px"><svg class="i i-20"><use href="#sliders"/></svg></button>
+            </div>
+            <div class="filters no-scrollbar" data-group="f-net">
+              <button class="filter" aria-pressed="true" type="button">All</button>
+              <button class="filter" aria-pressed="false" type="button">Hospitals</button>
+              <button class="filter" aria-pressed="false" type="button">Clinics</button>
+              <button class="filter" aria-pressed="false" type="button">Pharmacies</button>
+              <button class="filter" aria-pressed="false" type="button">Labs</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SELECTION
+         ================================================================= -->
+    <section class="doc-sec" id="selection">
+      <header><div class="kicker">Components</div><h2>Selection controls</h2><p><b>No checkboxes in the mobile app</b> — every on/off is a switch (<code>role="switch"</code>), label at start, switch at end, row ≥ 44px. Choices use segmented toggles, pills or option cards.</p></header>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="panel-title">Switch</div>
+          <div class="stack" style="gap:2px">
+            <div class="switch-row"><span id="sw1">Remember me</span><button class="switch" role="switch" aria-checked="true" aria-labelledby="sw1" type="button"><span class="thumb"></span></button></div>
+            <div class="switch-row"><span id="sw2">Claim updates by SMS</span><button class="switch" role="switch" aria-checked="false" aria-labelledby="sw2" type="button"><span class="thumb"></span></button></div>
+            <div class="switch-row"><span id="sw3">Disabled</span><button class="switch" role="switch" aria-checked="true" aria-labelledby="sw3" type="button" disabled><span class="thumb"></span></button></div>
+          </div>
+          <code class="recipe">40×22 track · off zinc-200 · on charcoal-btn (dark: terracotta) · thumb 18px shadow 0 2px 5px rgb(0 0 0/.22), inset 0 1px 0 #fff</code>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Segmented toggle</div>
+          <div class="stack">
+            <div class="segmented" role="tablist" data-seg><span class="thumb"></span><button role="tab" aria-selected="true" type="button">Sign in</button><button role="tab" aria-selected="false" type="button">Sign up</button></div>
+            <div class="segmented" role="tablist" data-seg><span class="thumb"></span><button role="tab" aria-selected="false" type="button">Inquiry</button><button role="tab" aria-selected="true" type="button">Complaint</button><button role="tab" aria-selected="false" type="button">Other</button></div>
+          </div>
+          <code class="recipe">track rounded-full bg-field p-1 · thumb bg-white shadow · transform 300ms ease-out · active zinc-900 · inactive zinc-500</code>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Filter pills</div>
+          <div class="filters no-scrollbar" data-group="f-claims">
+            <button class="filter" aria-pressed="true" type="button">All</button>
+            <button class="filter" aria-pressed="false" type="button">Submitted</button>
+            <button class="filter" aria-pressed="false" type="button">Under review</button>
+            <button class="filter" aria-pressed="false" type="button">Approved</button>
+            <button class="filter" aria-pressed="false" type="button">Rejected</button>
+            <button class="filter" aria-pressed="false" type="button">Paid</button>
+          </div>
+          <div class="panel-title" style="margin-top:18px">Family picker <span class="extra-tag">extra</span></div>
+          <div class="row no-scrollbar" style="flex-wrap:nowrap;overflow-x:auto;gap:8px" data-group="fam">
+            <button class="family-pick" aria-pressed="true" type="button"><span class="avatar">AM</span>Alex</button>
+            <button class="family-pick" aria-pressed="false" type="button"><span class="avatar">SM</span>Sam</button>
+            <button class="family-pick" aria-pressed="false" type="button"><span class="avatar">MM</span>Mia</button>
+            <button class="family-pick" aria-pressed="false" type="button"><span class="avatar">LM</span>Leo</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Option cards <span class="extra-tag">extra · radio replacement</span></div>
+          <div class="stack" style="gap:10px" data-radio>
+            <button class="opt-card" role="radio" aria-checked="true" type="button"><span class="icon-tile sm"><svg class="i i-20"><use href="#landmark"/></svg></span><span><b style="font-size:14px">Bank transfer</b><span class="muted" style="display:block">To your bank account · 3–5 days</span></span><span class="dot"></span></button>
+            <button class="opt-card" role="radio" aria-checked="false" type="button"><span class="icon-tile sm"><svg class="i i-20"><use href="#wallet"/></svg></span><span><b style="font-size:14px">Cheque pickup</b><span class="muted" style="display:block">Collect at branch</span></span><span class="dot"></span></button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Stepper · range · rating <span class="extra-tag">extra</span></div>
+          <div class="stack">
+            <div class="switch-row"><span>Number of visits</span><div class="qty"><button type="button" data-q="-1" aria-label="Decrease"><svg class="i"><use href="#minus"/></svg></button><output id="qtyOut">2</output><button type="button" data-q="1" aria-label="Increase"><svg class="i"><use href="#plus"/></svg></button></div></div>
+            <div class="field"><div style="display:flex;justify-content:space-between"><span class="f-label">Search radius</span><span class="label-sm" id="rangeOut">15 km</span></div><input class="range" type="range" min="1" max="50" value="15" id="rangeIn" aria-label="Search radius"></div>
+            <div class="switch-row"><span>Rate your visit</span><div class="stars" id="stars"></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Date strip <span class="extra-tag">extra</span></div>
+          <div class="date-strip no-scrollbar" id="dateStrip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         UPLOAD
+         ================================================================= -->
+    <section class="doc-sec" id="upload">
+      <header><div class="kicker">Components</div><h2>Upload</h2><p>Dashed terracotta dropzone, then each file as a field-coloured row with type selector and remove.</p></header>
+      <div class="panel">
+        <div class="grid g2">
+          <button class="dropzone" type="button"><span class="circle"><svg class="i i-20"><use href="#upload"/></svg></span><span style="font-size:14px;font-weight:600">Add photo or file</span><span style="font-size:11px;color:var(--text-3)">PDF · JPG · PNG · DOCX · XLSX</span></button>
+          <ul class="stack" style="gap:8px">
+            <li class="file-item" style="flex-direction:column;align-items:stretch;gap:8px">
+              <div style="display:flex;align-items:center;gap:12px"><span class="ico"><svg class="i"><use href="#file-text"/></svg></span><span style="flex:1;min-width:0"><span class="name ltr" style="display:block">invoice_dec_2026.pdf</span><span class="meta">1.4 MB</span></span><button class="icon-btn plain" type="button" aria-label="Remove" style="color:var(--text-3)"><svg class="i"><use href="#x"/></svg></button></div>
+              <select class="input no-lead" style="background-color:var(--card);border-radius:12px;padding-block:10px" aria-label="Document type"><option>Invoice</option><option>Medical report</option><option>Prescription</option></select>
+            </li>
+            <li class="file-item"><span class="ico"><svg class="i"><use href="#image"/></svg></span><span style="flex:1;min-width:0"><span class="name ltr" style="display:block">receipt_photo.jpg</span><span class="meta">Uploading · 68% <span class="extra-tag" style="margin:0">extra</span></span><div class="mini-progress"><i style="width:68%"></i></div></span><button class="icon-btn plain" type="button" aria-label="Remove" style="color:var(--text-3)"><svg class="i"><use href="#x"/></svg></button></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CHIPS
+         ================================================================= -->
+    <section class="doc-sec" id="chips">
+      <header><div class="kicker">Components</div><h2>Chips &amp; status</h2><p>Pill-shaped, 11px semibold. Status chips get a hairline inset ring and an optional 12px icon.</p></header>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="panel-title">Variants</div>
+          <div class="row">
+            <span class="chip chip-accent">Accent</span>
+            <span class="chip chip-neutral">Neutral</span>
+            <span class="chip chip-badge">Badge</span>
+            <span class="chip chip-solid chip-xs">Latest</span>
+            <span class="chip chip-xs tone-ok">Active</span>
+            <span class="chip chip-xs tone-muted">Expired</span>
+            <span class="chip chip-neutral"><svg class="i i-12"><use href="#paperclip"/></svg>3</span>
+            <span class="chip chip-accent"><span class="dot-live"></span>In network <span class="extra-tag" style="margin:0">extra</span></span>
+          </div>
+          <div class="mesh-header" style="border-radius:16px;padding:14px;margin-top:14px"><span class="chip chip-glass">Active · glass on mesh</span></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Support ticket status</div>
+          <div class="row">
+            <span class="chip ring tone-neu"><svg class="i i-12"><use href="#clock"/></svg>Open</span>
+            <span class="chip ring tone-warn"><svg class="i i-12"><use href="#loader"/></svg>In progress</span>
+            <span class="chip ring tone-ok"><svg class="i i-12"><use href="#circle-check"/></svg>Resolved</span>
+            <span class="chip ring tone-muted"><svg class="i i-12"><use href="#lock"/></svg>Closed</span>
+          </div>
+          <div class="panel-title" style="margin-top:18px">Status icon tiles</div>
+          <div class="row">
+            <span class="icon-tile ring tone-neu" style="width:48px;height:48px"><svg class="i i-20"><use href="#send"/></svg></span>
+            <span class="icon-tile ring tone-warn" style="width:48px;height:48px"><svg class="i i-20"><use href="#hourglass"/></svg></span>
+            <span class="icon-tile ring tone-ok" style="width:48px;height:48px"><svg class="i i-20"><use href="#circle-check"/></svg></span>
+            <span class="icon-tile ring tone-ok" style="width:48px;height:48px"><svg class="i i-20"><use href="#wallet"/></svg></span>
+            <span class="icon-tile ring tone-err" style="width:48px;height:48px"><svg class="i i-20"><use href="#circle-x"/></svg></span>
+            <span class="icon-tile ring tone-muted" style="width:48px;height:48px"><svg class="i i-20"><use href="#ban"/></svg></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         AVATARS
+         ================================================================= -->
+    <section class="doc-sec" id="avatars">
+      <header><div class="kicker">Components</div><h2>Avatars</h2><p>Initials on a soft square (16px radius) for rows; round with glass ring on the profile hero.</p></header>
+      <div class="panel">
+        <div class="row" style="gap:20px">
+          <span class="avatar">AM</span>
+          <span class="avatar round">SM</span>
+          <span class="avatar" style="background:rgba(217,78,40,.1)"><svg class="i i-20"><use href="#user"/></svg></span>
+          <div class="mesh-header" style="border-radius:22px;padding:14px"><span class="avatar xl"><span>AM</span></span></div>
+          <div><div class="avatar-stack"><span class="avatar">AM</span><span class="avatar">SM</span><span class="avatar">MM</span><span class="avatar" style="background:var(--field);color:var(--text-3)">+2</span></div><p class="label-sm" style="margin-top:6px">Stack <span class="extra-tag" style="margin:0">extra</span></p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         FEEDBACK
+         ================================================================= -->
+    <section class="doc-sec" id="feedback">
+      <header><div class="kicker">Components</div><h2>Banners &amp; feedback</h2><p>Soft tinted fills (10–15%), 16px radius, 12px medium text with a leading icon. Skeletons pulse; empty states are a centred card.</p></header>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="panel-title">Banners</div>
+          <div class="stack" style="gap:10px">
+            <div class="banner tone-err" role="alert"><svg class="i i-14"><use href="#triangle-alert"/></svg><span>Too many attempts. Try again in <b>04:59</b></span></div>
+            <div class="banner tone-warn"><svg class="i i-14"><use href="#triangle-alert"/></svg><span>2 file(s) could not be uploaded. Contact customer support to add them.</span></div>
+            <div class="banner tone-ok"><svg class="i i-14"><use href="#circle-check"/></svg><span>Your mobile number was updated.</span></div>
+            <div class="banner tone-info"><svg class="i i-14"><use href="#info"/></svg><span>Your policy renews in 23 days. <span class="extra-tag" style="margin:0">extra</span></span></div>
+            <div class="banner" style="background:var(--field);color:var(--text-2)"><svg class="i i-14"><use href="#lock"/></svg><span>After signing in you can add your policy with your member ID.</span></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Toasts <span class="extra-tag">extra</span></div>
+          <div class="row">
+            <button class="btn btn-3d-light btn-sm" type="button" data-toast="ok">Success toast</button>
+            <button class="btn btn-3d-light btn-sm" type="button" data-toast="err">Error toast</button>
+            <button class="btn btn-3d-light btn-sm" type="button" data-toast="load">Loading toast</button>
+          </div>
+          <div class="panel-title" style="margin-top:20px">Skeleton</div>
+          <div class="stack" style="gap:10px"><div class="sk" style="height:80px"></div><div class="row" style="flex-wrap:nowrap"><div class="sk" style="width:44px;height:44px;border-radius:16px"></div><div style="flex:1" class="stack"><div class="sk" style="height:12px;width:60%;border-radius:999px"></div><div class="sk" style="height:10px;width:40%;border-radius:999px"></div></div></div></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Empty state</div>
+          <div class="card" style="padding:32px;text-align:center">
+            <span class="icon-tile lg" style="margin:0 auto 12px"><svg class="i i-24"><use href="#file-text"/></svg></span>
+            <p style="font-size:16px;font-weight:700">No claims yet</p>
+            <p class="muted" style="margin-top:4px">Submit a reimbursement claim with your invoice and documents.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Success state</div>
+          <div class="card" style="padding:32px;text-align:center">
+            <span style="margin:0 auto 16px;width:64px;height:64px;border-radius:999px;background:rgba(16,185,129,.1);color:#059669;display:grid;place-items:center"><svg class="i i-32"><use href="#circle-check"/></svg></span>
+            <p style="font-size:18px;font-weight:700">Claim submitted</p>
+            <p class="ltr" style="font-size:14px;font-weight:600;color:var(--link-c);margin-top:4px;text-align:center">CLM-2026-004812</p>
+            <p class="muted" style="margin-top:8px">We received your claim. The claims team will review it and update the status.</p>
+            <button class="btn btn-3d btn-block" type="button" style="margin-top:24px">Back to claims</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         CARDS
+         ================================================================= -->
+    <section class="doc-sec" id="cards">
+      <header><div class="kicker">Components</div><h2>Cards</h2><p>White on canvas, 28px radius, 20px padding, translucent white border, soft elevation. Decorative blob + oversized ghost icon for list cards.</p></header>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="panel-title">Content card</div>
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center"><h3 class="section-title">My claims</h3><a class="link" href="#cards">View all<svg class="i i-14 flip-rtl"><use href="#chevron-right"/></svg></a></div>
+            <p style="font-size:14px;font-weight:600">No claims yet</p>
+            <p class="muted" style="margin-top:4px">Submit a reimbursement claim with your invoice and documents.</p>
+            <button class="btn btn-3d" type="button" style="width:100%;margin-top:16px">Raise a claim</button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Inline action card</div>
+          <div class="card" style="display:flex;align-items:center;gap:12px">
+            <span class="icon-tile"><svg class="i i-20"><use href="#headset"/></svg></span>
+            <div style="flex:1;min-width:0"><p style="font-size:14px;font-weight:700">Customer support</p><p class="muted">We are here to help.</p></div>
+            <button class="btn btn-field" type="button">Contact us</button>
+          </div>
+          <div class="panel-title" style="margin-top:18px">Section header card</div>
+          <div class="card" style="display:flex;align-items:center;gap:12px">
+            <span class="icon-tile"><svg class="i i-20"><use href="#clipboard-list"/></svg></span>
+            <div><h3 class="section-title">Your claim</h3><p class="muted">Reimbursement claim (paid by the member)</p></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Quick actions</div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+            <a href="#cards" class="card card-sm" style="padding:12px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center"><span class="icon-tile"><svg class="i i-20"><use href="#file-text"/></svg></span><span style="font-size:12px;font-weight:600">Raise a claim</span></a>
+            <a href="#cards" class="card card-sm" style="padding:12px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center"><span class="icon-tile"><svg class="i i-20"><use href="#users"/></svg></span><span style="font-size:12px;font-weight:600">Family</span></a>
+            <a href="#cards" class="card card-sm" style="padding:12px;min-height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center"><span class="icon-tile"><svg class="i i-20"><use href="#headset"/></svg></span><span style="font-size:12px;font-weight:600">Support</span></a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">KPI tiles <span class="extra-tag">extra</span></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="card card-sm" style="padding:16px"><p class="label-sm">Claims this year</p><p style="font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:2px">7</p><span class="chip chip-xs tone-ok" style="margin-top:6px">+2 this month</span></div>
+            <div class="card card-sm" style="padding:16px"><p class="label-sm">Reimbursed</p><p style="font-size:24px;font-weight:700;letter-spacing:-.02em;margin-top:2px"><span style="font-size:12px;color:var(--text-3)">$</span> 3,420</p><span class="chip chip-xs chip-accent" style="margin-top:6px">2 pending</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DOMAIN CARDS
+         ================================================================= -->
+    <section class="doc-sec" id="domain">
+      <header><div class="kicker">Components</div><h2>Domain cards</h2><p>The product's hero objects — health card, policy, claim, support ticket, notification.</p></header>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="panel-title">Health card (e-card)</div>
+          <article class="mesh-header" style="position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;min-height:220px;overflow:hidden;border-radius:26px;padding:20px;color:#fff;box-shadow:var(--shadow-soft);border:1px solid rgba(255,255,255,.25)">
+            <span style="position:absolute;top:-64px;inset-inline-end:-48px;width:192px;height:192px;border-radius:999px;background:rgba(255,255,255,.15);z-index:-1"></span>
+            <span style="position:absolute;bottom:-80px;inset-inline-start:-40px;width:208px;height:208px;border-radius:999px;background:rgba(255,255,255,.1);z-index:-1"></span>
+            <svg viewBox="0 0 400 220" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;opacity:.35;mix-blend-mode:soft-light;z-index:-1"><path d="M0 150 C 90 90, 170 210, 260 140 S 360 110, 400 150 V220 H0Z" fill="white"/><path d="M0 110 C 80 60, 170 150, 270 90 S 360 60, 400 100" fill="none" stroke="white" stroke-width="2"/></svg>
+            <header style="display:flex;justify-content:space-between;gap:12px;align-items:flex-start">
+              <div style="display:flex;align-items:center;gap:10px"><span class="glass" style="width:36px;height:36px;border-radius:12px;display:grid;place-items:center"><svg class="i i-20"><use href="#heart-pulse"/></svg></span><div><p style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.8)">Health card</p><p style="font-size:12px;font-weight:600">Acme Insurance</p></div></div>
+              <span class="chip chip-glass">Active</span>
+            </header>
+            <div style="margin-top:16px"><p style="font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Alex Morgan</p><p style="font-size:12px;font-weight:500;color:rgba(255,255,255,.85);margin-top:2px">Principal</p></div>
+            <footer style="margin-top:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px">
+              <dl style="display:grid;grid-template-columns:1fr 1fr;gap:8px 16px;font-size:11px">
+                <div><dt style="color:rgba(255,255,255,.75)">Member ID</dt><dd class="ltr" style="font-weight:600">M-1002931</dd></div>
+                <div><dt style="color:rgba(255,255,255,.75)">Valid until</dt><dd style="font-weight:600">31 Dec 2026</dd></div>
+                <div><dt style="color:rgba(255,255,255,.75)">Policy No.</dt><dd class="ltr" style="font-weight:600">POL-88213</dd></div>
+                <div><dt style="color:rgba(255,255,255,.75)">Plan</dt><dd style="font-weight:600">Gold Plus</dd></div>
+              </dl>
+              <span style="width:72px;height:72px;flex-shrink:0;border-radius:16px;background:#fff;padding:6px;box-shadow:0 10px 15px -3px rgba(0,0,0,.1)"><svg class="qr" data-qr="M-1002931"></svg></span>
+            </footer>
+          </article>
+          <div class="dots" style="margin-top:12px"><span class="on"></span><span></span><span></span></div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Policy card — current / expired</div>
+          <div class="stack" style="gap:12px">
+            <a href="#domain" style="position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;gap:12px;min-height:170px;overflow:hidden;border-radius:16px;border:1px solid rgba(243,178,142,.7);background:var(--cream);padding:16px">
+              <svg class="i decor-icon" style="color:rgba(217,78,40,.1);width:176px;height:176px;bottom:-32px;inset-inline-end:-32px"><use href="#shield-check"/></svg>
+              <div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:12px;background:var(--card);color:var(--terracotta);border:1px solid rgba(243,178,142,.5);display:grid;place-items:center"><svg class="i i-20"><use href="#shield-check"/></svg></span><p style="flex:1;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--text-3)">Policy</p><span class="chip chip-xs chip-solid">Latest</span><span class="chip chip-xs tone-ok">Active</span></div>
+              <p style="font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Acme Insurance</p>
+              <div style="display:flex;align-items:flex-end;justify-content:space-between"><dl style="display:grid;grid-template-columns:auto auto;gap:0 20px;font-size:11px"><div><dt style="color:var(--text-3)">Policy No.</dt><dd class="ltr" style="font-weight:600">POL-88213</dd></div><div><dt style="color:var(--text-3)">Valid until</dt><dd style="font-weight:600">31 Dec 2026</dd><dd style="font-size:10px;font-weight:600;color:var(--terracotta)">22 days left</dd></div></dl><svg class="i i-20 flip-rtl" style="color:var(--terracotta)"><use href="#chevron-right"/></svg></div>
+            </a>
+            <a href="#domain" style="display:flex;flex-direction:column;gap:10px;border-radius:16px;border:1px solid var(--line);background:var(--card);padding:16px;opacity:.95">
+              <div style="display:flex;align-items:center;gap:12px"><span style="width:40px;height:40px;border-radius:12px;background:var(--field);color:var(--text-3);display:grid;place-items:center"><svg class="i i-20"><use href="#shield"/></svg></span><p style="flex:1;font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--text-3)">Policy</p><span class="chip chip-xs tone-muted">Expired</span></div>
+              <p style="font-size:18px;font-weight:700;color:var(--text-3)">Northwind Health</p>
+            </a>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Policy detail with usage</div>
+          <article class="card" style="position:relative;isolation:isolate;overflow:hidden;padding:16px">
+            <span class="decor-blob"></span><svg class="i decor-icon"><use href="#shield-check"/></svg>
+            <div style="display:flex;align-items:center;gap:12px"><span class="icon-tile ring" style="width:48px;height:48px;font-weight:700;font-size:14px;box-shadow:inset 0 0 0 1px rgba(217,78,40,.2)">AC</span><div style="flex:1;min-width:0"><p style="font-size:16px;font-weight:700;letter-spacing:-.01em">Acme Insurance</p><p class="muted">Gold Plus · Family</p></div><span class="chip ring tone-ok">Active</span></div>
+            <dl style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">
+              <div class="kv-tile"><dt>Policy No.</dt><dd class="ltr">POL-88213</dd></div>
+              <div class="kv-tile"><dt>Valid until</dt><dd>31 Dec 2026</dd></div>
+              <div class="kv-tile"><dt>Covered</dt><dd style="display:inline-flex;align-items:center;gap:4px"><svg class="i i-12"><use href="#users"/></svg>4</dd></div>
+            </dl>
+            <div style="margin-top:12px;border-radius:16px;background:var(--cream);padding:12px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-end"><div><p class="lbl" style="font-size:11px;color:var(--text-3)">Annual limit</p><p style="font-size:16px;font-weight:700">$250,000</p></div><p style="font-size:11px;font-weight:600;color:var(--terracotta)">32% used</p></div>
+              <div class="progress" style="margin-top:8px" role="progressbar" aria-valuenow="32" aria-valuemin="0" aria-valuemax="100"><i style="width:32%"></i></div>
+            </div>
+          </article>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Claim card</div>
+          <article class="card fade-up" style="position:relative;isolation:isolate;overflow:hidden;padding:16px">
+            <span class="decor-blob"></span><svg class="i decor-icon"><use href="#file-text"/></svg>
+            <div style="display:flex;align-items:flex-start;gap:12px">
+              <span class="icon-tile ring tone-warn" style="width:48px;height:48px"><svg class="i i-20"><use href="#hourglass"/></svg></span>
+              <div style="flex:1;min-width:0"><p class="ltr" style="font-size:14px;font-weight:700">CLM-2026-004812</p><p class="muted" style="margin-top:2px">City General Hospital</p></div>
+              <span class="chip ring tone-warn">Under review</span>
+            </div>
+            <dl style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px">
+              <div class="kv-tile"><dt>Member</dt><dd>Alex Morgan</dd></div>
+              <div class="kv-tile"><dt>Service date</dt><dd>01 Dec 2026</dd></div>
+            </dl>
+            <div class="amount-box" style="margin-top:12px">
+              <div><p class="lbl">Claimed</p><p class="val">$1,250.00</p></div>
+              <div style="text-align:end"><p class="lbl">Approved</p><p class="val" style="color:var(--text-4)">-</p></div>
+            </div>
+            <p style="display:inline-flex;align-items:center;gap:4px;padding-top:10px;font-size:11px;font-weight:600;color:var(--text-3)"><svg class="i i-12"><use href="#paperclip"/></svg>3</p>
+          </article>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Support ticket (accordion)</div>
+          <article class="acc" id="acc1">
+            <span class="decor-blob"></span><svg class="i decor-icon" style="width:128px;height:128px"><use href="#headset"/></svg>
+            <button class="acc-head" type="button" aria-expanded="false">
+              <span class="icon-tile ring tone-warn" style="width:48px;height:48px"><svg class="i i-20"><use href="#circle-help"/></svg></span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+                <span style="display:flex;justify-content:space-between;gap:12px"><span class="ltr" style="font-size:14px;font-weight:700">TKT-00921</span><span class="chip ring tone-warn"><svg class="i i-12"><use href="#loader"/></svg>In progress</span></span>
+                <span style="font-size:14px;font-weight:600;line-height:1.35">Pre-approval for MRI scan</span>
+                <span class="muted">Inquiry · Approvals</span>
+                <span style="display:flex;justify-content:space-between;align-items:center;margin-top:4px;padding-top:8px;border-top:1px solid var(--line-soft);font-size:11px;color:var(--text-3)"><span style="display:inline-flex;gap:4px;align-items:center"><svg class="i i-12"><use href="#clock"/></svg>05 Dec 2026, 10:42</span><svg class="i chev"><use href="#chevron-down"/></svg></span>
+              </span>
+            </button>
+            <div class="acc-body"><div><div class="stack" style="gap:10px;padding:0 16px 16px">
+              <div class="note" style="background:var(--field)"><p class="cap">Description</p><p style="margin-top:4px;font-size:14px">My doctor requested an MRI of the lower back. Is pre-approval required?</p></div>
+              <div class="note" style="background:rgba(217,78,40,.1)"><p class="cap" style="color:var(--terracotta)"><svg class="i i-14"><use href="#message-square"/></svg>Our response</p><p style="margin-top:4px;font-size:14px">Yes — we've forwarded the request to the provider. You'll be notified once approved.</p><p style="margin-top:6px;font-size:11px;color:var(--text-3)">06 Dec 2026, 09:15</p></div>
+            </div></div></div>
+          </article>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Notifications</div>
+          <div class="stack" style="gap:12px">
+            <button class="list-row" type="button" style="align-items:flex-start;padding:16px;border-radius:22px;border:1px solid rgba(217,78,40,.3);background:rgba(217,78,40,.1)">
+              <span class="icon-tile ring"><svg class="i i-20"><use href="#headset"/></svg></span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:700;line-height:1.35">Your support request was answered</span><span style="font-size:12px;color:var(--text-2)">TKT-00921 · Pre-approval for MRI scan</span><span style="font-size:11px;color:var(--text-3)">06 Dec 2026, 09:15</span></span>
+              <span class="dot-unread" style="margin-top:6px"></span>
+            </button>
+            <button class="list-row" type="button" style="align-items:flex-start;padding:16px;border-radius:22px;border:1px solid var(--line-soft);background:var(--card)">
+              <span class="icon-tile ring"><svg class="i i-20"><use href="#file-text"/></svg></span>
+              <span style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px"><span style="font-size:14px;font-weight:600;line-height:1.35">Claim CLM-2026-004533 was paid</span><span style="font-size:11px;color:var(--text-3)">28 Nov 2026, 16:02</span></span>
+            </button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Provider card <span class="extra-tag">extra · network finder</span></div>
+          <article class="card" style="padding:16px">
+            <div style="display:flex;gap:12px;align-items:flex-start">
+              <span class="icon-tile"><svg class="i i-20"><use href="#building"/></svg></span>
+              <div style="flex:1;min-width:0"><p style="font-size:14px;font-weight:700">City General Hospital</p><p class="muted" style="display:flex;align-items:center;gap:4px;margin-top:2px"><svg class="i i-12"><use href="#map-pin"/></svg>Downtown · 3.2 km</p></div>
+              <span class="chip chip-accent"><span class="dot-live"></span>Direct billing</span>
+            </div>
+            <div class="row" style="margin-top:10px;gap:6px"><span class="chip chip-neutral">Cardiology</span><span class="chip chip-neutral">Radiology</span><span class="chip chip-neutral">24/7 ER</span></div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+              <button class="btn btn-3d-light" type="button"><svg class="i"><use href="#phone"/></svg>Call</button>
+              <button class="btn btn-3d" type="button"><svg class="i"><use href="#map-pin"/></svg>Directions</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         LISTS
+         ================================================================= -->
+    <section class="doc-sec" id="lists">
+      <header><div class="kicker">Components</div><h2>Lists &amp; rows</h2><p>Grouped list cards with an overline label — the Profile pattern. Rows are ≥ 48px with a 40px icon tile and trailing chevron or switch.</p></header>
+      <div class="grid g2">
+        <div class="panel">
+          <p class="group-label">Account</p>
+          <div class="list-card">
+            <div class="kv-row"><span class="k">Username</span><span class="v">alex.m</span></div>
+            <div class="kv-row"><span class="k">Email</span><span class="v">alex@example.com</span></div>
+            <div class="kv-row"><span class="k">Mobile</span><span class="v ltr">+1 555 123 4567</span></div>
+          </div>
+          <p class="group-label" style="margin-top:20px">Security</p>
+          <div class="list-card">
+            <button class="list-row" type="button"><span class="icon-tile sm neutral"><svg class="i" style="color:var(--terracotta)"><use href="#smartphone"/></svg></span><span class="t">Update mobile number</span><svg class="i flip-rtl" style="color:var(--text-4)"><use href="#chevron-right"/></svg></button>
+            <button class="list-row" type="button"><span class="icon-tile sm neutral"><svg class="i" style="color:var(--terracotta)"><use href="#key-round"/></svg></span><span class="t">Change password</span><svg class="i flip-rtl" style="color:var(--text-4)"><use href="#chevron-right"/></svg></button>
+          </div>
+        </div>
+        <div class="panel">
+          <p class="group-label">Preferences</p>
+          <div class="list-card">
+            <div class="list-row"><span class="icon-tile sm neutral"><svg class="i" style="color:var(--terracotta)"><use href="#languages"/></svg></span><span class="t" id="lp1">Arabic (العربية)</span><button class="switch" role="switch" aria-checked="false" aria-labelledby="lp1" type="button" data-dir-switch><span class="thumb"></span></button></div>
+            <div class="list-row"><span class="icon-tile sm neutral"><svg class="i" style="color:var(--terracotta)"><use href="#moon"/></svg></span><span class="t" id="lp2">Dark mode</span><button class="switch" role="switch" aria-checked="false" aria-labelledby="lp2" type="button" data-theme-switch><span class="thumb"></span></button></div>
+            <div class="list-row"><span class="icon-tile sm neutral"><svg class="i" style="color:var(--terracotta)"><use href="#fingerprint"/></svg></span><span class="t" id="lp3">Face ID sign-in<span class="sub">Use biometrics on this device</span></span><button class="switch" role="switch" aria-checked="true" aria-labelledby="lp3" type="button"><span class="thumb"></span></button></div>
+          </div>
+          <p class="group-label" style="margin-top:20px">Directory item</p>
+          <div class="stack" style="gap:8px">
+            <div class="dir-item"><span class="avatar" style="background:var(--card)">SM</span><div style="flex:1;min-width:0"><p style="font-size:14px;font-weight:600">Sam Morgan</p><p class="muted">Spouse · M-1002932</p></div><span class="chip chip-xs tone-ok">Active</span></div>
+            <div class="dir-item"><span class="avatar" style="background:var(--card)">MM</span><div style="flex:1;min-width:0"><p style="font-size:14px;font-weight:600">Mia Morgan</p><p class="muted">Child · M-1002933</p></div><span class="chip chip-xs tone-ok">Active</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         DATA
+         ================================================================= -->
+    <section class="doc-sec" id="data">
+      <header><div class="kicker">Components</div><h2>Data display</h2><p>Field-tinted key/value tiles, cream amount panels, terracotta progress. Numbers and IDs stay LTR inside RTL.</p></header>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="panel-title">Benefit usage <span class="extra-tag">extra</span></div>
+          <div class="card stack" style="gap:16px">
+            <div><div style="display:flex;justify-content:space-between;font-size:12px"><span style="font-weight:600;display:flex;align-items:center;gap:6px"><svg class="i i-14" style="color:var(--terracotta)"><use href="#stethoscope"/></svg>Outpatient</span><span style="color:var(--text-3)">$3,200 / 10,000</span></div><div class="progress on-field" style="margin-top:6px"><i style="width:32%"></i></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px"><span style="font-weight:600;display:flex;align-items:center;gap:6px"><svg class="i i-14" style="color:var(--terracotta)"><use href="#pill"/></svg>Pharmacy</span><span style="color:var(--text-3)">$4,100 / 5,000</span></div><div class="progress on-field warn" style="margin-top:6px"><i style="width:82%"></i></div></div>
+            <div><div style="display:flex;justify-content:space-between;font-size:12px"><span style="font-weight:600;display:flex;align-items:center;gap:6px"><svg class="i i-14" style="color:var(--terracotta)"><use href="#heart-pulse"/></svg>Dental</span><span style="color:var(--text-3)">$300 / 2,500</span></div><div class="progress on-field ok" style="margin-top:6px"><i style="width:12%"></i></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Ring meter + amounts <span class="extra-tag">extra</span></div>
+          <div class="card" style="display:flex;align-items:center;gap:20px">
+            <div class="ring-meter" style="--v:64"><div><div><p style="font-size:22px;font-weight:700;letter-spacing:-.02em">64%</p><p style="font-size:10px;color:var(--text-3);font-weight:600;text-transform:uppercase;letter-spacing:.1em">used</p></div></div></div>
+            <div class="stack" style="gap:8px;flex:1">
+              <div><p class="label-sm">Remaining</p><p style="font-size:18px;font-weight:700">$90,000</p></div>
+              <div><p class="label-sm">Deductible met</p><p style="font-size:14px;font-weight:600;color:var(--ok-fg)">$500 / 500</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Claim timeline <span class="extra-tag">extra</span></div>
+          <div class="card">
+            <ol class="timeline">
+              <li class="done"><span class="node"><svg class="i i-14"><use href="#check"/></svg></span><div><p class="tt">Submitted</p><p class="td">01 Dec 2026, 14:20 · 3 documents</p></div></li>
+              <li class="done"><span class="node"><svg class="i i-14"><use href="#check"/></svg></span><div><p class="tt">Documents verified</p><p class="td">02 Dec 2026, 09:05</p></div></li>
+              <li class="cur"><span class="node"><svg class="i i-14"><use href="#hourglass"/></svg></span><div><p class="tt">Under medical review</p><p class="td">Usually 2–3 working days</p></div></li>
+              <li><span class="node"><svg class="i i-14"><use href="#wallet"/></svg></span><div><p class="tt" style="color:var(--text-3)">Payment</p><p class="td">To account •••• 4821</p></div></li>
+            </ol>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Coverage table <span class="extra-tag">extra</span></div>
+          <div class="list-card">
+            <div class="kv-row" style="background:var(--field)"><span class="k" style="text-transform:uppercase;letter-spacing:.1em;font-size:10px">Benefit</span><span class="k" style="text-transform:uppercase;letter-spacing:.1em;font-size:10px">Co-pay</span></div>
+            <div class="kv-row"><span style="font-size:14px">Consultation (GP)</span><span class="chip chip-xs chip-accent">$20</span></div>
+            <div class="kv-row"><span style="font-size:14px">Specialist</span><span class="chip chip-xs chip-accent">20%</span></div>
+            <div class="kv-row"><span style="font-size:14px">Emergency</span><span class="chip chip-xs tone-ok">Covered</span></div>
+            <div class="kv-row"><span style="font-size:14px">Cosmetic</span><span class="chip chip-xs tone-muted">Excluded</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         NAVIGATION
+         ================================================================= -->
+    <section class="doc-sec" id="nav">
+      <header><div class="kicker">Components</div><h2>Navigation</h2><p>A floating glass tab bar with a spring-sliding terracotta pill; sub-pages use a back app bar; multi-step flows show a numbered progress rail.</p></header>
+      <div class="panel" style="background:linear-gradient(160deg,var(--canvas),color-mix(in srgb,var(--soft-peach) 25%,var(--canvas)))">
+        <div class="panel-title">Glass tab bar — click a tab</div>
+        <nav class="glass-nav" style="max-width:384px;margin:0 auto" aria-label="Main" data-tabbar>
+          <span class="nav-pill" style="--tab-i:0"></span>
+          <ul>
+            <li><button class="nav-item is-active" type="button"><span class="nav-icon"><svg class="i i-22"><use href="#house"/></svg></span><span class="nav-label">Home</span></button></li>
+            <li><button class="nav-item" type="button"><span class="nav-icon"><svg class="i i-22"><use href="#shield-check"/></svg></span><span class="nav-label">Policy</span></button></li>
+            <li><button class="nav-item" type="button"><span class="nav-icon"><svg class="i i-22"><use href="#file-text"/></svg></span><span class="nav-label">Claims</span></button></li>
+            <li><button class="nav-item" type="button"><span class="nav-icon"><svg class="i i-22"><use href="#headset"/></svg></span><span class="nav-label">Support</span></button></li>
+            <li><button class="nav-item" type="button"><span class="nav-icon"><svg class="i i-22"><use href="#user-round"/></svg></span><span class="nav-label">Profile</span></button></li>
+          </ul>
+        </nav>
+      </div>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="panel-title">App bars</div>
+          <div class="stack">
+            <div class="appbar"><button class="icon-btn plain" type="button" aria-label="Back" style="margin-inline-start:-8px"><svg class="i i-20 flip-rtl"><use href="#arrow-left"/></svg></button><h1>Notifications</h1><button class="btn btn-ghost" type="button"><svg class="i"><use href="#check-check"/></svg>Mark all as read</button></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h1 class="page-title">Claims</h1><button class="btn btn-3d" type="button" style="padding:0 16px"><svg class="i"><use href="#plus"/></svg>Raise a claim</button></div>
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px"><div><p style="font-size:12px;font-weight:500;color:var(--text-3)">Welcome Back</p><h1 style="font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Alex</h1></div><div class="row" style="gap:8px;flex-wrap:nowrap"><button class="icon-btn glass-pill" type="button" aria-label="Theme"><svg class="i i-20"><use href="#moon"/></svg></button><button class="icon-btn glass-pill" type="button" aria-label="Notifications"><svg class="i i-20"><use href="#bell"/></svg><span class="count-badge">2</span></button></div></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Step progress — interactive</div>
+          <ol class="steps" id="steps">
+            <li class="cur"><span class="bubble"><svg class="i"><use href="#clipboard-list"/></svg></span><span class="lbl">Details</span></li>
+            <li><span class="bar"></span><span class="bubble"><svg class="i"><use href="#paperclip"/></svg></span><span class="lbl">Documents</span></li>
+            <li><span class="bar"></span><span class="bubble"><svg class="i"><use href="#landmark"/></svg></span><span class="lbl">Payment</span></li>
+          </ol>
+          <div class="action-bar" style="margin-top:18px;padding:0">
+            <button class="btn btn-3d-light" type="button" id="stepBack" style="flex:1"><svg class="i flip-rtl"><use href="#arrow-left"/></svg>Back</button>
+            <button class="btn btn-3d" type="button" id="stepNext" style="flex:2">Continue<svg class="i flip-rtl"><use href="#arrow-right"/></svg></button>
+          </div>
+          <div class="panel-title" style="margin-top:20px">Carousel dots</div>
+          <div class="dots" id="dotsDemo"><span class="on"></span><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         OVERLAYS
+         ================================================================= -->
+    <section class="doc-sec" id="overlays">
+      <header><div class="kicker">Components</div><h2>Overlays</h2><p>Modals are always <b>centred</b> — never a bottom sheet. Dim + blur backdrop, 28px card, header with 44px close.</p></header>
+      <div class="grid g2">
+        <div class="panel">
+          <div class="panel-title">Modal</div>
+          <div class="modal-static">
+            <div class="modal-head"><h2>Change password</h2><button class="icon-btn plain" type="button" aria-label="Close" style="color:var(--text-3);margin-inline-end:-8px"><svg class="i i-20"><use href="#x"/></svg></button></div>
+            <div class="stack" style="gap:14px">
+              <div class="field"><label for="m1">Current password</label><div class="control"><span class="lead"><svg class="i"><use href="#lock"/></svg></span><input id="m1" class="input" type="password"></div></div>
+              <div class="field"><label for="m2">New password</label><div class="control"><span class="lead"><svg class="i"><use href="#key-round"/></svg></span><input id="m2" class="input" type="password"></div></div>
+              <button class="btn btn-3d btn-block" type="button">Update password</button>
+            </div>
+          </div>
+          <div class="row" style="margin-top:16px">
+            <button class="btn btn-3d" type="button" data-open="modalForm">Open modal</button>
+            <button class="btn btn-3d-light" type="button" data-open="modalBio">Biometric</button>
+            <button class="btn btn-3d-light" type="button" data-open="modalConfirm">Confirm <span class="extra-tag" style="margin:0">extra</span></button>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel-title">Biometric modal</div>
+          <div class="modal-static" style="text-align:center;padding:24px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(40px)">
+            <div class="scan-wrap"><svg class="i" style="width:44px;height:44px;stroke-width:1.6"><use href="#fingerprint"/></svg><span class="scan-line"></span></div>
+            <p style="font-size:18px;font-weight:700;margin-top:16px">Face ID</p>
+            <p class="muted" style="margin-top:4px">Look at your phone to sign in</p>
+            <button class="btn btn-ghost" type="button" style="margin-top:8px">Use password instead</button>
+          </div>
+          <div class="panel-title" style="margin-top:20px">Tooltip &amp; menu <span class="extra-tag">extra</span></div>
+          <div class="row" style="align-items:flex-start;gap:24px">
+            <div class="tip" style="margin-top:40px"><button class="icon-btn glass-pill" type="button" aria-label="Info"><svg class="i i-20"><use href="#info"/></svg></button><span class="bubble">Co-pay applies per visit</span></div>
+            <div class="menu" role="menu">
+              <button role="menuitem" type="button"><svg class="i" style="color:var(--terracotta)"><use href="#download"/></svg>Download card</button>
+              <button role="menuitem" type="button"><svg class="i" style="color:var(--terracotta)"><use href="#share"/></svg>Share</button>
+              <button role="menuitem" type="button"><svg class="i" style="color:var(--terracotta)"><use href="#copy"/></svg>Copy member ID</button>
+              <div class="sep"></div>
+              <button role="menuitem" type="button" style="color:var(--err-fg)"><svg class="i"><use href="#log-out"/></svg>Sign out</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         SCREENS
+         ================================================================= -->
+    <section class="doc-sec" id="screens">
+      <header><div class="kicker">Patterns</div><h2>Screens</h2><p>Components composed into real screens on the <code>studio</code> backdrop with the 390px device frame.</p></header>
+      <div class="row" style="align-items:flex-start;justify-content:center;gap:32px">
+        <!-- LOGIN -->
+        <div class="device"><div class="notch"></div><div class="device-scroll no-scrollbar" style="background:linear-gradient(to bottom,var(--cream),var(--canvas) 45%);position:relative;overflow-x:hidden">
+          <div style="position:absolute;inset:0;overflow:hidden;pointer-events:none">
+            <div style="position:absolute;top:-96px;inset-inline-end:-96px;width:320px;height:320px;border-radius:999px;background:linear-gradient(135deg,var(--coral-peach),var(--terracotta));opacity:.9"></div>
+            <div style="position:absolute;top:40px;inset-inline-end:-40px;width:224px;height:224px;border-radius:999px;background:rgba(243,178,142,.6);filter:blur(40px)"></div>
+          </div>
+          <div style="position:relative;padding:52px 24px 0;min-height:300px">
+            <div style="display:flex;align-items:center;gap:8px"><span class="icon-tile" style="background:linear-gradient(135deg,var(--coral-peach),var(--terracotta));color:#fff"><svg class="i i-24"><use href="#shield-check"/></svg></span><span style="font-size:24px;font-weight:700;letter-spacing:-.02em">Brand</span></div>
+            <div style="position:absolute;inset-inline-end:28px;top:150px;width:56px;height:56px;border-radius:16px;background:var(--card);box-shadow:var(--shadow-soft);display:grid;place-items:center;color:var(--terracotta);transform:rotate(12deg)"><svg class="i i-24"><use href="#shield-check"/></svg></div>
+            <h1 style="margin-top:40px;font-size:27px;font-weight:700;line-height:1.2;letter-spacing:-.02em;max-width:60%">Your Health<br><span style="color:var(--terracotta)">Our Priority</span></h1>
+            <p style="margin-top:12px;font-size:14px;color:var(--text-3);max-width:60%">Comprehensive health coverage for a healthier tomorrow</p>
+            <span style="display:block;margin-top:12px;height:4px;width:40px;border-radius:999px;background:var(--terracotta)"></span>
+          </div>
+          <div style="position:relative;padding:0 20px 24px">
+            <div class="card">
+              <div class="segmented" role="tablist" data-seg style="margin-bottom:16px"><span class="thumb"></span><button role="tab" aria-selected="true" type="button">Sign in</button><button role="tab" aria-selected="false" type="button">Sign up</button></div>
+              <div class="stack" style="gap:14px">
+                <div class="field"><label for="lg1">Username</label><div class="control"><span class="lead"><svg class="i"><use href="#user-round"/></svg></span><input id="lg1" class="input" autocomplete="off"></div></div>
+                <div class="field"><label for="lg2">Password</label><div class="control"><span class="lead"><svg class="i"><use href="#lock"/></svg></span><input id="lg2" class="input has-trail" type="password" placeholder="••••••••••••"><button class="trail" type="button" data-eye="lg2" aria-label="Toggle password visibility"><svg class="i"><use href="#eye"/></svg></button></div></div>
+                <div class="switch-row"><span id="lgr">Remember me</span><button class="switch" role="switch" aria-checked="false" aria-labelledby="lgr" type="button"><span class="thumb"></span></button></div>
+                <div style="text-align:end;margin-top:-6px"><a class="link" href="#screens" style="font-size:14px">Forgot your password?</a></div>
+                <button class="btn btn-3d btn-block" type="button"><span>Sign in</span><svg class="i flip-rtl"><use href="#arrow-right"/></svg></button>
+              </div>
+              <div style="display:flex;align-items:center;gap:12px;margin:16px 0"><span style="height:1px;flex:1;background:var(--line)"></span><span style="font-size:11px;font-weight:500;color:var(--text-4)">or continue with</span><span style="height:1px;flex:1;background:var(--line)"></span></div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><button class="btn btn-3d-light" type="button">Google</button><button class="btn btn-3d-light" type="button">Apple</button></div>
+            </div>
+            <footer style="margin-top:20px;text-align:center;color:var(--text-3)"><div style="display:flex;align-items:center;justify-content:center;gap:6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text-2)"><svg class="i i-14"><use href="#shield-check"/></svg>Privacy &amp; Data Protection</div><p style="font-size:11px;margin-top:6px;line-height:1.6">Access is restricted to authorised users. Health and personal data is confidential.</p></footer>
+          </div>
+        </div></div>
+
+        <!-- HOME -->
+        <div class="device"><div class="notch"></div><div class="device-scroll no-scrollbar" style="padding-bottom:110px">
+          <div style="padding:52px 20px 0;display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div><p style="font-size:12px;font-weight:500;color:var(--text-3)">Welcome Back</p><h1 style="font-size:28px;font-weight:700;letter-spacing:-.02em;line-height:1.2">Alex</h1></div>
+            <div style="display:flex;gap:8px"><button class="icon-btn glass-pill" type="button" aria-label="Theme" data-theme-btn><svg class="i i-20"><use href="#moon"/></svg></button><button class="icon-btn glass-pill" type="button" aria-label="Notifications"><svg class="i i-20"><use href="#bell"/></svg><span class="count-badge">2</span></button></div>
+          </div>
+          <div style="padding:16px 20px 0" class="stack">
+            <h2 class="section-title" style="padding:0 4px">Health cards</h2>
+            <article class="mesh-header" style="position:relative;isolation:isolate;min-height:200px;overflow:hidden;border-radius:26px;padding:18px;color:#fff;box-shadow:var(--shadow-soft);display:flex;flex-direction:column;justify-content:space-between">
+              <span style="position:absolute;top:-64px;inset-inline-end:-48px;width:192px;height:192px;border-radius:999px;background:rgba(255,255,255,.15);z-index:-1"></span>
+              <div style="display:flex;justify-content:space-between"><div style="display:flex;gap:10px;align-items:center"><span class="glass" style="width:36px;height:36px;border-radius:12px;display:grid;place-items:center"><svg class="i i-20"><use href="#heart-pulse"/></svg></span><div><p style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.8)">Health card</p><p style="font-size:12px;font-weight:600">Acme Insurance</p></div></div><span class="chip chip-glass">Active</span></div>
+              <div><p style="font-size:20px;font-weight:700">Alex Morgan</p><p style="font-size:12px;color:rgba(255,255,255,.85)">Principal</p></div>
+              <div style="display:flex;justify-content:space-between;align-items:flex-end"><dl style="display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:11px"><div><dt style="color:rgba(255,255,255,.75)">Member ID</dt><dd class="ltr" style="font-weight:600">M-1002931</dd></div><div><dt style="color:rgba(255,255,255,.75)">Valid until</dt><dd style="font-weight:600">31 Dec 2026</dd></div></dl><span style="width:64px;height:64px;border-radius:14px;background:#fff;padding:5px"><svg class="qr" data-qr="M-1002931-h"></svg></span></div>
+            </article>
+            <div class="dots"><span class="on"></span><span></span><span></span></div>
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+              <a href="#screens" class="card card-sm" style="padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="icon-tile"><svg class="i i-20"><use href="#file-text"/></svg></span><span style="font-size:12px;font-weight:600">Raise a claim</span></a>
+              <a href="#screens" class="card card-sm" style="padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="icon-tile"><svg class="i i-20"><use href="#users"/></svg></span><span style="font-size:12px;font-weight:600">Family</span></a>
+              <a href="#screens" class="card card-sm" style="padding:12px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center"><span class="icon-tile"><svg class="i i-20"><use href="#headset"/></svg></span><span style="font-size:12px;font-weight:600">Support</span></a>
+            </div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center"><h3 class="section-title">My claims</h3><a class="link" href="#screens">View all<svg class="i i-14 flip-rtl"><use href="#chevron-right"/></svg></a></div>
+              <div class="dir-item" style="margin-top:4px"><span class="icon-tile ring tone-warn"><svg class="i i-20"><use href="#hourglass"/></svg></span><div style="flex:1;min-width:0"><p class="ltr" style="font-size:13px;font-weight:700">CLM-2026-004812</p><p class="muted">$1,250.00 · 01 Dec</p></div><span class="chip chip-xs ring tone-warn">Review</span></div>
+              <div class="dir-item" style="margin-top:8px"><span class="icon-tile ring tone-ok"><svg class="i i-20"><use href="#wallet"/></svg></span><div style="flex:1;min-width:0"><p class="ltr" style="font-size:13px;font-weight:700">CLM-2026-004533</p><p class="muted">$480.00 · 21 Nov</p></div><span class="chip chip-xs ring tone-ok">Paid</span></div>
+            </div>
+            <div class="card" style="display:flex;align-items:center;gap:12px"><span class="icon-tile"><svg class="i i-20"><use href="#headset"/></svg></span><div style="flex:1"><p style="font-size:14px;font-weight:700">Customer support</p><p class="muted">We are here to help.</p></div><button class="btn btn-field" type="button">Contact us</button></div>
+          </div>
+        </div>
+          <div class="tabbar-dock">
+            <nav class="glass-nav" aria-label="Main" data-tabbar>
+              <span class="nav-pill" style="--tab-i:0"></span>
+              <ul>
+                <li><button class="nav-item is-active" type="button"><span class="nav-icon"><svg class="i i-22"><use href="#house"/></svg></span><span class="nav-label">Home</span></button></li>
+                <li><button class="nav-item" type="button"><span class="nav-icon"><svg class="i i-22"><use href="#shield-check"/></svg></span><span class="nav-label">Policy</span></button></li>
+                <li><button class="nav-item" type="button"><span class="nav-icon"><svg class="i i-22"><use href="#file-text"/></svg></span><span class="nav-label">Claims</span></button></li>
+                <li><button class="nav-item" type="button"><span class="nav-icon"><svg class="i i-22"><use href="#headset"/></svg></span><span class="nav-label">Support</span></button></li>
+                <li><button class="nav-item" type="button"><span class="nav-icon"><svg class="i i-22"><use href="#user-round"/></svg></span><span class="nav-label">Profile</span></button></li>
+              </ul>
+            </nav>
+          </div>
+        </div>
+
+        <!-- PROFILE -->
+        <div class="device"><div class="notch"></div><div class="device-scroll no-scrollbar" style="padding:52px 20px 24px">
+          <section class="mesh-header pattern-premium" style="overflow:hidden;border-radius:28px;padding:28px 20px 24px;text-align:center;color:#fff;box-shadow:var(--shadow-soft)">
+            <span class="avatar xl" style="margin:0 auto"><span>AM</span></span>
+            <h1 style="margin-top:12px;font-size:22px;font-weight:700;letter-spacing:-.02em">Alex Morgan</h1>
+            <p class="ltr" style="margin-top:4px;font-size:14px;color:rgba(255,255,255,.85);text-align:center">+1 555 123 4567</p>
+          </section>
+          <p class="group-label" style="margin-top:20px">Security</p>
+          <div class="list-card">
+            <button class="list-row" type="button"><span class="icon-tile sm neutral"><svg class="i" style="color:var(--terracotta)"><use href="#smartphone"/></svg></span><span class="t">Update mobile number</span><svg class="i flip-rtl" style="color:var(--text-4)"><use href="#chevron-right"/></svg></button>
+            <button class="list-row" type="button"><span class="icon-tile sm neutral"><svg class="i" style="color:var(--terracotta)"><use href="#key-round"/></svg></span><span class="t">Change password</span><svg class="i flip-rtl" style="color:var(--text-4)"><use href="#chevron-right"/></svg></button>
+          </div>
+          <p class="group-label" style="margin-top:20px">Preferences</p>
+          <div class="list-card">
+            <div class="list-row"><span class="icon-tile sm neutral"><svg class="i" style="color:var(--terracotta)"><use href="#languages"/></svg></span><span class="t" id="pp1">Arabic (العربية)</span><button class="switch" role="switch" aria-checked="false" aria-labelledby="pp1" type="button" data-dir-switch><span class="thumb"></span></button></div>
+            <div class="list-row"><span class="icon-tile sm neutral"><svg class="i" style="color:var(--terracotta)"><use href="#moon"/></svg></span><span class="t" id="pp2">Dark mode</span><button class="switch" role="switch" aria-checked="false" aria-labelledby="pp2" type="button" data-theme-switch><span class="thumb"></span></button></div>
+          </div>
+          <p class="group-label" style="margin-top:20px">Legal</p>
+          <div class="list-card">
+            <button class="list-row" type="button"><span class="icon-tile sm neutral"><svg class="i" style="color:var(--terracotta)"><use href="#file-text"/></svg></span><span class="t">Terms &amp; Conditions</span><svg class="i flip-rtl" style="color:var(--text-4)"><use href="#chevron-right"/></svg></button>
+            <button class="list-row" type="button"><span class="icon-tile sm neutral"><svg class="i" style="color:var(--terracotta)"><use href="#shield-check"/></svg></span><span class="t">Privacy Policy</span><svg class="i flip-rtl" style="color:var(--text-4)"><use href="#chevron-right"/></svg></button>
+          </div>
+          <button class="btn btn-3d btn-block" type="button" style="margin-top:20px"><svg class="i"><use href="#log-out"/></svg>Sign out</button>
+          <p style="text-align:center;font-size:10px;color:var(--text-3);margin-top:12px">Version 1.0.0</p>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         RULES
+         ================================================================= -->
+    <section class="doc-sec" id="rules">
+      <header><div class="kicker">Patterns</div><h2>Rules for mobile screens</h2></header>
+      <div class="grid g2">
+        <div class="card"><div class="stack" style="gap:12px">
+          <div style="display:flex;gap:10px"><span class="icon-tile sm tone-ok"><svg class="i"><use href="#check"/></svg></span><p style="font-size:14px"><b>Tokens only.</b> Use the token table only; no hard-coded hex values outside it.</p></div>
+          <div style="display:flex;gap:10px"><span class="icon-tile sm tone-ok"><svg class="i"><use href="#check"/></svg></span><p style="font-size:14px"><b>Light + dark + RTL</b> on every screen. Use <code>ms-/me-/ps-/pe-/start-/end-</code>, flip directional icons.</p></div>
+          <div style="display:flex;gap:10px"><span class="icon-tile sm tone-ok"><svg class="i"><use href="#check"/></svg></span><p style="font-size:14px"><b>Fields ≥ 16px</b>, touch targets ≥ 44px, primary action a full-width pill at the bottom of the card.</p></div>
+          <div style="display:flex;gap:10px"><span class="icon-tile sm tone-ok"><svg class="i"><use href="#check"/></svg></span><p style="font-size:14px"><b>All strings translated</b> — provide every language. IDs, amounts, IBANs stay <code>dir="ltr"</code>.</p></div>
+        </div></div>
+        <div class="card"><div class="stack" style="gap:12px">
+          <div style="display:flex;gap:10px"><span class="icon-tile sm tone-err"><svg class="i"><use href="#x"/></svg></span><p style="font-size:14px"><b>No checkboxes</b> — use the switch.</p></div>
+          <div style="display:flex;gap:10px"><span class="icon-tile sm tone-err"><svg class="i"><use href="#x"/></svg></span><p style="font-size:14px"><b>No bottom sheets</b> — modals are centred.</p></div>
+          <div style="display:flex;gap:10px"><span class="icon-tile sm tone-err"><svg class="i"><use href="#x"/></svg></span><p style="font-size:14px"><b>No pure-red fills</b> for errors — terracotta tints.</p></div>
+          <div style="display:flex;gap:10px"><span class="icon-tile sm tone-err"><svg class="i"><use href="#x"/></svg></span><p style="font-size:14px"><b>No demo artefacts</b> (fake status bar, kitchen-sink toggles, reference branding) in the product.</p></div>
+        </div></div>
+      </div>
+      <p class="muted" style="text-align:center;margin-top:32px">Items tagged <span class="extra-tag" style="margin:0">extra</span> are proposed additions built from the same tokens.</p>
+    </section>
+  </main>
+</div>
+
+<!-- =====================================================================
+     LIVE MODALS + TOASTS
+     ===================================================================== -->
+<div class="modal-root" id="modalForm" role="dialog" aria-modal="true" aria-label="Update mobile number">
+  <button class="modal-backdrop" type="button" aria-label="Close" data-close></button>
+  <div class="modal">
+    <div class="modal-head"><h2>Update mobile number</h2><button class="icon-btn plain" type="button" aria-label="Close" style="color:var(--text-3);margin-inline-end:-8px" data-close><svg class="i i-20"><use href="#x"/></svg></button></div>
+    <div class="stack" style="gap:14px">
+      <div class="field"><label for="mm1">New mobile</label><div class="input-prefix"><svg class="i"><use href="#smartphone"/></svg><span class="pre">+1</span><input id="mm1" inputmode="tel" placeholder="555 123 4567"></div></div>
+      <div class="banner" style="background:var(--field);color:var(--text-2)"><svg class="i i-14"><use href="#info"/></svg><span>We'll send a 6-digit code to verify it.</span></div>
+      <button class="btn btn-3d btn-block" type="button" data-close>Send code<svg class="i flip-rtl"><use href="#arrow-right"/></svg></button>
+    </div>
+  </div>
+</div>
+<div class="modal-root" id="modalBio" role="dialog" aria-modal="true" aria-label="Face ID">
+  <button class="modal-backdrop" type="button" aria-label="Close" data-close></button>
+  <div class="modal glassy">
+    <div class="scan-wrap"><svg class="i" style="width:44px;height:44px;stroke-width:1.6"><use href="#fingerprint"/></svg><span class="scan-line"></span></div>
+    <p style="font-size:18px;font-weight:700;margin-top:16px">Face ID</p>
+    <p class="muted" style="margin-top:4px">Look at your phone to sign in</p>
+    <button class="btn btn-ghost" type="button" style="margin-top:8px" data-close>Cancel</button>
+  </div>
+</div>
+<div class="modal-root" id="modalConfirm" role="alertdialog" aria-modal="true" aria-label="Sign out">
+  <button class="modal-backdrop" type="button" aria-label="Close" data-close></button>
+  <div class="modal" style="text-align:center;padding:24px">
+    <span class="icon-tile lg" style="margin:0 auto 12px"><svg class="i i-24"><use href="#log-out"/></svg></span>
+    <p style="font-size:18px;font-weight:700">Sign out?</p>
+    <p class="muted" style="margin-top:4px">You'll need your password or Face ID to sign in again.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px"><button class="btn btn-3d-light" type="button" data-close>Cancel</button><button class="btn btn-3d" type="button" data-close>Sign out</button></div>
+  </div>
+</div>
+<div class="toast-host" id="toastHost" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const html = document.documentElement;
+  const ico = (id, cls = '') => `<svg class="i ${cls}"><use href="#${id}"/></svg>`;
+
+  /* ---------- theme + direction ---------- */
+  const syncSwitches = () => {
+    const dark = html.classList.contains('dark'), rtl = html.dir === 'rtl';
+    $$('[data-theme-switch]').forEach(s => s.setAttribute('aria-checked', dark));
+    $$('[data-dir-switch]').forEach(s => s.setAttribute('aria-checked', rtl));
+    $('#themeIco use').setAttribute('href', dark ? '#sun' : '#moon');
+    $$('[data-theme-btn] use').forEach(u => u.setAttribute('href', dark ? '#sun' : '#moon'));
+    $$('[data-seg]').forEach(placeSeg);
+  };
+  const toggleTheme = () => { html.classList.toggle('dark'); syncSwitches(); };
+  const toggleDir = () => { html.dir = html.dir === 'rtl' ? 'ltr' : 'rtl'; html.lang = html.dir === 'rtl' ? 'ar' : 'en'; syncSwitches(); };
+  $('#btnTheme').onclick = toggleTheme;
+  $('#btnDir').onclick = toggleDir;
+  $$('[data-theme-btn]').forEach(b => b.onclick = toggleTheme);
+
+  /* ---------- switches ---------- */
+  document.addEventListener('click', e => {
+    const sw = e.target.closest('.switch');
+    if (!sw || sw.disabled) return;
+    if (sw.hasAttribute('data-theme-switch')) return toggleTheme();
+    if (sw.hasAttribute('data-dir-switch')) return toggleDir();
+    sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') !== 'true');
+  });
+
+  /* ---------- segmented ---------- */
+  function placeSeg(seg) {
+    const btns = $$('button', seg), i = Math.max(0, btns.findIndex(b => b.getAttribute('aria-selected') === 'true'));
+    const th = $('.thumb', seg), w = btns[0].offsetWidth;
+    th.style.width = w + 'px';
+    const step = (w + 4) * i * (html.dir === 'rtl' ? -1 : 1);
+    th.style.transform = `translateX(${step}px)`;
+  }
+  $$('[data-seg]').forEach(seg => {
+    $$('button', seg).forEach(b => b.onclick = () => { $$('button', seg).forEach(x => x.setAttribute('aria-selected', x === b)); placeSeg(seg); });
+  });
+  window.addEventListener('resize', () => $$('[data-seg]').forEach(placeSeg));
+
+  /* ---------- pressed groups (filters, family, dates) ---------- */
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[aria-pressed]');
+    if (!b) return;
+    const grp = b.parentElement;
+    $$('[aria-pressed]', grp).forEach(x => x.setAttribute('aria-pressed', x === b));
+  });
+  $$('[data-radio]').forEach(g => $$('[role=radio]', g).forEach(r => r.onclick = () => $$('[role=radio]', g).forEach(x => x.setAttribute('aria-checked', x === r))));
+
+  /* ---------- password eye ---------- */
+  $$('[data-eye]').forEach(b => b.onclick = () => {
+    const inp = document.getElementById(b.dataset.eye), show = inp.type === 'password';
+    inp.type = show ? 'text' : 'password';
+    $('use', b).setAttribute('href', show ? '#eye-off' : '#eye');
+  });
+
+  /* ---------- loading button ---------- */
+  $('#loadBtn').onclick = function () {
+    const lbl = this.querySelector('span'), u = this.querySelector('use'), svg = this.querySelector('svg');
+    this.disabled = true; lbl.textContent = 'Signing in…'; u.setAttribute('href', '#loader'); svg.classList.add('spin'); svg.classList.remove('flip-rtl');
+    setTimeout(() => { this.disabled = false; lbl.textContent = 'Click to load'; u.setAttribute('href', '#arrow-right'); svg.classList.remove('spin'); svg.classList.add('flip-rtl'); }, 1800);
+  };
+
+  /* ---------- tab bars ---------- */
+  $$('[data-tabbar]').forEach(nav => {
+    const items = $$('.nav-item', nav), pill = $('.nav-pill', nav);
+    items.forEach((it, i) => it.onclick = () => { items.forEach(x => x.classList.toggle('is-active', x === it)); pill.style.setProperty('--tab-i', i); });
+  });
+
+  /* ---------- steps ---------- */
+  let step = 0;
+  const lis = $$('#steps li');
+  const icons = ['clipboard-list', 'paperclip', 'landmark'];
+  const drawSteps = () => lis.forEach((li, i) => {
+    li.className = i < step ? 'done' : i === step ? 'cur' : '';
+    $('.bubble', li).innerHTML = ico(i < step ? 'check' : icons[i]);
+  });
+  $('#stepNext').onclick = () => { step = Math.min(3, step + 1); drawSteps(); };
+  $('#stepBack').onclick = () => { step = Math.max(0, step - 1); drawSteps(); };
+
+  /* ---------- dots ---------- */
+  let d = 0; const dots = $$('#dotsDemo span');
+  setInterval(() => { d = (d + 1) % dots.length; dots.forEach((s, i) => s.classList.toggle('on', i === d)); }, 1600);
+
+  /* ---------- accordion ---------- */
+  $$('.acc').forEach(a => { const h = $('.acc-head', a); h.onclick = () => { a.classList.toggle('open'); h.setAttribute('aria-expanded', a.classList.contains('open')); }; });
+
+  /* ---------- modals ---------- */
+  $$('[data-open]').forEach(b => b.onclick = () => document.getElementById(b.dataset.open).classList.add('open'));
+  $$('.modal-root').forEach(m => $$('[data-close]', m).forEach(c => c.onclick = () => m.classList.remove('open')));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal-root.open').forEach(m => m.classList.remove('open')); });
+
+  /* ---------- toasts ---------- */
+  const host = $('#toastHost');
+  const toast = kind => {
+    const map = {
+      ok: ['circle-check', 'tone-ok', 'Claim submitted successfully'],
+      err: ['circle-x', 'tone-err', 'Could not reach the server. Try again.'],
+      load: ['loader', 'chip-neutral', 'Uploading documents…'],
+    }[kind];
+    const t = document.createElement('div');
+    t.className = 'toast';
+    t.innerHTML = `<span class="ti ${map[1]}">${ico(map[0], kind === 'load' ? 'spin' : '')}</span><span>${map[2]}</span>`;
+    host.appendChild(t);
+    setTimeout(() => { t.classList.add('out'); setTimeout(() => t.remove(), 260); }, 2600);
+  };
+  $$('[data-toast]').forEach(b => b.onclick = () => toast(b.dataset.toast));
+
+  /* ---------- OTP boxes ---------- */
+  const otp = $$('#otpBoxes input');
+  otp.forEach((inp, i) => {
+    inp.addEventListener('input', () => { inp.value = inp.value.replace(/\D/g, ''); if (inp.value && otp[i + 1]) otp[i + 1].focus(); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Backspace' && !inp.value && otp[i - 1]) otp[i - 1].focus(); });
+  });
+
+  /* ---------- qty / range / stars / date strip ---------- */
+  let q = 2;
+  $$('[data-q]').forEach(b => b.onclick = () => { q = Math.max(0, Math.min(9, q + +b.dataset.q)); $('#qtyOut').textContent = q; });
+  const rIn = $('#rangeIn'), rOut = $('#rangeOut');
+  const setR = () => { const p = (rIn.value - rIn.min) / (rIn.max - rIn.min) * 100; rIn.style.setProperty('--p', p + '%'); rOut.textContent = rIn.value + ' km'; };
+  rIn.oninput = setR; setR();
+  const stars = $('#stars'); let rating = 4;
+  const drawStars = () => { stars.innerHTML = [1,2,3,4,5].map(n => `<button type="button" class="${n <= rating ? 'on' : ''}" aria-label="${n} star">${ico('star','i-20')}</button>`).join(''); $$('button', stars).forEach((b, i) => b.onclick = () => { rating = i + 1; drawStars(); }); };
+  drawStars();
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const base = new Date(2026, 11, 9);
+  $('#dateStrip').innerHTML = Array.from({ length: 10 }, (_, i) => { const dt = new Date(base); dt.setDate(base.getDate() + i); return `<button type="button" aria-pressed="${i === 1}"><small>${days[dt.getDay()]}</small><b>${dt.getDate()}</b></button>`; }).join('');
+
+  /* ---------- swatches ---------- */
+  const sw = (name, hex, note, dark) => `<button class="swatch" type="button" data-hex="${hex}"><div class="chip-c" style="background:${hex}">${dark ? `<span style="position:absolute;inset:0;left:50%;background:${dark}"></span>` : ''}<span class="copied">Copied</span></div><div class="meta"><b>${name}</b><code>${hex}${dark ? ' / ' + dark : ''}</code><span>${note}</span></div></button>`;
+  $('#brandSwatches').innerHTML = [
+    sw('terracotta', '#D94E28', 'Brand, mesh start, active pill, focus'),
+    sw('terracotta-focus', '#E05A36', 'Focus border & ring (/12)'),
+    sw('coral-peach', '#EE7644', 'Mesh base, badges, tints (/15)'),
+    sw('soft-peach', '#F3B28E', 'Mesh highlight, chips (/35), dark links'),
+    sw('taupe-mist', '#B9B5B5', 'Mesh neutral, ambient glow'),
+    sw('charcoal-btn', '#2B2B2E', 'Primary CTA, switch-on, filter-on'),
+    sw('link', '#C85A3B', 'Text links, small accents'),
+    sw('cream', '#FFF3EA', 'Amount panels, current policy, auth top'),
+  ].join('');
+  $('#surfaceSwatches').innerHTML = [
+    sw('canvas', '#F6F6F6', 'Screen background', '#161618'),
+    sw('card', '#FFFFFF', 'Elevated cards', '#1E1E20'),
+    sw('field', '#F4F4F5', 'Inputs, tiles, toggle track', '#28282B'),
+    sw('row', '#F6F6F6', 'Directory row background', '#242428'),
+    sw('studio', '#EAE6E2', 'Desktop backdrop', '#141312'),
+  ].join('');
+  $('#textSwatches').innerHTML = [
+    sw('zinc-900', '#18181B', 'Primary text (dark: zinc-100)'),
+    sw('zinc-700', '#3F3F46', 'Labels (dark: zinc-300)'),
+    sw('zinc-500', '#71717A', 'Secondary (dark: zinc-400)'),
+    sw('zinc-400', '#A1A1AA', 'Placeholder, idle icons'),
+    sw('zinc-200', '#E4E4E7', 'Dividers, switch-off'),
+  ].join('');
+  document.addEventListener('click', e => {
+    const s = e.target.closest('.swatch'); if (!s) return;
+    navigator.clipboard?.writeText(s.dataset.hex);
+    s.classList.add('did'); setTimeout(() => s.classList.remove('did'), 900);
+  });
+
+  /* ---------- spacing scale ---------- */
+  $('#spaceScale').innerHTML = [[1,4],[1.5,6],[2,8],[3,12],[3.5,14],[4,16],[5,20],[6,24],[8,32]].map(([t, px]) =>
+    `<div style="display:grid;grid-template-columns:60px 50px 1fr;align-items:center;gap:10px;font-size:11px;color:var(--text-3)"><code>${t}</code><span>${px}px</span><span class="space-bar" style="width:${px * 3}px"></span></div>`).join('');
+
+  /* ---------- fade demo ---------- */
+  const fade = () => { $('#fadeDemo').innerHTML = [0,1,2].map(i => `<div class="card card-sm fade-up" style="padding:14px;animation-delay:${i * 60}ms"><div class="sk" style="height:10px;width:70%;border-radius:999px;animation:none"></div></div>`).join(''); };
+  $('#replayFade').onclick = fade; fade();
+
+  /* ---------- icons ---------- */
+  const iconList = ['house','shield-check','file-text','headset','user-round','users','bell','languages','moon','sun','lock','mail','eye','eye-off','arrow-right','arrow-left','chevron-right','chevron-down','plus','x','check','check-check','circle-check','circle-x','hourglass','wallet','send','ban','paperclip','upload','download','image','calendar','banknote','building','clipboard-list','landmark','credit-card','receipt','stethoscope','heart-pulse','smartphone','key-round','log-out','triangle-alert','info','circle-help','clock','message-square','search','sliders','fingerprint','map-pin','phone','pill','star','trash','copy','share','loader'];
+  $('#iconGrid').innerHTML = iconList.map(n => `<div class="icon-cell">${ico(n, ['arrow-right','arrow-left','chevron-right'].includes(n) ? 'flip-rtl' : '')}<span>${n}</span></div>`).join('');
+
+  /* ---------- pseudo QR (decorative) ---------- */
+  $$('[data-qr]').forEach(svg => {
+    let h = 0; for (const c of svg.dataset.qr) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const rnd = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296;
+    const N = 21; let r = '';
+    const finder = (x, y) => `<rect x="${x}" y="${y}" width="7" height="7" fill="#18181b"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#18181b"/>`;
+    for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
+      const inF = (x < 8 && y < 8) || (x > 12 && y < 8) || (x < 8 && y > 12);
+      if (!inF && rnd() > .52) r += `<rect x="${x}" y="${y}" width="1" height="1"/>`;
+    }
+    svg.setAttribute('viewBox', `0 0 ${N} ${N}`);
+    svg.innerHTML = `<g fill="#18181b">${r}</g>${finder(0,0)}${finder(14,0)}${finder(0,14)}`;
+    svg.style.cssText += ';fill:initial;stroke:none';
+  });
+
+  /* ---------- scrollspy ---------- */
+  const links = $$('.doc-nav a');
+  const io = new IntersectionObserver(es => es.forEach(en => { if (en.isIntersecting) links.forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + en.target.id)); }), { rootMargin: '-40% 0px -55% 0px' });
+  $$('.doc-sec').forEach(s => io.observe(s));
+
+  syncSwitches();
+})();
+</script>
+</body>
+</html>
