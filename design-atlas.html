@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f5f2">
+<title>Design Atlas — Visual Design Styles Encyclopedia</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=Playfair+Display:wght@400;700;900&family=Bebas+Neue&family=Press+Start+2P&family=VT323&family=Space+Mono:wght@400;700&family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@400;600;700&family=Syne:wght@700;800&family=Unbounded:wght@500;800&family=Orbitron:wght@500;800&family=Righteous&family=Abril+Fatface&family=Archivo+Black&family=Caveat:wght@500;700&family=Permanent+Marker&family=Bungee&family=UnifrakturCook:wght@700&family=IM+Fell+English&family=Inter:wght@400;600;800&family=Lora:wght@400;700&family=Fredoka:wght@500;700&family=Anton&family=Chakra+Petch:wght@500;700&family=Special+Elite&family=Marcellus&family=Instrument+Serif&family=Libre+Baskerville:wght@400;700&family=Bangers&family=Comic+Neue:wght@400;700&family=Courier+Prime:wght@400;700&family=Josefin+Sans:wght@400;700&family=Roboto:wght@400;500;700&display=swap');
+:root{--bg:#f4f4f0;--paper:#fff;--ink:#171717;--muted:#70716c;--line:#deded7;--accent:#635bff;--soft:#eeedff;--shadow:0 12px 35px rgba(20,20,20,.07);--radius:18px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.hero{padding:64px max(24px,calc((100vw - 1440px)/2)) 48px;background:#171717;color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:480px;height:480px;border:1px solid #ffffff22;border-radius:50%;right:7%;top:-230px;box-shadow:0 0 0 45px #ffffff08,0 0 0 95px #ffffff06,0 0 0 150px #ffffff04}
+.eyebrow,.mono{font-family:'DM Mono',monospace;text-transform:uppercase;letter-spacing:.12em;font-size:11px}
+.eyebrow{color:#aaa8ff}
+h1{font:700 clamp(42px,7vw,88px)/.95 'Space Grotesk',sans-serif;letter-spacing:-.07em;max-width:900px;margin:22px 0}
+.hero p{max-width:650px;color:#c5c5c5;font-size:16px;line-height:1.7;margin:0}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.pill{border:1px solid #ffffff35;border-radius:999px;padding:8px 12px;font:11px 'DM Mono',monospace;color:#ddd}
+.shell{max-width:1440px;margin:auto;padding:28px 24px 80px}
+.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) 240px auto;gap:12px;position:sticky;top:0;z-index:10;padding:14px 0;background:var(--bg)}
+.search-wrap{position:relative}
+.search-wrap span{position:absolute;left:15px;top:12px;color:#777}
+input,select{width:100%;height:44px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:0 14px;color:var(--ink);outline:none}
+input{padding-left:42px}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #635bff18}
+.result-count{display:flex;align-items:center;justify-content:flex-end;color:var(--muted);font:12px 'DM Mono',monospace;white-space:nowrap}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 28px}
+.filter{border:1px solid var(--line);background:transparent;color:#555;border-radius:999px;padding:8px 13px;font-size:12px}
+.filter.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.section-head{display:flex;justify-content:space-between;align-items:end;margin:42px 0 16px;gap:20px}
+.section-head h2{font:600 25px 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0}
+.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s;min-width:0}
+.card:hover{transform:translateY(-3px);border-color:#aaa;box-shadow:var(--shadow)}
+.visual{height:164px;position:relative;overflow:hidden;background:var(--vbg,#ececf0);display:flex;align-items:center;justify-content:center}
+.visual:before,.visual:after{content:"";position:absolute;pointer-events:none}
+.visual .sample{position:relative;z-index:1}
+.card-body{padding:17px 18px 18px}
+.card-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.number{font:10px 'DM Mono',monospace;color:#999}
+.tag{font:10px 'DM Mono',monospace;color:#666;background:#f1f1ee;padding:5px 8px;border-radius:99px;white-space:nowrap}
+.card h3{font:600 19px 'Space Grotesk',sans-serif;letter-spacing:-.035em;margin:12px 0 7px}
+.card .desc{font-size:13px;line-height:1.55;color:#62635e;min-height:60px;margin:0}
+.details{display:grid;gap:8px;margin-top:15px;padding-top:13px;border-top:1px solid #eee}
+.detail{font-size:11px;line-height:1.45;color:#777}
+.detail b{color:#333;font-weight:700}
+.card-actions{display:flex;gap:8px;margin-top:15px}
+.small-btn{border:1px solid var(--line);background:white;border-radius:9px;padding:7px 10px;font-size:11px;color:#444}
+.small-btn:hover{border-color:#777}
+.empty{display:none;padding:50px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:16px}
+.note{margin-top:50px;padding:22px;border:1px solid var(--line);border-radius:16px;background:#fff;color:#666;font-size:13px;line-height:1.7}
+.note strong{color:#222}
+footer{padding:30px 24px;text-align:center;color:#888;font:11px 'DM Mono',monospace}
+.modal{position:fixed;inset:0;background:#10101099;z-index:30;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.open{display:flex}
+.dialog{width:min(680px,100%);max-height:85vh;overflow:auto;background:#fff;border-radius:20px;padding:28px;box-shadow:0 25px 90px #0003}
+.dialog-head{display:flex;justify-content:space-between;align-items:start;gap:20px}
+.dialog h2{font:700 32px 'Space Grotesk',sans-serif;letter-spacing:-.05em;margin:8px 0}
+.close{border:1px solid var(--line);background:white;border-radius:50%;width:36px;height:36px;font-size:20px}
+.dialog p{color:#555;line-height:1.7;font-size:14px}
+.dialog h4{font:600 12px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;margin:22px 0 6px}
+.dialog .visual{border-radius:13px;margin:18px 0;height:190px}
+@media(max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.hero{padding:48px 22px 38px}.shell{padding:18px 14px 55px}.toolbar{grid-template-columns:1fr 1fr}.search-wrap{grid-column:1/-1}.result-count{justify-content:flex-start}.grid{grid-template-columns:1fr}.section-head{margin-top:32px}.visual{height:180px}}
+@media print{.hero{background:#171717!important;print-color-adjust:exact}.toolbar,.filters,.card-actions,.modal{display:none!important}.grid{grid-template-columns:repeat(2,1fr)}.card{break-inside:avoid;box-shadow:none}.shell{padding:0}.card:hover{transform:none}}
+
+html{scroll-behavior:auto}
+html,body{height:100%;overflow:hidden}
+.app{display:grid;grid-template-columns:340px 1fr;grid-template-rows:auto 1fr;height:100vh}
+.topbar{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:12px 20px;background:#171717;color:#fff}
+.topbar h1{font:700 20px 'Space Grotesk',sans-serif;letter-spacing:-.04em;margin:0;max-width:none}
+.topbar h1 span{color:#9995ff}
+.topbar .eyebrow{margin-left:auto}
+.side{display:flex;flex-direction:column;min-height:0;background:#fff;border-right:1px solid var(--line)}
+.side-tools{padding:14px;display:grid;gap:8px;border-bottom:1px solid var(--line)}
+.side-tools .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.side-tools input,.side-tools select{height:40px}
+.side-count{font:11px 'DM Mono',monospace;color:var(--muted);padding:2px 2px 0}
+.list{overflow:auto;flex:1;padding:8px}
+.item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:7px 8px}
+.item:hover{background:#f4f4f0}
+.item.sel{background:var(--soft);border-color:#cfcaff}
+.item b{display:block;font:600 14px 'Space Grotesk',sans-serif;letter-spacing:-.02em}
+.item small{font:10px 'DM Mono',monospace;color:#888}
+.group{font:10px 'DM Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#888;padding:14px 8px 6px;position:sticky;top:-8px;background:#fff;z-index:2}
+.stage-wrap{overflow:auto;min-height:0}
+.show{max-width:1080px;margin:auto;padding:22px 32px 60px}
+.show-head{display:flex;align-items:center;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+.show-head .ttl{margin-right:auto}
+.show-head .ttl b{font:700 22px 'Space Grotesk',sans-serif;letter-spacing:-.04em;display:block}
+.show-head .ttl small{font:11px 'DM Mono',monospace;color:#777;text-transform:uppercase;letter-spacing:.1em}
+.small-btn{border:1px solid var(--line);background:#fff;border-radius:9px;padding:8px 13px;font-size:12px;color:#444}
+.small-btn:hover{border-color:#777}
+.info{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:14px;margin-top:20px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.panel h4{font:500 11px 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.1em;margin:0 0 8px;color:var(--accent)}
+.panel p{margin:0;font-size:13.5px;line-height:1.65;color:#444}
+.kw{display:flex;gap:6px;flex-wrap:wrap}
+.kw span{font:11px 'DM Mono',monospace;background:#f1f1ee;border-radius:99px;padding:5px 10px}
+.hint{font:11px 'DM Mono',monospace;color:#999;margin-top:14px}
+
+/* ===== live design showcase ===== */
+.mock,.thumb{--bg:#fff;--fg:#111;--ac:#635bff;--ab:var(--ac);--ac2:#111;--ac3:#f5b82e;--on:#fff;--sf:#fff;--fd:'DM Sans',sans-serif;--fb:'DM Sans',sans-serif;--r:12px;--br:var(--r);--bw:1px;--bc:rgba(0,0,0,.12);--sh:none;--bi:none;--bs:auto;--tt:none;--ls:-.03em;--fw:700;--bf:none;--hs:clamp(34px,5vw,58px);--tint:color-mix(in srgb,var(--fg) 8%,var(--bg))}
+.mock{position:relative;overflow:hidden;border-radius:20px;border:1px solid var(--line);background-color:var(--bg);background-image:var(--bi);background-size:var(--bs);color:var(--fg);font-family:var(--fb);font-size:15px;padding:26px 30px 30px;min-height:560px;isolation:isolate}
+.mock *{box-sizing:border-box}
+.thumb{width:56px;height:56px;border-radius:10px;overflow:hidden;flex:none;background-color:var(--bg);background-image:var(--bi);background-size:var(--bs);border:1px solid rgba(0,0,0,.1);display:grid;place-items:center}
+.thumb svg{width:84%;height:84%}
+.m-nav{display:flex;align-items:center;gap:22px;margin-bottom:34px}
+.m-nav b{font-family:var(--fd);font-size:18px;text-transform:var(--tt);letter-spacing:var(--ls);margin-right:auto;font-weight:var(--fw)}
+.m-nav span{font-size:13px;opacity:.75}
+.m-btn{font:600 13px var(--fb);padding:10px 18px;border-radius:var(--br);border:var(--bw) solid;border-color:var(--bc);background:var(--sf);color:var(--fg);cursor:pointer;box-shadow:var(--sh);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf);text-transform:var(--tt)}
+.m-btn.p{background:var(--ab);color:var(--on)}
+.m-btn.s{background:transparent;box-shadow:none}
+.m-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;margin-bottom:34px}
+.m-kick{display:inline-block;font:500 11px 'DM Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ac);margin-bottom:12px}
+.m-hero h3,.m-h{font-family:var(--fd);font-size:var(--hs);line-height:1;margin:0 0 14px;text-transform:var(--tt);letter-spacing:var(--ls);font-weight:var(--fw)}
+.lead{font-size:16px;line-height:1.6;opacity:.85;margin:0 0 20px;max-width:46ch}
+.m-cta{display:flex;gap:10px;flex-wrap:wrap}
+.m-art{width:100%;max-width:300px;aspect-ratio:1;margin:auto}
+.m-art svg{width:100%;height:100%;display:block}
+.m-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.m-c{padding:18px;background:var(--sf);border:var(--bw) solid;border-color:var(--bc);border-radius:var(--r);box-shadow:var(--sh);backdrop-filter:var(--bf);-webkit-backdrop-filter:var(--bf);min-width:0}
+.m-c i{font:normal 500 11px 'DM Mono',monospace;color:var(--ac);display:block;margin-bottom:10px}
+.m-c h5{font-family:var(--fd);font-weight:var(--fw);font-size:17px;line-height:1.2;margin:0 0 6px;text-transform:var(--tt);letter-spacing:var(--ls)}
+.m-c p{margin:0;font-size:13px;line-height:1.55;opacity:.78}
+.m-row{display:flex;gap:12px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.m-in{flex:1;min-width:180px;height:42px;padding:0 14px;background:var(--sf);border:var(--bw) solid;border-color:var(--bc);border-radius:var(--br);color:var(--fg);font:14px var(--fb);box-shadow:var(--sh);outline:none}
+.m-in::placeholder{color:var(--fg);opacity:.5}
+.m-stat{padding:8px 16px;background:var(--sf);border:var(--bw) solid;border-color:var(--bc);border-radius:var(--r);box-shadow:var(--sh);display:flex;gap:10px;align-items:center;backdrop-filter:var(--bf)}
+.m-stat b{font-family:var(--fd);font-size:22px;letter-spacing:var(--ls)}
+.m-stat small{font-size:11px;opacity:.7}
+.m-tog{width:46px;height:26px;border-radius:99px;background:var(--ab);border:var(--bw) solid;border-color:var(--bc);position:relative;flex:none}
+.m-tog:after{content:"";position:absolute;right:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--on)}
+.art-svg .a{fill:var(--ac)}.art-svg .b{fill:var(--ac2)}.art-svg .c{fill:var(--ac3)}.art-svg .f{fill:var(--fg)}.art-svg .s{fill:var(--sf)}.art-svg .bgf{fill:var(--bg)}
+.art-svg .l{fill:none;stroke:var(--fg);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.art-svg .la{fill:none;stroke:var(--ac);stroke-width:3;stroke-linecap:round}
+.art-svg .la2{stroke:var(--ac2);stroke-width:1.5}
+.art-svg .lc{fill:var(--bg);stroke:var(--ac);stroke-width:1.5}
+.art-svg text{font-family:var(--fd);font-weight:var(--fw)}
+/* layouts */
+.m-split{display:grid;grid-template-columns:1fr 1fr;margin:-26px -30px 28px;min-height:430px}
+.m-split .l{padding:26px 30px;display:flex;flex-direction:column;justify-content:center}
+.m-split .l .m-nav{margin-bottom:auto}
+.m-split .r{background:var(--tint);display:grid;place-items:center;padding:30px}
+.m-split .r .m-art{max-width:340px}
+.m-bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:118px;gap:14px}
+.m-bento .m-c{display:flex;flex-direction:column;justify-content:center;overflow:hidden}
+.m-bento .t1{grid-column:span 2;grid-row:span 2;padding:24px;justify-content:space-between}
+.m-bento .t1 h3{font-family:var(--fd);font-size:clamp(28px,3.4vw,44px);line-height:1;margin:0 0 10px;text-transform:var(--tt);letter-spacing:var(--ls);font-weight:var(--fw)}
+.m-bento .t2{grid-column:span 2;align-items:center;padding:6px}
+.m-bento .t2 svg{height:100%;width:auto;max-width:100%}
+.m-bento .t5{grid-column:span 2}
+.m-dash{display:grid;grid-template-columns:168px 1fr;gap:18px}
+.m-side{display:flex;flex-direction:column;gap:6px}
+.m-side b{font-family:var(--fd);font-size:17px;margin-bottom:14px;text-transform:var(--tt);letter-spacing:var(--ls)}
+.m-side span{padding:9px 12px;border-radius:var(--br);font-size:13px;opacity:.8}
+.m-side span.on{background:var(--ab);color:var(--on);opacity:1}
+.m-main{display:grid;gap:14px;min-width:0}
+.m-top{display:flex;align-items:center;gap:10px}
+.m-top h3{margin:0 auto 0 0;font-family:var(--fd);font-size:26px;letter-spacing:var(--ls);text-transform:var(--tt);font-weight:var(--fw)}
+.m-3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.m-3 .m-c b{font-family:var(--fd);font-size:28px;display:block;letter-spacing:var(--ls)}
+.m-3 .m-c small{font-size:11px;opacity:.7}
+.m-2{display:grid;grid-template-columns:1.5fr 1fr;gap:14px}
+.m-bars{display:flex;align-items:flex-end;gap:7px;height:130px}
+.m-bars i{flex:1;background:var(--ab);border-radius:calc(var(--r)/3);display:block}
+.m-li{display:flex;justify-content:space-between;gap:8px;font-size:12.5px;padding:8px 0;border-bottom:1px solid var(--bc)}
+.m-li:last-child{border:0}
+.m-li em{font-style:normal;color:var(--ac);font-weight:700}
+.m-term{border:var(--bw) solid;border-color:var(--bc);border-radius:var(--r);background:var(--sf);overflow:hidden;box-shadow:var(--sh)}
+.m-term .bar{display:flex;gap:6px;padding:10px 12px;border-bottom:var(--bw) solid var(--bc)}
+.m-term .bar i{width:10px;height:10px;border-radius:50%;background:var(--ac);opacity:.7}
+.m-term .body{padding:20px 22px;font-size:14px;line-height:1.9;min-height:380px}
+.m-term .body div{white-space:pre-wrap}
+.m-term .pr{color:var(--ac)}
+.m-term .cur{display:inline-block;width:.6em;height:1.1em;background:var(--ac);vertical-align:-.15em;animation:mcur 1s steps(2) infinite}
+@keyframes mcur{50%{opacity:0}}
+.m-mast{display:flex;justify-content:space-between;align-items:baseline;border-top:3px solid var(--fg);border-bottom:var(--bw) solid var(--fg);padding:8px 0;margin-bottom:26px;font-family:var(--fd);text-transform:uppercase;letter-spacing:.12em;font-size:12px}
+.m-cols{columns:3;column-gap:30px;column-rule:var(--bw) solid var(--bc);font-size:14px;line-height:1.7}
+.m-cols p{margin:0 0 14px;break-inside:avoid}
+.m-cols p:first-child:first-letter{float:left;font:var(--fw) 3.6em/.8 var(--fd);padding:4px 8px 0 0;color:var(--ac)}
+.m-cols .m-art{max-width:none;break-inside:avoid;margin-bottom:14px}
+.m-mason{columns:3;column-gap:16px}
+.m-mason>*{break-inside:avoid;margin-bottom:16px;display:block}
+.m-mason .m-art-tile{padding:10px;display:grid;place-items:center}
+.m-mason .m-art-tile svg{width:100%;height:100%}
+.m-center{text-align:center;max-width:620px;margin:0 auto 30px}
+.m-center .lead{margin-left:auto;margin-right:auto}
+@media(max-width:1100px){.info{grid-template-columns:1fr}.m-hero,.m-split,.m-dash,.m-2{grid-template-columns:1fr}.m-cards,.m-3{grid-template-columns:1fr}.m-cols,.m-mason{columns:1}.m-bento{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:800px){html,body{overflow:auto}.app{grid-template-columns:1fr;height:auto}.side{height:46vh}.show{padding:14px}.stage-wrap{overflow:visible}.topbar .eyebrow{display:none}.mock{padding:18px}.m-split{margin:-18px -18px 20px}}
+
+</style>
+<style id="themeStyle"></style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar"><h1>DESIGN ATLAS<span>.</span></h1><span class="eyebrow">Pick a style on the left · see it live on the right</span></header>
+  <aside class="side">
+    <div class="side-tools">
+      <div class="search-wrap"><span>⌕</span><input id="search" type="search" placeholder="Search styles…" aria-label="Search styles"></div>
+      <div class="row"><select id="cat" aria-label="Category"></select>
+      <select id="sort" aria-label="Sort"><option value="category">Group by category</option><option value="az">A to Z</option><option value="za">Z to A</option></select></div>
+      <div class="side-count" id="count"></div>
+    </div>
+    <div class="list" id="list"></div>
+  </aside>
+  <section class="stage-wrap" id="stageWrap"><div class="show" id="show"></div></section>
+</div>
+<script>
+const entries = [
+["Glassmorphism","Modern UI","Translucent surfaces, background blur, fine borders and layered depth.","Frosted glass panels; blurred color or imagery behind surfaces; subtle highlights.","Use translucent panels over a controlled background. Keep text contrast high and reserve blur for meaningful layers.","frosted glass blur translucent transparency"],
+["Neumorphism","Modern UI","Soft extruded controls that appear pressed into or raised from the same background.","Low-contrast surfaces; paired light and dark shadows; rounded geometry.","Use sparingly for simple controls. It relies on subtle contrast and can weaken affordance when overused.","soft UI extruded shadows tactile"],
+["Brutalism","Modern UI","Raw, direct and deliberately unpolished visual language that rejects conventional refinement.","Unusual spacing; default-like elements; stark contrast; oversized type.","Make hierarchy intentional even when the composition looks raw. Use strong typography and clear interaction states.","raw stark typography anti-design"],
+["Neobrutalism","Modern UI","Playful, high-contrast brutalism with thick outlines, saturated colors and hard shadows.","Heavy black borders; offset shadows; bold type; simple geometric blocks.","Build a consistent border and shadow system, then use color blocks to establish hierarchy.","bold colorful hard shadow outline"],
+["Minimalism","Modern UI","A reduced visual language that removes nonessential elements and emphasizes clarity.","Whitespace; restrained palette; simple geometry; limited decoration.","Prioritize content, spacing, typography and alignment. Minimal does not mean empty or low-information.","simple whitespace restrained"],
+["Maximalism","Modern UI","A dense, expressive approach that layers color, imagery, patterns and competing visual elements.","Rich palettes; multiple textures; dense compositions; decorative details.","Create an organizing hierarchy so abundance feels deliberate rather than random.","dense layered colorful expressive"],
+["Skeuomorphism","Modern UI","Interface elements visually imitate familiar physical objects, materials or controls.","Realistic textures; bevels; reflections; material metaphors.","Use physical metaphors when they improve recognition, not merely for decoration.","realistic physical material"],
+["Flat Design","Modern UI","A two-dimensional visual language using simple shapes and minimal depth effects.","Solid fills; crisp edges; simple icons; limited gradients and shadows.","Use shape, color and typography rather than simulated material depth to communicate hierarchy.","2D solid color simple"],
+["Material Design","Modern UI","A Google design system based on surfaces, elevation, motion and consistent interaction patterns.","Layered surfaces; elevation; responsive motion; structured components.","Treat elevation and motion as meaning-bearing signals and maintain consistent component behavior.","elevation surfaces motion"],
+["Fluent Design","Modern UI","A Microsoft design language combining light, depth, motion, material and scale.","Acrylic-like translucency; depth; subtle lighting; fluid transitions.","Use material effects to support focus and spatial hierarchy without obscuring content.","acrylic depth light motion"],
+["Claymorphism","Modern UI","Soft, inflated objects with rounded forms that resemble molded clay.","Puffy 3D shapes; rounded edges; soft shadows; pastel or playful colors.","Best for friendly experiences, onboarding and illustrations; avoid making dense interfaces look toy-like.","inflated clay 3D rounded"],
+["Aurora UI","Modern UI","Atmospheric gradients that blend luminous colors like an aurora in the sky.","Blurred gradient fields; diffuse light; smooth color transitions.","Keep gradients behind content and ensure text remains readable across color changes.","aurora gradient luminous"],
+["Cyberpunk","Experimental & Futuristic","A dystopian high-tech aesthetic built around neon, darkness, industrial detail and digital grit.","Dark surfaces; neon accents; condensed typography; glitch and circuitry motifs.","Use a limited neon palette and strong contrast. Avoid making every element glow.","neon dark futuristic dystopian"],
+["Synthwave","Experimental & Futuristic","A retro-futurist style inspired by 1980s music, arcade graphics and sunset imagery.","Purple-pink gradients; glowing grids; chrome lettering; sunset circles.","Use horizon grids, vivid gradients and nostalgic display type for atmosphere.","80s neon grid purple pink"],
+["Vaporwave","Experimental & Futuristic","An internet-era nostalgic aesthetic combining retro media, surreal imagery and pastel colors.","Pastel pink and cyan; classical statues; Japanese text motifs; glitch textures.","Use collage and deliberate nostalgia. It is more atmospheric and referential than a conventional UI system.","pastel retro surreal internet"],
+["Sci-Fi HUD","Experimental & Futuristic","A heads-up-display language inspired by fictional technical systems and instrument panels.","Fine rules; data labels; reticles; segmented indicators; technical typography.","Use sparingly for monitoring or immersive interfaces. Data must remain legible and operationally clear.","HUD heads up display technical"],
+["Holographic","Experimental & Futuristic","An iridescent visual treatment that shifts color like a holographic surface.","Pearlescent gradients; spectral highlights; reflective surfaces.","Treat iridescence as an accent or material, not as the only source of hierarchy.","iridescent rainbow reflective"],
+["Liquid Design","Experimental & Futuristic","Fluid, flowing forms that suggest liquid, motion and organic transitions.","Melted shapes; smooth curves; blobs; flowing gradients.","Use fluid forms as a visual motif while keeping navigation and controls stable.","fluid blobs flowing"],
+["Memphis Design","Experimental & Futuristic","A playful postmodern style using geometric shapes, squiggles and unexpected color combinations.","Confetti shapes; zigzags; dots; bright primary and pastel colors.","Choose a small set of recurring motifs to avoid visual clutter.","geometric playful pattern"],
+["Generative Design","Experimental & Futuristic","Visual compositions created or guided by rules, algorithms, data or procedural systems.","Repeated forms; parameterized patterns; controlled variation; computational geometry.","Define the rules and constraints first; use variation to create coherent visual families.","algorithmic procedural generative"],
+["Biomorphism","Experimental & Futuristic","Abstract forms inspired by living organisms, cells and natural structures.","Organic silhouettes; soft curves; cellular patterns; asymmetry.","Use organic geometry to soften technical products or communicate natural processes.","biological organic cellular"],
+["Spatial UI","Experimental & Futuristic","Interfaces arranged in three-dimensional space rather than only on a flat screen.","Depth planes; spatial panels; object anchoring; gestures and perspective.","Use depth to communicate relationships and preserve clear orientation and focus.","3D spatial immersive"],
+["Kinetic Design","Experimental & Futuristic","A visual language in which movement, transformation and timing are central to the composition.","Animated type; moving shapes; transitions; rhythm and sequencing.","Motion should explain state, guide attention or create a deliberate expressive effect.","motion animated dynamic"],
+["Glitch Design","Experimental & Futuristic","A digital aesthetic that uses visual errors and signal disruption as intentional texture.","RGB separation; scan lines; distortion; pixel displacement; broken typography.","Apply distortion selectively so it reads as an aesthetic choice rather than a rendering defect.","distortion glitch RGB scanline"],
+["Y2K","Retro & Nostalgic","A turn-of-the-millennium aesthetic shaped by early digital culture and optimistic technology.","Chrome; bubbles; metallic type; translucent plastic; vivid gradients.","Combine futuristic optimism with playful early-computer-era materials and shapes.","chrome metallic bubble millennium"],
+["Retro Futurism","Retro & Nostalgic","Past visions of the future reinterpreted through period-specific design language.","Vintage technology; optimistic space-age imagery; old-fashioned futurist typography.","Choose a particular historical era to anchor the visual language.","vintage future nostalgia"],
+["Swiss Style","Retro & Nostalgic","A disciplined graphic design approach emphasizing grids, typography and objective communication.","Asymmetric grid; sans-serif type; strong alignment; photography.","Use a consistent grid and typographic hierarchy. Let composition and content do the work.","grid typography international"],
+["Bauhaus","Retro & Nostalgic","A modernist movement uniting art, craft and industry through functional forms.","Primary colors; circles, squares and triangles; geometric sans-serif typography.","Favor functional clarity, simple geometry and purposeful relationships between form and function.","modernist geometric primary colors"],
+["Art Deco","Retro & Nostalgic","A decorative style associated with glamour, symmetry, geometry and machine-age luxury.","Sunbursts; stepped forms; metallic accents; symmetrical ornament.","Use repeated geometry and restrained metallic details for a polished premium effect.","gold geometric luxury symmetry"],
+["Art Nouveau","Retro & Nostalgic","An ornamental movement inspired by natural forms and flowing lines.","Whiplash curves; botanical motifs; decorative lettering; organic borders.","Use integrated illustration and typography, with flowing lines connecting the composition.","organic decorative botanical"],
+["70s Retro","Retro & Nostalgic","A nostalgic visual language inspired by 1970s print, interiors and popular culture.","Warm earth tones; groovy lettering; rounded shapes; grain and stripes.","Use warm palettes and expressive type, balancing nostalgia with contemporary spacing.","groovy warm earth tone"],
+["90s Web","Retro & Nostalgic","An early-web aesthetic characterized by experimental personal pages and primitive digital graphics.","Pixel icons; tiled backgrounds; bright links; simple tables; bitmap type.","Use intentionally nostalgic browser-era motifs rather than accidentally dated usability.","early internet pixel web"],
+["Pixel Art","Retro & Nostalgic","Images built from visible square pixels, often referencing early games and digital displays.","Limited palettes; pixel grids; hard edges; sprite-like forms.","Work on a fixed pixel grid and avoid unintended smoothing.","pixel grid retro game"],
+["Editorial Vintage","Retro & Nostalgic","A print-inspired style using archival cues, traditional typography and aged materials.","Serif headlines; paper textures; columns; rules; muted inks.","Use print hierarchy and texture with enough contrast for modern screens.","newspaper vintage print"],
+["International Typographic Style","Typography & Editorial","A Swiss-influenced design approach centered on legible typography and objective visual communication.","Grid systems; sans-serif type; asymmetry; photography; precise spacing.","Build a rigorous grid and prioritize clarity, hierarchy and reproducibility.","Swiss grid sans serif"],
+["Experimental Typography","Typography & Editorial","Typography treated as an expressive visual material rather than only a carrier of text.","Distorted letterforms; unusual spacing; scale shifts; layering.","Preserve enough readability for the communication goal; experiment with form intentionally.","expressive type distortion"],
+["Oversized Typography","Typography & Editorial","Very large type becomes the dominant visual structure of a page or composition.","Huge headlines; cropped letterforms; strong contrast; minimal supporting elements.","Use scale to create hierarchy and make sure text does not obstruct key actions.","large type bold headline"],
+["Kinetic Typography","Typography & Editorial","Letterforms animate or transform to express meaning, rhythm or emphasis.","Moving words; changing scale; animated masks; timed sequences.","Make motion reinforce the message and provide a readable resting state.","animated moving text"],
+["Editorial Design","Typography & Editorial","A magazine- and publication-inspired approach to arranging text, imagery and information.","Columns; strong headline hierarchy; captions; pull quotes; image-led layouts.","Use a clear reading path, typographic contrast and intentional pacing.","magazine publication columns"],
+["Typographic Collage","Typography & Editorial","A composition assembled from varied type styles, fragments and layered text elements.","Mixed typefaces; overlapping text; cutout letters; uneven baselines.","Control the chaos through grouping, scale and a limited palette.","collage layered lettering"],
+["Bauhaus","Artistic & Historical","A modernist movement uniting art, craft and industry through functional forms.","Primary colors; circles, squares and triangles; geometric sans-serif typography.","Favor functional clarity, simple geometry and purposeful relationships between form and function.","modernist geometric primary colors"],
+["De Stijl","Artistic & Historical","An abstract movement using fundamental geometry and a restricted color vocabulary.","Horizontal and vertical lines; rectangles; red, blue, yellow, black and white.","Use a strict modular grid and avoid decorative elements beyond the core geometry.","primary colors rectangles grid"],
+["Constructivism","Artistic & Historical","An avant-garde movement using dynamic geometry and graphic communication for social purpose.","Diagonals; photomontage; bold sans-serif type; red and black.","Create directional energy through diagonals, scale and tightly integrated typography.","diagonal photomontage red black"],
+["Cubism","Artistic & Historical","An art movement that breaks subjects into multiple geometric viewpoints and facets.","Fragmented planes; overlapping perspectives; angular forms.","Use fragmentation to suggest multiple viewpoints, not as arbitrary decoration.","fragmented geometric planes"],
+["Futurism","Artistic & Historical","An early twentieth-century movement celebrating speed, technology and modern life.","Repeated forms; diagonals; motion lines; energetic typography.","Suggest speed and transformation through repetition and directional composition.","speed motion mechanical"],
+["Expressionism","Artistic & Historical","An expressive movement that prioritizes emotional impact over realistic representation.","Distorted forms; intense color; dramatic contrast; gestural marks.","Let color and form communicate mood while keeping the central subject recognizable.","emotional distorted dramatic"],
+["Surrealism","Artistic & Historical","An art movement combining dream logic, unexpected juxtapositions and impossible imagery.","Dislocated objects; strange scale; dreamlike scenes; symbolic imagery.","Create a clear focal point so unusual combinations feel intentional.","dreamlike impossible juxtaposition"],
+["Dadaism","Artistic & Historical","An anti-establishment movement using absurdity, chance and unconventional collage.","Photomontage; found objects; mismatched type; playful disruption.","Use unexpected combinations to challenge conventions or create a deliberately disruptive voice.","absurd collage anti art"],
+["Pop Art","Artistic & Historical","A movement drawing on mass media, advertising, comics and consumer culture.","Halftone dots; bold outlines; repeated imagery; saturated colors.","Use repetition and familiar visual references to create immediacy and cultural commentary.","comic halftone consumer culture"],
+["Psychedelic Design","Artistic & Historical","A vivid, hallucinatory visual language associated with counterculture and experimental music.","Swirling shapes; warped lettering; intense color; optical patterns.","Use expressive distortion and color while preserving the essential message.","swirling vivid distorted"],
+["Abstract Expressionism","Artistic & Historical","An art movement emphasizing spontaneous gesture, scale and nonrepresentational expression.","Paint-like marks; energetic strokes; layered fields; gestural textures.","Use mark-making and composition to create visual energy without literal imagery.","gestural abstract painting"],
+["Minimalist Art","Artistic & Historical","An art movement reducing visual expression to essential forms and materials.","Simple geometry; repetition; restrained color; open space.","Make proportion, rhythm and material quality carry the visual interest.","reduction geometry repetition"],
+["Postmodernism","Artistic & Historical","A pluralistic approach that questions rules and mixes references, eras and visual languages.","Quotation; eclectic combinations; irony; clashing styles.","Combine references with intent and establish a readable hierarchy amid stylistic contrast.","eclectic ironic mixed styles"],
+["Deconstructivism","Artistic & Historical","A design movement that fragments conventional structure and challenges visual order.","Broken grids; skewed geometry; irregular layering; unexpected intersections.","Disrupt the expected structure while retaining a clear content hierarchy.","fragmented broken grid"],
+["Op Art","Artistic & Historical","Optical art that creates visual movement or depth through precise patterns.","High-contrast stripes; repeated geometry; moiré effects; optical illusions.","Use controlled pattern frequency and contrast to create the intended optical effect.","optical illusion pattern"],
+["Precisionism","Artistic & Historical","A style emphasizing clean, sharply defined industrial and architectural subjects.","Crisp edges; simplified machinery; geometric buildings; smooth surfaces.","Use controlled geometry and clear silhouettes to communicate industrial precision.","industrial clean geometric"],
+["Suprematism","Artistic & Historical","An abstract movement based on basic geometric forms and limited color.","Floating squares; circles; rectangles; flat color fields.","Focus on spatial relationships and balance between simple forms.","pure geometry abstraction"],
+["Russian Avant-Garde","Artistic & Historical","A broad experimental movement exploring new forms of art, typography and visual communication.","Dynamic diagonals; geometric abstraction; bold type; photomontage.","Use strong composition and graphic energy rather than treating motifs as decoration.","avant garde geometry typography"],
+["Vienna Secession","Artistic & Historical","A turn-of-the-century movement combining decorative geometry, ornament and modern art.","Decorative borders; gold; grids; stylized floral motifs.","Balance ornament and structure, often using carefully framed compositions.","decorative geometry gold"],
+["Arts and Crafts","Artistic & Historical","A movement valuing handmade production, material honesty and craftsmanship.","Hand lettering; botanical ornament; woodcut motifs; natural materials.","Use tactile detail and craftsmanship cues without imitating them superficially.","handmade craft natural"],
+["Mid-Century Modern","Artistic & Historical","A postwar design language combining functional forms with organic geometry and optimism.","Tapered shapes; warm woods; muted brights; simple geometric patterns.","Use restrained forms and warm color relationships for an approachable modern feel.","1950s organic geometry"],
+["Streamline Moderne","Artistic & Historical","An aerodynamic style inspired by transport, speed and industrial modernity.","Horizontal bands; rounded corners; long curves; polished surfaces.","Emphasize horizontal movement and streamlined silhouettes.","aerodynamic rounded horizontal"],
+["Ulm Design","Artistic & Historical","A systematic, function-driven design philosophy emphasizing research and clarity.","Modular systems; information graphics; neutral typography; rational grids.","Let usability, consistency and information structure drive visual decisions.","systematic functional grid"],
+["International Style","Artistic & Historical","A modernist visual language based on simplicity, functionalism and rational composition.","Geometric forms; clean lines; open plans; restrained ornament.","Use structure and proportion to create timeless, functional compositions.","modernist functional geometry"],
+["Organic Design","Nature & Organic","A design approach using natural curves, irregular forms and flowing compositions.","Soft silhouettes; asymmetry; natural textures; curved lines.","Use organic forms to create a softer contrast with rigid interface structures.","natural curves flowing"],
+["Biomorphic Design","Nature & Organic","Abstract shapes inspired by cells, organisms and biological structures.","Cellular forms; rounded geometry; branching and irregular silhouettes.","Use biological references as a source of form rather than literal decoration.","cellular biological abstract"],
+["Botanical Design","Nature & Organic","A visual language centered on plant forms, leaves, flowers and natural illustration.","Foliage; floral motifs; botanical line drawings; earthy palettes.","Choose a consistent illustration treatment and use plants to frame rather than crowd content.","plants leaves floral"],
+["Wabi-Sabi","Nature & Organic","A Japanese aesthetic appreciating imperfection, impermanence and natural simplicity.","Uneven textures; weathered materials; muted tones; asymmetry.","Favor honest materials and quiet composition over polished perfection.","imperfection natural simplicity"],
+["Japanese Minimalism","Nature & Organic","A restrained approach emphasizing balance, space, material and intentional simplicity.","Negative space; natural materials; quiet palettes; precise composition.","Use emptiness as an active compositional element and avoid unnecessary ornament.","Japanese restraint negative space"],
+["Scandinavian Design","Nature & Organic","A functional, approachable style emphasizing simplicity, light and comfort.","Pale woods; soft neutrals; clean forms; warm textiles.","Combine practical forms with warmth and natural materials.","Nordic functional warm"],
+["Bohemian Design","Nature & Organic","An eclectic, expressive style mixing craft, travel references and layered materials.","Earth tones; woven textures; pattern mixing; handmade details.","Use a coherent palette to connect varied textures and motifs.","eclectic earthy handmade"],
+["Eco Design","Nature & Organic","A design approach communicating environmental responsibility and resource awareness.","Natural palettes; recycled-paper cues; simple graphics; material transparency.","Communicate sustainability through credible information, not only green visual signals.","sustainable environmental natural"],
+["Solarpunk","Nature & Organic","An optimistic speculative aesthetic imagining technology integrated with ecological living.","Lush greenery; renewable technology; bright architecture; hopeful color.","Combine ecological imagery with believable technology and an optimistic tone.","green future optimistic"],
+["Earthy Minimalism","Nature & Organic","A reduced visual language using natural, muted colors and tactile materials.","Sand, clay and stone tones; restrained type; subtle texture.","Keep the layout simple and let material and color nuance create warmth.","earth tone muted minimal"],
+["Coastal Design","Nature & Organic","A light, relaxed aesthetic inspired by shorelines, sea and coastal architecture.","Sea blues; sandy neutrals; airy layouts; natural textures.","Use a calm palette and generous space rather than literal beach decoration.","ocean sea light"],
+["Tropical Design","Nature & Organic","A vivid nature-inspired style using tropical plants, flowers and saturated color.","Large leaves; bright greens; warm accents; botanical patterns.","Use oversized botanical motifs selectively to keep the composition readable.","tropical foliage vibrant"],
+["Biophilic Design","Nature & Organic","A design approach connecting people with nature through patterns, materials and views.","Natural materials; organic forms; daylight cues; plant imagery.","Use natural references to create calm and connection, especially in spatial design.","nature integrated organic"],
+["Japandi","Nature & Organic","A blend of Japanese restraint and Scandinavian warmth and functionality.","Muted palette; simple furniture-like forms; natural materials; clean lines.","Combine disciplined simplicity with tactile warmth and practical comfort.","Japanese Scandinavian warm minimal"],
+["Luxury Minimalism","Luxury & Premium","A premium visual language built on restraint, proportion and carefully selected details.","Large whitespace; refined type; muted palette; precise spacing.","Use fewer elements, but make each element feel deliberate and well-crafted.","premium restrained elegant"],
+["Quiet Luxury","Luxury & Premium","Understated sophistication without conspicuous branding or decoration.","Subtle colors; fine typography; quality materials; discreet details.","Rely on proportion, consistency and material nuance rather than obvious luxury cues.","understated discreet premium"],
+["Old Money Aesthetic","Luxury & Premium","A heritage-inspired style associated with tradition, formality and established institutions.","Classic serif type; deep colors; crests; tailored photography.","Use heritage references carefully to avoid costume-like clichés.","heritage classic traditional"],
+["Art Deco Luxury","Luxury & Premium","A glamorous premium treatment using geometric ornament and metallic accents.","Gold; symmetry; stepped geometry; elegant display type.","Keep ornament systematic and use metallic accents sparingly.","gold geometry glamour"],
+["Editorial Luxury","Luxury & Premium","A premium publication aesthetic with strong art direction and typography.","Large serif headlines; cinematic photography; generous whitespace.","Treat images and typography as the primary brand assets.","magazine serif premium"],
+["Monochromatic Luxury","Luxury & Premium","A refined palette built from one hue and its tonal variations.","Layered shades; subtle material shifts; restrained accents.","Create contrast through value, texture and typography rather than many colors.","single color tonal premium"],
+["High Fashion Design","Luxury & Premium","A dramatic visual language inspired by fashion campaigns and runway editorials.","Art-directed photography; expressive type; unusual cropping; strong negative space.","Let imagery lead and use typography as a deliberate editorial gesture.","fashion editorial dramatic"],
+["Classic Heritage","Luxury & Premium","A timeless visual language drawing on institutional identity and traditional craft.","Serif typography; emblems; established color palettes; formal grids.","Use historical references consistently and avoid mixing unrelated eras.","traditional timeless institutional"],
+["Modern Classic","Luxury & Premium","A balance of traditional proportions and contemporary simplicity.","Classic type; clean grids; restrained ornament; updated color.","Retain familiar structure while simplifying details and interaction patterns.","classic contemporary balanced"],
+["Swiss Luxury","Luxury & Premium","A premium interpretation of Swiss design with rigorous grids and refined typography.","Precise alignment; neutral palette; high-quality imagery; disciplined type.","Use grid precision and typographic craft to communicate confidence.","Swiss precision premium"],
+["Frutiger Aero","Internet & Digital Culture","A mid-2000s digital aesthetic combining glossy interfaces, nature imagery and optimistic technology.","Blue skies; water; glassy bubbles; vivid green; glossy icons.","Use optimistic environmental imagery and polished dimensional surfaces.","glossy nature blue sky"],
+["Liquid Glass","Internet & Digital Culture","A contemporary material treatment suggesting fluid, translucent glass with refraction.","Translucent layers; light distortion; soft reflections; fluid edges.","Keep text and controls readable; use the material to distinguish layers.","refraction translucent fluid"],
+["Web 1.0","Internet & Digital Culture","An early-web visual language shaped by simple HTML pages and personal publishing.","Basic backgrounds; underlined links; bitmap graphics; tiled textures.","Use intentionally as a nostalgic visual style, not as an excuse for poor usability.","early web HTML nostalgic"],
+["Web 2.0","Internet & Digital Culture","A late-2000s web aesthetic associated with glossy surfaces and rounded interface elements.","Reflections; gradients; rounded buttons; badges; shiny icons.","Use glossy highlights and friendly shapes in moderation.","glossy rounded gradient"],
+["Webcore","Internet & Digital Culture","A broad internet-native aesthetic mixing online nostalgia, digital artifacts and personal expression.","Browser windows; web graphics; mixed media; pixel motifs.","Build a deliberate visual narrative from online-era references.","internet nostalgia browser"],
+["Cybercore","Internet & Digital Culture","A digital subculture aesthetic combining cybernetic imagery, high contrast and online futurism.","Dark palettes; technical motifs; sharp type; digital textures.","Use a consistent technology theme rather than scattering unrelated sci-fi motifs.","digital cyber futuristic"],
+["Dreamcore","Internet & Digital Culture","A surreal, nostalgic aesthetic that evokes dreamlike places and ambiguous memories.","Soft focus; empty spaces; unusual scale; hazy colors.","Use atmosphere and visual ambiguity while maintaining a clear focal subject.","surreal dream nostalgic"],
+["Weirdcore","Internet & Digital Culture","An intentionally uncanny internet aesthetic using unsettling imagery and disorienting combinations.","Low-resolution images; strange captions; awkward crops; surreal scenes.","Use discomfort and ambiguity intentionally; this is an expressive aesthetic rather than a conventional product UI.","uncanny surreal low resolution"],
+["Kidcore","Internet & Digital Culture","A playful aesthetic inspired by childhood toys, colors and nostalgic objects.","Primary colors; stickers; toy motifs; playful type.","Use strong color blocking and simple shapes to retain visual organization.","childhood toys colorful"],
+["Mallsoft","Internet & Digital Culture","A nostalgic internet aesthetic inspired by empty shopping malls and ambient consumer spaces.","Muted pastels; tiled interiors; soft focus; retro signage.","Use atmospheric imagery and spacious compositions to create a sense of place.","mall nostalgia ambient"],
+["Seapunk","Internet & Digital Culture","An early-2010s internet aesthetic blending ocean imagery, digital graphics and neon colors.","Turquoise; seashells; dolphins; glitch effects; watery gradients.","Combine ocean motifs and digital artifacts in a controlled collage.","ocean turquoise digital"],
+["Glitchcore","Internet & Digital Culture","A high-energy digital aesthetic built from compression artifacts, distortion and visual noise.","RGB splits; pixelation; scanlines; oversaturated color.","Use distortion as a clear accent and preserve important information.","pixelation RGB distortion"],
+["Acid Graphics","Internet & Digital Culture","An experimental graphic style using psychedelic color, distortion and dense composition.","Clashing colors; warped type; noisy textures; optical forms.","Use a strong compositional anchor so the intensity remains legible.","psychedelic distorted noisy"],
+["Indie Web","Internet & Digital Culture","A personal, independent web aesthetic emphasizing individuality and handmade expression.","Custom typography; hand-coded motifs; personal graphics; unconventional navigation.","Prioritize personality and ownership while retaining accessible navigation.","personal independent handmade"],
+["Terminal / Hacker Aesthetic","Internet & Digital Culture","A command-line-inspired visual language using monospace type and technical displays.","Dark backgrounds; green or amber text; prompts; logs; code-like structure.","Use monospace typography and clear status hierarchy for technical products.","terminal command line monospace"],
+["Dark Academia","Internet & Digital Culture","A literary, scholarly aesthetic with moody tones and archival references.","Dark browns; serif type; books; classical architecture; aged paper.","Use restrained imagery and typography to create an intellectual atmosphere.","scholarly vintage dark"],
+["Light Academia","Internet & Digital Culture","A brighter interpretation of scholarly vintage aesthetics.","Cream tones; soft light; classical references; elegant serif type.","Use pale materials and gentle contrast without losing legibility.","scholarly cream light"],
+["Frutiger Metro","Internet & Digital Culture","A bright, geometric digital graphic style associated with colorful early-2010s interfaces.","Geometric tiles; vivid colors; clean iconography; simplified shapes.","Use modular color blocks and simple iconography for energetic communication.","geometric colorful tiles"],
+["Corporate Memphis","Internet & Digital Culture","A corporate illustration style using abstract characters and simplified vector shapes.","Flat vector people; long limbs; bold colors; minimal facial detail.","Use it as illustration language, not as a substitute for clear product information.","flat vector people corporate"],
+["Bento Design","Internet & Digital Culture","A modular composition inspired by compartmentalized bento boxes and dashboard tiles.","Unequal rectangular modules; varied content types; clear gutters.","Use a consistent spacing system and vary module sizes according to importance.","modular grid cards dashboard"],
+["Isometric Design","Illustration & Visual Art","A projection style that depicts three-dimensional objects without converging perspective.","30-degree-like axes; parallel edges; geometric scenes.","Keep the projection angle and scale consistent across objects.","isometric 3D illustration"],
+["Low Poly","Illustration & Visual Art","A visual technique that represents forms using a reduced number of polygons.","Faceted surfaces; angular geometry; simplified lighting.","Use polygon density deliberately to control detail and visual complexity.","polygon facets geometric"],
+["Voxel Art","Illustration & Visual Art","Three-dimensional imagery built from cube-like volumetric pixels.","Blocky geometry; cubic forms; grid-based modeling.","Maintain a consistent voxel scale and lighting direction.","cubes voxel 3D"],
+["Vector Flat Illustration","Illustration & Visual Art","Clean, scalable illustrations built from simple vector shapes and flat color.","Crisp contours; solid fills; simplified objects; limited shading.","Use a consistent stroke, palette and level of detail across the illustration set.","vector flat clean"],
+["Line Art","Illustration & Visual Art","Illustration built primarily from outlines and strokes rather than filled shapes.","Monoline or varied strokes; open forms; minimal fill.","Maintain consistent stroke logic and ensure lines remain visible at small sizes.","outline stroke drawing"],
+["Doodle Art","Illustration & Visual Art","Loose hand-drawn marks and playful sketches used as expressive decoration or illustration.","Informal lines; icons; scribbles; hand-drawn lettering.","Use a consistent line weight and avoid placing doodles over important content.","hand drawn sketch playful"],
+["Paper Cutout","Illustration & Visual Art","Layered shapes that mimic cut paper and cast subtle physical shadows.","Flat paper layers; torn edges; stacked silhouettes; tactile shadows.","Use depth and overlap to make the layers readable.","paper layers cutout"],
+["Cut-and-Paste Collage","Illustration & Visual Art","A composition assembled from separate images, textures, type and found materials.","Overlapping cutouts; torn edges; mixed scale; visible seams.","Use repetition, alignment or color to unify otherwise unrelated fragments.","collage cut paste"],
+["Mixed Media","Illustration & Visual Art","An approach combining different physical or digital media in one composition.","Photography; paint; drawing; texture; typography.","Choose a dominant medium and use other techniques as supporting layers.","combined media texture"],
+["Risograph","Illustration & Visual Art","A print-inspired aesthetic associated with layered ink, grain and slight registration variation.","Limited spot colors; visible grain; overprint; imperfect alignment.","Use a limited palette and embrace controlled print imperfections.","grain print overprint"],
+["Halftone","Illustration & Visual Art","A printing technique that simulates tonal variation through dot patterns.","Dot screens; regular or angled patterns; high contrast.","Control dot size and frequency to avoid moiré and preserve image detail.","dots print screen"],
+["Duotone","Illustration & Visual Art","A photographic treatment using two colors to create a unified tonal image.","Two-ink palette; shadow and highlight mapping; strong tonal contrast.","Choose colors with enough tonal separation to preserve image structure.","two color photo treatment"],
+["Grainy Gradient","Illustration & Visual Art","A gradient treatment with added noise or grain for texture and depth.","Soft color transitions; visible noise; analog-like surface.","Keep grain subtle enough that it does not interfere with text or fine detail.","noise grain gradient"],
+["Watercolor","Illustration & Visual Art","A painting style characterized by translucent washes and soft pigment edges.","Bleeding color; paper texture; layered washes; soft contours.","Use transparency and irregular edges to retain the handmade quality.","paint wash translucent"],
+["Ink Illustration","Illustration & Visual Art","Illustration using ink-like marks, outlines, hatching and contrast.","Black strokes; crosshatching; expressive contours; limited color.","Use line density to communicate shadow and texture.","ink hatching black line"],
+["Woodcut","Illustration & Visual Art","A printmaking style that resembles carved relief printing.","Bold carved lines; rough textures; limited colors; high contrast.","Use simplified shapes and expressive texture that reads at the intended scale.","carved print rough"],
+["Engraving","Illustration & Visual Art","A detailed etched illustration style made from fine lines and crosshatching.","Intricate linework; dense hatching; ornamental detail.","Reserve fine engraving detail for large or high-resolution contexts.","etched fine line"],
+["Comic Book","Illustration & Visual Art","A graphic storytelling style using panels, outlines, speech bubbles and expressive marks.","Heavy contours; halftones; action lines; speech balloons.","Use panel rhythm and clear lettering to control the reading sequence.","comic panels bold outline"],
+["Pixel Illustration","Illustration & Visual Art","An illustration technique using a deliberate pixel grid and limited resolution.","Block-based contours; controlled palette; crisp pixels.","Design at the final pixel scale and avoid accidental antialiasing.","pixel grid sprite"],
+["3D Isometric Illustration","Illustration & Visual Art","A three-dimensional isometric illustration approach for objects, scenes and systems.","Consistent axonometric angle; depth; simplified materials; shadows.","Use consistent perspective, scale and light direction across the scene.","3D isometric scene"],
+["Bento Grid","Interface & Layout","A modular layout organizing content into a set of rectangular regions of different sizes.","Variable tile sizes; shared gutters; clear grouping; responsive rearrangement.","Assign tile size according to content priority and maintain consistent spacing.","modular tiles grid"],
+["Dashboard Minimalism","Interface & Layout","An information-first dashboard style with restrained decoration and clear data hierarchy.","Neutral surfaces; compact controls; strong labels; subtle dividers.","Optimize scanning, comparison and task completion rather than decoration.","dashboard data clean"],
+["Card-Based UI","Interface & Layout","An interface pattern that groups related content into discrete cards.","Contained modules; consistent padding; clear card headings; action areas.","Use cards only when content is meaningfully grouped; avoid nesting cards unnecessarily.","cards modules interface"],
+["Masonry Layout","Interface & Layout","A column layout that places items at variable heights while minimizing vertical gaps.","Unequal item heights; staggered columns; compact packing.","Ensure the reading order remains understandable across responsive breakpoints.","staggered variable height"],
+["Asymmetric Layout","Interface & Layout","A composition that uses unequal visual weight to create movement and emphasis.","Offset alignment; varied scale; uneven columns; dynamic whitespace.","Balance visual weight rather than forcing symmetry.","unequal balance offset"],
+["Swiss Grid Layout","Interface & Layout","A strict modular grid that creates consistency and predictable alignment.","Columns; baseline alignment; measured gutters; repeated spacing.","Define grid columns, margins and spacing tokens before placing components.","modular grid alignment"],
+["Split-Screen Design","Interface & Layout","A layout divided into two major regions for comparison, navigation or paired content.","Two panels; contrasting backgrounds; vertical or horizontal division.","Make the relationship between the two regions obvious and responsive.","two panel split"],
+["Infinite Canvas","Interface & Layout","An open-ended workspace where users can pan and zoom across an expansive surface.","Freeform placement; zoom controls; spatial grouping; connectors.","Provide orientation cues, navigation controls and a clear way to return to focus.","canvas zoom workspace"],
+["Spatial Interface","Interface & Layout","An interface that positions controls and information in three-dimensional space.","Depth; anchored panels; spatial gestures; perspective.","Use depth and spatial placement to support context rather than novelty.","3D spatial panels"],
+["Immersive UI","Interface & Layout","An interface designed to make the experience feel enveloping and continuous.","Full-screen scenes; contextual controls; motion; rich imagery.","Keep essential controls discoverable and provide a clear way to exit or regain context.","full screen immersive"],
+["Parallax Design","Interface & Layout","A scrolling technique in which layers move at different speeds to imply depth.","Layered backgrounds; offset movement; scroll-linked animation.","Use restrained movement and avoid interfering with reading or motion sensitivity.","scroll layers depth"],
+["Scrollytelling","Interface & Layout","A narrative format in which scrolling reveals content, transitions and visual explanations.","Pinned scenes; progressive reveals; animated charts; sequential storytelling.","Make the story understandable without requiring precise scroll timing.","narrative scrolling story"],
+["Modular Design","Interface & Layout","A system built from reusable modules that can be rearranged consistently.","Reusable blocks; design tokens; consistent spacing; composable components.","Define module rules and content contracts so components work across contexts.","reusable components modules"],
+["Dashboard Bento","Interface & Layout","A dashboard composition using varied tile sizes to combine metrics, charts and actions.","Large hero metric; compact KPI tiles; charts; activity modules.","Give the most important operational signal the strongest position and size.","KPI dashboard tiles"],
+["Data-Dense Design","Interface & Layout","A high-information interface optimized for expert scanning and comparison.","Compact tables; dense labels; aligned numbers; restrained color coding.","Use strong alignment, grouping and progressive disclosure to manage complexity.","dense data table monitoring"],
+["Command Center UI","Interface & Layout","An operational monitoring interface that brings many live systems and signals together.","Status panels; alerts; maps; timelines; health indicators.","Prioritize anomalies, severity and actionability over decorative effects.","operations monitoring alerts"],
+["Terminal UI","Interface & Layout","A command-line-inspired interface for technical workflows and status displays.","Monospace text; prompts; logs; compact controls; dark surfaces.","Preserve readable contrast and distinguish commands, output and system status.","console terminal monospace"],
+["Split Navigation","Interface & Layout","A navigation pattern that separates primary and secondary navigation into distinct regions.","Sidebar plus tabs; dual navigation rails; contextual menus.","Make the hierarchy and current location clear across both navigation areas.","sidebar tabs dual navigation"],
+["Asymmetric Editorial","Interface & Layout","An editorial layout using irregular columns, image crops and offset text blocks.","Unequal columns; large image fields; offset captions; varied typography.","Use visual anchors and consistent margins to keep the page cohesive.","editorial asymmetric magazine"],
+["Experimental Web Design","Interface & Layout","A broad approach to unconventional websites that challenge familiar layout and interaction patterns.","Unexpected navigation; unusual scrolling; expressive type; nonstandard grids.","Experiment with one or two core conventions at a time so the experience remains usable.","experimental unconventional web"],
+["Steampunk","Niche Aesthetics","A speculative aesthetic blending Victorian-era imagery with imagined steam-powered technology.","Brass; gears; leather; rivets; mechanical ornament.","Use mechanical detailing and aged materials as a coherent world-building language.","Victorian brass gears"],
+["Dieselpunk","Niche Aesthetics","A retro-industrial speculative aesthetic inspired by the interwar and mid-century machine age.","Heavy machinery; industrial typography; muted metals; dramatic contrast.","Use industrial forms and period references consistently.","industrial machine retro"],
+["Atompunk","Niche Aesthetics","A retro-futurist aesthetic inspired by atomic-age visions of domestic and technological futures.","Space-age shapes; starbursts; pastel futurism; streamlined forms.","Mix optimistic mid-century graphics with futuristic silhouettes.","atomic age space age"],
+["Solarpunk","Niche Aesthetics","An optimistic speculative aesthetic imagining technology integrated with ecological living.","Lush greenery; renewable technology; bright architecture; hopeful color.","Combine ecological imagery with believable technology and an optimistic tone.","green future optimistic"],
+["Raypunk","Niche Aesthetics","A science-fiction aesthetic inspired by pulp-era visions of rays, machines and cosmic adventure.","Ray guns; dramatic space imagery; retro technical forms.","Use pulp illustration and retro science-fiction cues with consistent art direction.","pulp sci fi raygun"],
+["Biopunk","Niche Aesthetics","A speculative aesthetic focused on biotechnology, biological modification and organic technology.","Laboratory forms; tissue-like textures; bio-mechanical motifs; clinical color.","Balance biological imagery with technical structure.","biotechnology organic science"],
+["Cassette Futurism","Niche Aesthetics","A retro-futurist aesthetic imagining advanced technology through bulky analog-era hardware.","CRT screens; chunky buttons; cassette forms; amber displays.","Use tactile hardware, analog displays and period-appropriate typography.","CRT analog retro technology"],
+["Retrofuturism","Niche Aesthetics","A broad aesthetic combining historical visions of the future with contemporary interpretation.","Vintage space-age forms; chrome; old technical diagrams; optimistic imagery.","Choose a recognizable source era and keep its visual references coherent.","vintage future space age"],
+["Afrofuturism","Niche Aesthetics","A cultural aesthetic combining African and diasporic histories with speculative futures.","Futuristic fashion; cultural motifs; cosmic imagery; bold color.","Approach cultural references with specificity and respect rather than generic symbolism.","African diaspora speculative future"],
+["Gothic Design","Niche Aesthetics","A dramatic visual language drawing on medieval architecture, literature and ornamental forms.","Dark palettes; pointed arches; ornate lettering; high contrast.","Use architectural structure and typography to create atmosphere.","dark medieval ornate"],
+["Neo-Gothic","Niche Aesthetics","A revival or contemporary reinterpretation of Gothic architectural and decorative language.","Pointed arches; vertical emphasis; tracery; dramatic silhouettes.","Combine historical structure with contemporary materials or simplified detailing.","gothic revival architecture"],
+["Victorian Design","Niche Aesthetics","A highly ornamental style associated with nineteenth-century print and decorative arts.","Intricate borders; elaborate type; dense ornament; engraved imagery.","Use layered ornament and typographic hierarchy with clear focal points.","ornamental nineteenth century"],
+["Rococo","Niche Aesthetics","An ornate decorative style known for asymmetry, delicate curves and elaborate motifs.","Shell forms; scrolls; pastel tones; gilded ornament.","Use delicate ornament and flowing asymmetry in a controlled composition.","ornate pastel scrollwork"],
+["Baroque","Niche Aesthetics","A dramatic style emphasizing movement, theatrical contrast and rich ornament.","Deep shadows; dramatic light; elaborate forms; rich materials.","Create a strong focal point and use contrast to guide attention.","dramatic ornate chiaroscuro"],
+["Neoclassical","Niche Aesthetics","A restrained revival of classical Greek and Roman forms and proportions.","Symmetry; columns; laurel motifs; restrained ornament.","Use proportion, order and classical references rather than excessive decoration.","classical symmetry proportion"],
+["Romanticism","Niche Aesthetics","An artistic movement emphasizing emotion, imagination, nature and the sublime.","Dramatic landscapes; expressive color; atmospheric light.","Use atmosphere and emotional storytelling as the central visual drivers.","emotion nature dramatic"],
+["Medieval Design","Niche Aesthetics","A broad visual language drawing on medieval manuscripts, heraldry and architecture.","Illuminated initials; parchment; heraldic symbols; ornamental borders.","Choose a specific medieval reference tradition and avoid mixing unrelated motifs.","manuscript heraldry parchment"],
+["Byzantine Design","Niche Aesthetics","An artistic tradition associated with iconic imagery, mosaics and rich symbolic decoration.","Gold grounds; frontal figures; mosaic textures; symbolic composition.","Use symmetry, symbolism and mosaic-like surfaces with historical awareness.","mosaic gold icon"],
+["Islamic Geometric Design","Niche Aesthetics","A tradition of geometric pattern, symmetry and mathematical repetition found across Islamic art.","Star polygons; interlacing patterns; arabesque; calligraphic composition.","Respect pattern construction and cultural context; use geometry as a structural system.","geometric pattern arabesque"],
+["Chinese Traditional Design","Niche Aesthetics","A broad family of visual traditions including calligraphy, painting, ornament and symbolic color.","Brushwork; red and gold; cloud motifs; seals; ink landscapes.","Identify the specific tradition or period rather than treating Chinese design as one uniform style.","Chinese calligraphy red gold"],
+["Japanese Ukiyo-e","Niche Aesthetics","A Japanese woodblock-print tradition depicting landscapes, actors and everyday life.","Flat color areas; contour lines; stylized waves; patterned surfaces.","Use strong outlines, flat planes and carefully composed negative space.","Japanese woodblock print"],
+["Korean Minimalism","Niche Aesthetics","A contemporary shorthand for restrained Korean visual approaches emphasizing calm, space and subtlety.","Soft neutrals; clean typography; understated imagery; balanced spacing.","Treat this as a broad contemporary descriptor, not a single historical movement.","Korean minimal neutral"],
+["Swiss Punk","Niche Aesthetics","An experimental response to Swiss design that disrupts its strict grid and typographic order.","Broken grids; rough typography; collage; high contrast.","Use the tension between disciplined structure and deliberate disruption.","grid punk typography"],
+["Punk Design","Niche Aesthetics","A rebellious graphic language shaped by DIY culture, protest and anti-establishment expression.","Photocopied textures; cutout type; rough collage; safety-pin motifs.","Use raw production cues and direct messaging to communicate urgency.","DIY rebellious photocopy"],
+["Grunge Design","Niche Aesthetics","A 1990s-inspired aesthetic using distressed surfaces, rough typography and layered texture.","Worn textures; muted colors; torn paper; distressed type.","Keep the texture purposeful and maintain readable content.","distressed rough texture"],
+["Street Art","Niche Aesthetics","A broad urban art language associated with murals, stencils, tags and public expression.","Spray paint; stencils; large lettering; layered marks.","Use the visual energy of public art while respecting the origin and context of references.","graffiti mural stencil"],
+["Graffiti Design","Niche Aesthetics","A lettering- and mark-making style inspired by graffiti writing and urban surfaces.","Tags; bubble letters; outlines; spray textures.","Understand lettering forms and visual context; avoid reducing the style to random spray effects.","graffiti lettering spray"],
+["Zine Design","Niche Aesthetics","A DIY independent publication style emphasizing personal voice and low-cost print methods.","Photocopy grain; mixed type; collage; hand-drawn marks.","Use imperfect production cues and strong editorial voice.","DIY publication photocopy"],
+["Scrapbook Design","Niche Aesthetics","A layered composition inspired by personal albums and collected ephemera.","Paper scraps; tape; labels; handwriting; photographs.","Use layering to create a sense of memory and personal narrative.","paper tape personal collage"],
+["Handmade Design","Niche Aesthetics","A visual language emphasizing visible craft, irregularity and human touch.","Hand lettering; uneven lines; tactile textures; imperfect shapes.","Keep the handmade quality consistent across typography and illustration.","craft hand drawn tactile"],
+["Folk Art","Niche Aesthetics","A broad family of traditional visual arts rooted in local craft and cultural practices.","Decorative motifs; symbolic forms; pattern; strong color.","Research the specific folk tradition and avoid mixing cultural motifs indiscriminately.","traditional decorative cultural"],
+["Naive Art","Niche Aesthetics","An intentionally unschooled or childlike visual approach with simplified perspective and forms.","Flat space; simplified figures; direct color; irregular proportions.","Use simplicity and directness as expressive choices rather than accidental inconsistency.","childlike simplified flat"]
+];
+
+const categories = [...new Set(entries.map(e=>e[1]))];
+
+function scope(x){let out='';
+  x=x.replace(/@keyframes\s+[\w-]+\s*\{(?:[^{}]*\{[^{}]*\})*[^{}]*\}/g,m=>{out+=m;return ''});
+  x.replace(/([^{}]+)\{([^{}]*)\}/g,(m,s,b)=>{out+=s.split(',').map(t=>{t=t.trim();return t.startsWith('@')?'.mock'+t.slice(1):t.startsWith('.mock')?t:'.mock '+t}).join(',')+`{${b}}`});
+  return out}
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const F={
+ dm:"'DM Sans',sans-serif",sg:"'Space Grotesk',sans-serif",pf:"'Playfair Display',serif",bb:"'Bebas Neue',sans-serif",ps:"'Press Start 2P',monospace",
+ vt:"'VT323',monospace",sm:"'Space Mono',monospace",ci:"'Cinzel',serif",cg:"'Cormorant Garamond',serif",sy:"'Syne',sans-serif",un:"'Unbounded',sans-serif",
+ or:"'Orbitron',sans-serif",ri:"'Righteous',sans-serif",ab:"'Abril Fatface',serif",ar:"'Archivo Black',sans-serif",ca:"'Caveat',cursive",pm:"'Permanent Marker',cursive",
+ bu:"'Bungee',sans-serif",uc:"'UnifrakturCook',serif",fe:"'IM Fell English',serif",in:"'Inter',sans-serif",lo:"'Lora',serif",fr:"'Fredoka',sans-serif",an:"'Anton',sans-serif",
+ ch:"'Chakra Petch',sans-serif",sl:"'Special Elite',monospace",ma:"'Marcellus',serif",ig:"'Instrument Serif',serif",lb:"'Libre Baskerville',serif",ba:"'Bangers',cursive",
+ cn:"'Comic Neue',cursive",co:"'Courier Prime',monospace",jo:"'Josefin Sans',sans-serif",ro:"'Roboto',sans-serif",he:"'Helvetica Neue',Helvetica,Arial,sans-serif",
+ ti:"'Times New Roman',Times,serif",se:"'Segoe UI',Inter,sans-serif",tr:"'Trebuchet MS',Verdana,sans-serif"
+};
+const GRAIN=`url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`;
+const grain=(o=.22)=>`@::before{content:"";position:absolute;inset:0;background-image:${GRAIN};opacity:${o};mix-blend-mode:overlay;pointer-events:none;z-index:5}`;
+const scan=`@::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px);pointer-events:none;z-index:5}`;
+const tilt=`.m-c:nth-child(odd){transform:rotate(-1.6deg)}.m-c:nth-child(even){transform:rotate(1.4deg)}`;
+const THEMES={};
+function T(names,v,art='shapes',lay='std',x=''){names.split('|').forEach(n=>THEMES[n]={v,art,lay,x})}
+
+/* ---------- ARTWORK (inline SVG, recoloured by each theme) ---------- */
+const cube=(x,y,s,c1='a',c2='b',c3='c')=>{const w=s*.87,h=s*.5;return `<polygon class="${c1}" points="${x},${y} ${x+w},${y+h} ${x},${y+2*h} ${x-w},${y+h}"/><polygon class="${c2}" points="${x-w},${y+h} ${x},${y+2*h} ${x},${y+2*h+s} ${x-w},${y+h+s}"/><polygon class="${c3}" points="${x+w},${y+h} ${x},${y+2*h} ${x},${y+2*h+s} ${x+w},${y+h+s}"/>`};
+const ARTS={
+shapes:()=>`<circle class="a" cx="72" cy="78" r="48"/><rect class="b" x="92" y="92" width="86" height="86"/><polygon class="c" points="30,176 98,100 98,176"/>`,
+dots:()=>{let s='';for(let i=0;i<10;i++)for(let j=0;j<10;j++){const d=Math.hypot(i-4.5,j-4.5);s+=`<circle class="a" cx="${10+i*20}" cy="${10+j*20}" r="${Math.max(.6,9-d*1.7).toFixed(1)}"/>`}return s},
+sun:()=>{let s=`<circle class="a" cx="100" cy="82" r="56"/>`;[96,108,119].forEach((y,i)=>s+=`<rect class="bgf" x="30" y="${y}" width="140" height="${3+i*2}"/>`);s+=`<rect class="bgf" x="0" y="122" width="200" height="78"/>`;for(let k=-7;k<=7;k++)s+=`<line class="la2" x1="100" y1="122" x2="${100+k*38}" y2="200"/>`;[132,144,160,182].forEach(y=>s+=`<line class="la2" x1="0" x2="200" y1="${y}" y2="${y}"/>`);return s},
+stripes:()=>{let s='';for(let r=95,i=0;r>0;r-=11,i++)s+=`<circle class="${i%2?'b':'a'}" cx="100" cy="100" r="${r}"/>`;return s},
+iso:()=>cube(100,26,50)+cube(54,92,38)+cube(150,100,34),
+poly:()=>{const p=(i,j)=>[i*50+Math.sin(i*7+j*3)*12,j*50+Math.cos(i*5+j*9)*12];let s='';for(let i=0;i<4;i++)for(let j=0;j<4;j++){const A=p(i,j),B=p(i+1,j),C=p(i+1,j+1),D=p(i,j+1);const o1=(.35+.65*((i*3+j*5)%7)/7).toFixed(2),o2=(.35+.65*((i*5+j*3+2)%7)/7).toFixed(2);s+=`<polygon class="${(i+j)%2?'a':'b'}" style="opacity:${o1}" points="${A} ${B} ${C}"/><polygon class="${(i+j)%2?'b':'a'}" style="opacity:${o2}" points="${A} ${C} ${D}"/>`}return s},
+pixel:()=>{const rows=["00100000100","00010001000","00111111100","01101110110","11111111111","10111111101","10100000101","00011011000"];let s='';rows.forEach((r,y)=>[...r].forEach((c,x)=>{if(c==='1')s+=`<rect class="${(y===3&&(x===3||x===7))?'b':'a'}" x="${12+x*16}" y="${34+y*16}" width="16" height="16"/>`}));return s},
+lines:()=>`<circle class="l" cx="100" cy="100" r="62"/><path class="l" d="M28 142C58 36 92 40 102 100S152 172 176 58"/><path class="la" d="M40 176Q100 130 160 176"/><circle class="a" cx="146" cy="52" r="9"/>`,
+deco:()=>{let s='';for(let i=-4;i<=4;i++){const a=i*18*Math.PI/180;s+=`<line class="la" x1="100" y1="170" x2="${(100+Math.sin(a)*130).toFixed(1)}" y2="${(170-Math.cos(a)*130).toFixed(1)}"/>`}[30,55,80].forEach(r=>s+=`<path class="l" d="M${100-r} 170A${r} ${r} 0 0 1 ${100+r} 170"/>`);return s+`<rect class="a" x="58" y="170" width="84" height="9"/><rect class="b" x="38" y="179" width="124" height="9"/>`},
+circuit:()=>`<path class="la" d="M14 40H80V90H140V58H186"/><path class="la" d="M14 130H58V176H120V146H186"/><path class="la2" style="stroke-width:3;stroke:var(--ac2);fill:none" d="M100 14V60M170 100V190"/><rect class="b" x="72" y="76" width="56" height="56" rx="4"/><rect class="s" x="82" y="86" width="36" height="36"/><circle class="a" cx="14" cy="40" r="6"/><circle class="a" cx="186" cy="58" r="6"/><circle class="a" cx="14" cy="130" r="6"/><circle class="a" cx="186" cy="146" r="6"/>`,
+waves:()=>`<path class="c" style="opacity:.5" d="M0 100Q50 60 100 100T200 100V200H0Z"/><path class="b" style="opacity:.7" d="M0 130Q50 90 100 130T200 130V200H0Z"/><path class="a" d="M0 160Q50 120 100 160T200 160V200H0Z"/><circle class="c" cx="150" cy="50" r="22"/>`,
+blob:()=>`<path class="a" d="M60 38C100 8 172 30 176 86C180 142 130 186 80 172C30 158 14 80 60 38Z"/><path class="b" style="opacity:.85" d="M120 110C150 100 184 130 170 160C156 190 112 180 108 150C106 134 108 116 120 110Z"/><circle class="c" cx="62" cy="64" r="16"/>`,
+grid:()=>`<circle class="a" cx="72" cy="72" r="52"/><rect class="b" x="122" y="24" width="54" height="54" /><rect class="f" x="24" y="146" width="152" height="14"/><rect class="f" x="24" y="168" width="70" height="8"/><rect class="c" x="122" y="96" width="24" height="24"/>`,
+type:()=>`<text x="100" y="142" text-anchor="middle" style="font-size:150px" class="a">Aa</text><rect class="f" x="30" y="158" width="140" height="6"/>`,
+hud:()=>{let s=`<circle class="la" cx="100" cy="100" r="84" style="stroke-width:1.5"/><circle class="la" cx="100" cy="100" r="62" style="stroke-dasharray:6 8"/><circle class="la" cx="100" cy="100" r="38" style="stroke-width:1.5"/><path class="la" d="M100 16A84 84 0 0 1 184 100" style="stroke-width:6"/><line class="la" x1="100" y1="6" x2="100" y2="194" style="stroke-width:1"/><line class="la" x1="6" y1="100" x2="194" y2="100" style="stroke-width:1"/><circle class="a" cx="100" cy="100" r="6"/>`;for(let i=0;i<36;i++){const a=i*10*Math.PI/180;s+=`<line class="la" style="stroke-width:1" x1="${(100+Math.sin(a)*88).toFixed(1)}" y1="${(100-Math.cos(a)*88).toFixed(1)}" x2="${(100+Math.sin(a)*(i%3?92:96)).toFixed(1)}" y2="${(100-Math.cos(a)*(i%3?92:96)).toFixed(1)}"/>`}return s},
+mondrian:()=>`<rect class="s" width="200" height="200"/><rect class="a" x="0" y="0" width="72" height="104"/><rect class="b" x="132" y="150" width="68" height="50"/><rect class="c" x="0" y="164" width="40" height="36"/><g class="f"><rect x="72" y="0" width="7" height="200"/><rect x="0" y="104" width="200" height="7"/><rect x="132" y="104" width="7" height="96"/><rect x="40" y="164" width="92" height="6"/><rect x="132" y="50" width="68" height="6"/></g>`,
+tri:()=>`<circle class="a" cx="70" cy="70" r="50"/><polygon class="b" points="20,190 190,60 190,100 60,190"/><rect class="f" x="104" y="22" width="14" height="150" transform="rotate(35 110 100)"/><polygon class="c" points="130,20 190,20 190,80"/>`,
+cubist:()=>`<polygon class="a" points="20,40 110,20 130,110 40,130"/><polygon class="b" style="opacity:.85" points="90,60 180,50 170,150 100,170"/><polygon class="c" style="opacity:.9" points="40,110 120,100 150,190 30,180"/><polygon class="f" style="opacity:.75" points="110,100 150,70 160,120"/><path class="l" d="M20 40L190 190M130 110L180 50"/>`,
+supre:()=>`<rect class="f" x="30" y="50" width="120" height="26" transform="rotate(-24 90 63)"/><rect class="a" x="90" y="90" width="76" height="76" transform="rotate(18 128 128)"/><circle class="b" cx="52" cy="132" r="30"/><line class="l" x1="20" y1="180" x2="180" y2="30"/><rect class="c" x="150" y="30" width="26" height="26"/>`,
+eye:()=>`<path class="l" d="M10 100Q100 10 190 100Q100 190 10 100Z"/><circle class="a" cx="100" cy="100" r="40"/><circle class="f" cx="100" cy="100" r="18"/><circle class="s" cx="90" cy="90" r="6"/><path class="l" d="M40 40L52 62M100 20V46M160 40L148 62"/>`,
+strokes:()=>`<path class="la" style="stroke-width:22;opacity:.9" d="M20 150C60 70 100 190 180 60"/><path class="la" style="stroke:var(--ac2);stroke-width:14;opacity:.85" d="M30 60C80 20 110 90 170 140"/><path class="la" style="stroke:var(--fg);stroke-width:7" d="M40 180C80 120 130 160 176 110"/><circle class="c" cx="150" cy="40" r="16"/>`,
+flower:()=>{let s='';for(let i=0;i<8;i++)s+=`<ellipse class="${i%2?'a':'b'}" style="opacity:.85" cx="100" cy="52" rx="17" ry="40" transform="rotate(${i*45} 100 100)"/>`;return s+`<circle class="c" cx="100" cy="100" r="17"/><path class="l" style="stroke-width:1.5" d="M100 160V200"/>`},
+geo:()=>{let s='';for(let i=0;i<4;i++)s+=`<rect class="l" style="stroke-width:1.5" x="44" y="44" width="112" height="112" transform="rotate(${i*22.5} 100 100)"/>`;return s+`<circle class="a" cx="100" cy="100" r="22"/><circle class="la" cx="100" cy="100" r="86" style="stroke-width:2"/><circle class="b" cx="100" cy="100" r="9"/>`},
+enso:()=>`<path class="l" style="stroke-width:11" d="M150 48A72 72 0 1 0 170 112"/><circle class="a" cx="152" cy="56" r="14"/>`,
+seigaiha:()=>{let s='';for(let r=7;r>=0;r--)for(let c=-1;c<6;c++){const cx=c*40+(r%2?20:0),cy=r*20+10;s+=`<circle class="lc" cx="${cx}" cy="${cy}" r="22"/><circle class="lc" cx="${cx}" cy="${cy}" r="15"/><circle class="lc" cx="${cx}" cy="${cy}" r="8"/>`}return s},
+gear:()=>{let s='';for(let i=0;i<12;i++)s+=`<rect class="a" x="91" y="22" width="18" height="28" transform="rotate(${i*30} 100 100)"/>`;return s+`<circle class="a" cx="100" cy="100" r="64"/><circle class="bgf" cx="100" cy="100" r="30"/><circle class="b" cx="100" cy="100" r="11"/>`},
+atom:()=>`<ellipse class="l" cx="100" cy="100" rx="84" ry="30"/><ellipse class="l" cx="100" cy="100" rx="84" ry="30" transform="rotate(60 100 100)"/><ellipse class="l" cx="100" cy="100" rx="84" ry="30" transform="rotate(120 100 100)"/><circle class="a" cx="100" cy="100" r="16"/><circle class="b" cx="184" cy="100" r="8"/><circle class="b" cx="58" cy="173" r="8"/><circle class="b" cx="58" cy="27" r="8"/>`,
+arch:()=>`<path class="b" style="opacity:.35" d="M30 192V92Q30 24 100 6Q170 24 170 92V192Z"/><path class="l" d="M30 192V92Q30 24 100 6Q170 24 170 92V192Z"/><path class="l" d="M56 192V96Q56 50 100 36Q144 50 144 96V192"/><circle class="a" cx="100" cy="86" r="18"/><path class="l" d="M100 104V192M56 150H144"/>`,
+columns:()=>{let s=`<polygon class="s" style="stroke:var(--fg);stroke-width:2.5" points="14,60 100,16 186,60"/><rect class="s" x="14" y="60" width="172" height="12" style="stroke:var(--fg);stroke-width:2.5"/>`;for(let i=0;i<4;i++)s+=`<rect class="s" x="${28+i*42}" y="76" width="22" height="100" style="stroke:var(--fg);stroke-width:2.5"/><line class="l" style="stroke-width:1.5" x1="${34+i*42}" y1="80" x2="${34+i*42}" y2="172"/><line class="l" style="stroke-width:1.5" x1="${44+i*42}" y1="80" x2="${44+i*42}" y2="172"/>`;return s+`<rect class="a" x="10" y="176" width="180" height="14"/>`},
+mount:()=>`<circle class="c" cx="144" cy="50" r="24"/><polygon class="b" style="opacity:.55" points="0,150 50,70 100,130 150,60 200,140 200,200 0,200"/><polygon class="a" style="opacity:.9" points="0,176 60,106 110,160 160,100 200,166 200,200 0,200"/><polygon class="f" style="opacity:.85" points="0,200 0,186 50,150 100,190 150,160 200,194 200,200"/>`,
+gen:()=>{let s='';for(let i=0;i<9;i++)s+=`<rect class="l" style="stroke-width:1.6" x="${30+i*4}" y="${30+i*4}" width="${140-i*8}" height="${140-i*8}" transform="rotate(${i*9} 100 100)"/>`;return s+`<circle class="a" cx="100" cy="100" r="12"/>`},
+speed:()=>{let s='';[[20,40,150],[40,62,170],[10,84,120],[50,106,180],[30,128,140],[60,150,160]].forEach(([x,y,w])=>s+=`<rect class="${y%2?'f':'b'}" x="${x}" y="${y}" width="${w}" height="8" rx="4"/>`);return s+`<circle class="a" cx="160" cy="100" r="30"/>`},
+mini:()=>`<rect class="a" x="62" y="62" width="76" height="76"/><rect class="f" x="30" y="150" width="140" height="2"/>`
+};
+const art=(k,extra='')=>`<svg class="art-svg" viewBox="0 0 200 200" ${extra}>${(ARTS[k]||ARTS.shapes)()}</svg>`;
+
+/* ---------- THEMES: colour / type / shape / depth tokens per style ---------- */
+// MODERN UI
+T('Glassmorphism',"bg:#7b61ff;fg:#fff;ac:#fff;on:#3b2bb5;sf:rgba(255,255,255,.18);bc:rgba(255,255,255,.4);r:20px;bf:blur(16px);sh:0 10px 40px rgba(30,10,100,.25);bi:radial-gradient(circle at 15% 20%,#ff7ac6 0,transparent 40%),radial-gradient(circle at 85% 80%,#2de2c8 0,transparent 45%),radial-gradient(circle at 80% 10%,#ffd36e 0,transparent 30%);fd:sg;ac2:#ffd36e;ac3:#2de2c8",'blob');
+T('Neumorphism',"bg:#e4e8ee;fg:#4a5568;ac:#6c7cff;on:#fff;sf:#e4e8ee;bw:0px;r:22px;sh:8px 8px 18px #bcc2cc,-8px -8px 18px #fff;fd:dm;ac2:#aab4ff;ac3:#c9d0ff",'shapes','std',`.m-btn.s{box-shadow:8px 8px 18px #bcc2cc,-8px -8px 18px #fff}.m-in{box-shadow:inset 6px 6px 12px #bcc2cc,inset -6px -6px 12px #fff}.art-svg{filter:drop-shadow(8px 8px 10px #bcc2cc) drop-shadow(-6px -6px 8px #fff)}`);
+T('Brutalism',"bg:#fff;fg:#000;ac:#0000ff;on:#fff;sf:#fff;bw:3px;bc:#000;r:0px;fd:sm;fb:sm;tt:uppercase;ls:0;ac2:#ff0000;ac3:#ffff00;hs:clamp(30px,4.4vw,52px)",'grid','std',`.m-hero h3{text-decoration:underline}.m-nav span{text-decoration:underline;opacity:1}`);
+T('Neobrutalism',"bg:#ffe66d;fg:#000;ac:#ff6b9d;ac2:#4ecdc4;ac3:#fff;on:#000;sf:#fff;bw:3px;bc:#000;r:12px;sh:5px 5px 0 #000;fd:sg",'shapes');
+T('Minimalism',"bg:#fafafa;fg:#111;ac:#111;on:#fff;sf:#fafafa;bw:1px;bc:#e5e5e5;r:2px;fd:dm;fw:500;ls:-.04em;ac2:#bbb;ac3:#ddd",'mini');
+T('Maximalism',"bg:#ff3d81;fg:#fff;ac:#ffe600;on:#111;ac2:#00e5ff;ac3:#7cff6b;sf:#6a00f4;bw:3px;bc:#ffe600;r:24px;sh:6px 6px 0 #00e5ff;bi:repeating-conic-gradient(#ff3d81 0 25%,#ff7a00 0 50%);bs:60px 60px;fd:ab;tt:uppercase;fw:400;ls:0",'stripes');
+T('Skeuomorphism',"bg:#c9a46c;fg:#3b2410;ac:#c0392b;ab:linear-gradient(#e55a48,#a82c1f);on:#fff;ac2:#6b4a1f;ac3:#e6c37a;sf:linear-gradient(#fbf6ea,#e6dcc3);bw:1px;bc:#7a5a2c;r:10px;sh:0 6px 12px rgba(0,0,0,.35),inset 0 1px 0 #fff;bi:repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 4px),linear-gradient(#d9b57f,#b98d52);fd:lo;ls:0",'gear');
+T('Flat Design',"bg:#ecf0f1;fg:#2c3e50;ac:#3498db;ac2:#e74c3c;ac3:#f1c40f;on:#fff;sf:#fff;bw:0px;r:4px;fd:dm",'shapes');
+T('Material Design',"bg:#fef7ff;fg:#1d1b20;ac:#6750a4;ac2:#d0bcff;ac3:#efb8c8;on:#fff;sf:#fff;bw:0px;r:16px;br:999px;sh:0 1px 3px rgba(0,0,0,.2),0 4px 8px rgba(0,0,0,.12);fd:ro;fb:ro;fw:500;ls:0",'shapes');
+T('Fluent Design',"bg:#f3f3f3;fg:#1b1b1b;ac:#0f6cbd;ac2:#8ab4e8;ac3:#c7e0f4;on:#fff;sf:rgba(255,255,255,.7);bf:blur(20px) saturate(1.4);bc:rgba(0,0,0,.08);r:8px;sh:0 8px 16px rgba(0,0,0,.14);bi:linear-gradient(135deg,#dbeafe,#fde7f3,#e0f7f1);fd:se;fb:se;fw:600;ls:-.02em",'shapes');
+T('Claymorphism',"bg:#ffe8f0;fg:#4b2e83;ac:#ff7eb6;ac2:#7ad7f0;ac3:#ffd36e;on:#fff;sf:#fff;bw:0px;r:28px;sh:inset -6px -6px 12px rgba(0,0,0,.08),inset 6px 6px 12px rgba(255,255,255,.9),10px 14px 24px rgba(180,100,140,.28);fd:fr",'blob');
+T('Aurora UI',"bg:#0b1020;fg:#eaf6ff;ac:#7cf5d4;ac2:#9a7bff;ac3:#ff7ad9;on:#06221b;sf:rgba(255,255,255,.07);bc:rgba(255,255,255,.14);bf:blur(14px);r:18px;bi:radial-gradient(ellipse at 20% 10%,rgba(0,255,180,.55),transparent 50%),radial-gradient(ellipse at 80% 20%,rgba(130,80,255,.6),transparent 55%),radial-gradient(ellipse at 50% 100%,rgba(255,80,200,.4),transparent 50%);fd:sg",'waves');
+// EXPERIMENTAL & FUTURISTIC
+T('Cyberpunk',"bg:#0a0a12;fg:#e8f9ff;ac:#fcee0a;ac2:#00f0ff;ac3:#ff2a6d;on:#000;sf:#12121f;bc:#ff2a6d;r:0px;sh:0 0 18px rgba(255,42,109,.5);fd:ch;fb:ch;tt:uppercase;ls:.04em;bi:linear-gradient(rgba(255,42,109,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(0,240,255,.08) 1px,transparent 1px);bs:28px 28px",'circuit','std',`.m-hero h3{text-shadow:3px 0 #ff2a6d,-3px 0 #00f0ff}`);
+T('Synthwave',"bg:#1a0638;fg:#ffe6ff;ac:#ff2e97;ac2:#27d7ff;ac3:#ffe36b;on:#fff;sf:rgba(40,10,80,.8);bc:#ff2e97;r:6px;sh:0 0 20px rgba(255,46,151,.5);fd:or;fb:dm;tt:uppercase;bi:linear-gradient(#1a0638,#4a0f6e 70%,#ff2e97 130%);ls:.02em",'sun','std',`.m-hero h3{background:linear-gradient(#ffe36b,#ff2e97);-webkit-background-clip:text;background-clip:text;color:transparent}`);
+T('Vaporwave',"bg:#ffc2e6;fg:#3b1a6b;ac:#7b5cff;ac2:#2de2e6;ac3:#ffb3e1;on:#fff;sf:rgba(255,255,255,.65);bw:2px;bc:#7b5cff;r:0px;sh:6px 6px 0 #2de2e6;bi:linear-gradient(180deg,#ffb3e1,#b9a7ff 60%,#8ff0ff);fd:ri",'sun');
+T('Sci-Fi HUD',"bg:#03131c;fg:#aeeaff;ac:#19e3ff;ac2:#19e3ff;ac3:#ffb000;on:#001018;sf:rgba(25,227,255,.06);bc:rgba(25,227,255,.5);r:0px;fd:or;fb:sm;tt:uppercase;ls:.06em;fw:500;bi:radial-gradient(circle at 50% 50%,rgba(25,227,255,.14),transparent 60%);hs:clamp(28px,4vw,48px)",'hud','std',`.m-c,.m-stat{clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}`);
+T('Holographic',"bg:#fff;fg:#2a2a4a;ac:#7a5cff;ab:linear-gradient(135deg,#ff7ad9,#7a9bff,#6ef3d6);ac2:#ff7ad9;ac3:#6ef3d6;on:#fff;sf:rgba(255,255,255,.55);bf:blur(8px);bc:rgba(255,255,255,.9);r:18px;sh:0 8px 30px rgba(120,100,255,.25);bi:linear-gradient(120deg,#ffd6f5,#c9e4ff,#d6ffe9,#fff3c9,#ffd6f5);fd:sg",'blob');
+T('Liquid Design',"bg:#0f1a3a;fg:#fff;ac:#ff5fa2;ab:linear-gradient(135deg,#ff5fa2,#ffb25f);ac2:#5fd3ff;ac3:#ffb25f;sf:rgba(255,255,255,.08);r:40px;bc:rgba(255,255,255,.15);bi:radial-gradient(circle at 20% 30%,#3a2bff66,transparent 45%),radial-gradient(circle at 80% 70%,#ff5fa266,transparent 45%);fd:un;hs:clamp(28px,4vw,46px)",'blob');
+T('Memphis Design',"bg:#fff4d6;fg:#111;ac:#ff4f8b;ac2:#2ec4b6;ac3:#ffd23f;on:#fff;sf:#fff;bw:3px;bc:#111;r:0px;sh:6px 6px 0 #ffd23f;bi:radial-gradient(#111 1.5px,transparent 1.6px);bs:18px 18px;fd:bu;fw:400;ls:0",'shapes','std',`.m-c:nth-child(2){transform:rotate(-2deg)}.m-c:nth-child(3){transform:rotate(1.5deg)}`);
+T('Generative Design',"bg:#0e0e10;fg:#f2f2f2;ac:#ff6b35;ac2:#5ad1ff;ac3:#c6ff3d;on:#000;sf:#17171a;bc:#2a2a30;r:4px;fd:sm;fb:sm;ls:-.04em",'gen');
+T('Biomorphism|Biomorphic Design',"bg:#efe9dc;fg:#2f3a2a;ac:#6b8f4e;ac2:#d9a05b;ac3:#a8c58a;on:#fff;sf:#f8f3e8;bw:0px;r:42px 18px 42px 18px;sh:0 10px 24px rgba(80,100,60,.2);fd:lo;ls:-.02em",'blob');
+T('Spatial UI|Spatial Interface',"bg:#1c1d26;fg:#fff;ac:#fff;ac2:#7c8cff;ac3:#ff8ad6;on:#000;sf:rgba(255,255,255,.12);bf:blur(30px);bc:rgba(255,255,255,.2);r:30px;br:999px;sh:0 30px 60px rgba(0,0,0,.4);bi:radial-gradient(circle at 50% 120%,#4a6cff77,transparent 60%);fd:in;fw:600",'shapes','std',`.m-c{transform:perspective(700px) rotateY(-10deg)}.m-c:nth-child(2){transform:perspective(700px) translateZ(0) scale(1.05)}.m-c:nth-child(3){transform:perspective(700px) rotateY(10deg)}`);
+T('Kinetic Design',"bg:#f3ff4d;fg:#111;ac:#111;ac2:#fff;ac3:#ff3d00;on:#f3ff4d;sf:#fff;bw:2px;bc:#111;r:999px;fd:an;tt:uppercase;fw:400;ls:-.01em;hs:clamp(44px,7vw,84px)",'stripes','std',`.m-hero h3{animation:kslide 2.4s ease-in-out infinite alternate}@keyframes kslide{to{letter-spacing:.1em}}.m-art svg{animation:kspin 14s linear infinite}@keyframes kspin{to{transform:rotate(360deg)}}`);
+T('Glitch Design|Glitchcore',"bg:#0b0b0b;fg:#fff;ac:#ff004d;ac2:#00fff0;ac3:#fff;on:#fff;sf:#141414;bc:#333;r:0px;fd:sm;fb:sm;tt:uppercase;ls:0",'shapes','std',`.m-hero h3{text-shadow:3px 0 #ff004d,-3px 0 #00fff0;animation:kgl 1.4s steps(2) infinite}@keyframes kgl{50%{transform:translate(3px,-1px) skewX(-4deg)}}.m-art svg{animation:kgl2 1.8s steps(3) infinite}@keyframes kgl2{50%{transform:translate(-4px,2px);filter:hue-rotate(90deg)}}${scan}`);
+// RETRO & NOSTALGIC
+T('Y2K',"bg:#dfe9ff;fg:#1c2b5a;ac:#3a7bff;ab:linear-gradient(#9fd0ff,#3a7bff);ac2:#ff6fd8;ac3:#ffffff;on:#fff;sf:linear-gradient(#fff,#d6e4ff);bc:#8aa6e8;r:16px;sh:0 4px 10px rgba(58,123,255,.35);fd:ri;bi:radial-gradient(circle at 80% 10%,#ffffffaa,transparent 30%)",'blob');
+T('Retro Futurism|Retrofuturism',"bg:#1d2b53;fg:#fdf0d5;ac:#ff7f50;ac2:#ffc857;ac3:#7ad7f0;on:#1d2b53;sf:#26396f;bw:2px;bc:#ffc857;r:999px;fd:ri;ls:0",'sun');
+T('Swiss Style|International Typographic Style|International Style|Swiss Grid Layout',"bg:#fff;fg:#111;ac:#e30613;ac2:#111;ac3:#e30613;on:#fff;sf:#fff;bw:0px;r:0px;fd:he;fb:he;fw:700;ls:-.05em;bi:repeating-linear-gradient(90deg,rgba(227,6,19,.07) 0 1px,transparent 1px 8.333%)",'grid','split');
+T('Bauhaus',"bg:#f2ead3;fg:#111;ac:#d62828;ac2:#003049;ac3:#fcbf49;on:#fff;sf:#fff;bw:3px;bc:#111;r:0px;fd:ar;tt:uppercase;ls:-.01em;fw:400",'shapes');
+T('Art Deco|Art Deco Luxury',"bg:#0d1b2a;fg:#e9d8a6;ac:#d4af37;ac2:#e9d8a6;ac3:#1b3a57;on:#0d1b2a;sf:rgba(212,175,55,.06);bc:#d4af37;r:0px;fd:ci;fb:cg;tt:uppercase;ls:.1em;fw:600;hs:clamp(30px,4.4vw,52px)",'deco');
+T('Art Nouveau',"bg:#f1e6c8;fg:#3d4a2a;ac:#8a5a2b;ac2:#5d7a3a;ac3:#d9a441;on:#fff;sf:#faf2dc;bw:2px;bc:#8a5a2b;r:60px 60px 12px 12px;fd:pf;fb:lo;fw:400;ls:-.02em",'flower');
+T('70s Retro',"bg:#f4e1b4;fg:#4a2c12;ac:#d9541e;ac2:#e8a317;ac3:#7a8b3a;on:#fff;sf:#fff4d6;bw:0px;r:28px;fd:ab;fw:400;ls:-.01em",'stripes');
+T('90s Web',"bg:#c0c0c0;fg:#000;ac:#000080;ac2:#008080;ac3:#ffff00;on:#fff;sf:#c0c0c0;bw:2px;bc:#fff #404040 #404040 #fff;r:0px;sh:none;fd:ti;fb:ti;fw:700;ls:0;hs:clamp(30px,4.4vw,50px)",'pixel','std',`.m-hero h3{color:#0000ee;text-decoration:underline}.m-kick{background:#ff0;color:#000;padding:2px 6px;animation:kbl 1s steps(2) infinite}@keyframes kbl{50%{opacity:0}}`);
+T('Pixel Art|Pixel Illustration',"bg:#1b1b2f;fg:#fff;ac:#e43f5a;ac2:#ffd460;ac3:#7affc0;on:#fff;sf:#162447;bw:4px;bc:#fff;r:0px;fd:ps;fb:ps;ls:0;hs:24px;fw:400",'pixel','std',`.mock{font-size:10px;line-height:1.7}.m-c h5{font-size:11px;line-height:1.5}.m-btn{font-size:9px}.lead{font-size:10px;line-height:1.9}.m-nav b{font-size:12px}.m-nav span{font-size:8px}.art-svg{image-rendering:pixelated}`);
+T('Editorial Vintage',"bg:#efe3c6;fg:#2a1f14;ac:#8c2f1b;ac2:#2a1f14;ac3:#c9a24d;on:#f6ecd4;sf:#f6ecd4;bc:#2a1f14;r:0px;fd:pf;fb:lb;fw:900;ls:-.02em;bi:radial-gradient(rgba(60,40,20,.08) 1px,transparent 1.5px);bs:5px 5px",'lines','edit');
+// TYPOGRAPHY & EDITORIAL
+T('Experimental Typography',"bg:#111;fg:#f5f5f5;ac:#ff4d00;ac2:#f5f5f5;ac3:#ffd400;on:#000;sf:#1a1a1a;bc:#333;r:0px;fd:sy;fw:800;tt:uppercase;ls:-.06em;hs:clamp(46px,8vw,96px)",'type','edit',`.m-h,.m-hero h3{transform:skewX(-10deg)}`);
+T('Oversized Typography',"bg:#f4f1ea;fg:#111;ac:#111;ac2:#ff4d00;ac3:#ddd;on:#f4f1ea;sf:#f4f1ea;bc:#111;r:0px;fd:an;tt:uppercase;fw:400;ls:-.01em;hs:clamp(80px,14vw,170px)",'type','edit');
+T('Kinetic Typography',"bg:#101010;fg:#fff;ac:#c6ff3d;ac2:#fff;ac3:#ff4d6d;on:#000;sf:#1a1a1a;bc:#333;r:0px;fd:ar;fw:400;ls:-.03em;hs:clamp(46px,8vw,96px)",'type','edit',`.m-h{animation:ktyp 2s ease-in-out infinite alternate}@keyframes ktyp{from{letter-spacing:-.06em}to{letter-spacing:.06em}}`);
+T('Editorial Design',"bg:#fff;fg:#111;ac:#c1121f;ac2:#111;ac3:#ddd;on:#fff;sf:#fff;bc:#111;r:0px;fd:pf;fb:lo;fw:700;ls:-.03em",'type','edit');
+T('Typographic Collage',"bg:#e8dcc2;fg:#1a1a1a;ac:#d62828;ac2:#003049;ac3:#f4a261;on:#fff;sf:#fffdf4;bc:#1a1a1a;bw:2px;r:0px;fd:ab;fb:sl;fw:400;ls:0;hs:clamp(46px,8vw,92px)",'type','edit',`.m-h{background:#fff;display:inline;padding:0 .15em;transform:rotate(-2deg);box-decoration-break:clone;-webkit-box-decoration-break:clone}.m-mast{transform:rotate(.6deg)}`);
+// ARTISTIC & HISTORICAL
+T('De Stijl',"bg:#f6f3e8;fg:#111;ac:#d4191c;ac2:#1d4fa3;ac3:#ffd400;on:#fff;sf:#fff;bw:6px;bc:#111;r:0px;fd:ar;tt:uppercase;fw:400;ls:0",'mondrian');
+T('Constructivism|Russian Avant-Garde',"bg:#e9dcc3;fg:#111;ac:#c8102e;ac2:#111;ac3:#f4f0e6;on:#fff;sf:#e9dcc3;bw:3px;bc:#111;r:0px;fd:an;tt:uppercase;fw:400;ls:0",'tri','std',`.m-hero h3{transform:rotate(-4deg);transform-origin:left}`);
+T('Cubism',"bg:#d9c7a1;fg:#2b2118;ac:#7a5c3a;ac2:#3d5a6c;ac3:#c9a24d;on:#fff;sf:#e8dbbd;bw:2px;bc:#2b2118;r:0px;fd:cg;fb:lb;fw:700;ls:0",'cubist','std',`.m-c:nth-child(1){clip-path:polygon(0 6%,100% 0,96% 100%,3% 94%)}.m-c:nth-child(2){clip-path:polygon(4% 0,100% 5%,100% 96%,0 100%)}.m-c:nth-child(3){clip-path:polygon(0 0,97% 4%,100% 100%,5% 95%)}`);
+T('Futurism',"bg:#f1e9d0;fg:#111;ac:#d62828;ac2:#111;ac3:#f5b82e;on:#fff;sf:#fff;bw:2px;bc:#111;r:0px;fd:ar;tt:uppercase;fw:400",'speed','std',`.m-hero h3{font-style:italic;transform:skewX(-10deg)}`);
+T('Expressionism',"bg:#2a2a52;fg:#ffd9a0;ac:#ff5a36;ac2:#ffcf33;ac3:#38c8a8;on:#fff;sf:#3b3b78;bw:3px;bc:#ffcf33;r:4px 30px 4px 30px;fd:pm;fb:dm;fw:400;ls:0",'strokes','std',`.m-c:nth-child(1){transform:rotate(-2deg)}.m-c:nth-child(2){transform:rotate(2.5deg) translateY(8px)}.m-c:nth-child(3){transform:rotate(-1deg)}`);
+T('Surrealism',"bg:#9fd3ff;fg:#2a1a3a;ac:#7a2e8a;ac2:#e8a14a;ac3:#fff;on:#fff;sf:rgba(255,255,255,.6);bc:rgba(42,26,58,.35);r:40px 40px 40px 6px;fd:cg;fb:lo;fw:600;ls:-.01em;bi:linear-gradient(#9fd3ff,#ffe3c2 62%,#d9a066)",'eye');
+T('Dadaism|Zine Design',"bg:#e9e4d6;fg:#111;ac:#111;ac2:#e63946;ac3:#f4d35e;on:#fff;sf:#fff;bw:2px;bc:#111;r:0px;fd:sl;fb:sl;fw:400;ls:-.02em",'strokes','std',`.m-c:nth-child(odd){transform:rotate(-3deg)}.m-c:nth-child(even){transform:rotate(2deg)}.m-hero h3{background:#111;color:#fff;display:inline-block;padding:0 .2em;transform:rotate(1deg)}`);
+T('Pop Art',"bg:#ffe600;fg:#111;ac:#ff2d55;ac2:#007aff;ac3:#fff;on:#fff;sf:#fff;bw:4px;bc:#111;r:0px;sh:6px 6px 0 #111;fd:ba;fb:cn;fw:400;ls:.02em;bi:radial-gradient(rgba(255,45,85,.55) 2px,transparent 2.4px);bs:14px 14px",'dots');
+T('Psychedelic Design',"bg:#2b0a4d;fg:#fff7ae;ac:#ff4fd8;ac2:#4dffb8;ac3:#ffd400;on:#2b0a4d;sf:rgba(255,255,255,.1);bw:2px;bc:#ff4fd8;r:40px;fd:ab;fw:400;ls:0;bi:repeating-radial-gradient(circle at 50% 50%,#2b0a4d 0 20px,#5a1480 20px 40px)",'stripes');
+T('Abstract Expressionism',"bg:#f1ece2;fg:#1a1a1a;ac:#c1121f;ac2:#1d3557;ac3:#e9c46a;on:#fff;sf:rgba(255,255,255,.6);bw:0px;r:2px;fd:ig;fw:400;ls:-.02em;hs:clamp(40px,6vw,72px)",'strokes');
+T('Minimalist Art',"bg:#fff;fg:#222;ac:#222;ac2:#ccc;ac3:#eee;on:#fff;sf:#fff;bc:#ddd;r:0px;fd:dm;fw:300;ls:-.03em",'mini');
+T('Postmodernism',"bg:#f7d9e3;fg:#1f1f4d;ac:#16a8a0;ac2:#ffb703;ac3:#ff5d8f;on:#fff;sf:#fff;bw:3px;bc:#1f1f4d;r:0 30px 0 30px;sh:8px 8px 0 #ffb703;fd:ar;fw:400;ls:-.01em",'shapes');
+T('Deconstructivism',"bg:#e6e6e6;fg:#111;ac:#111;ac2:#ff3d00;ac3:#fff;on:#fff;sf:#fff;bw:2px;bc:#111;r:0px;fd:sy;fw:800;ls:-.04em",'cubist','std',`.m-c:nth-child(1){transform:rotate(-3deg) translateY(6px)}.m-c:nth-child(2){transform:skewX(8deg)}.m-c:nth-child(3){transform:rotate(2deg) translateY(-8px)}`);
+T('Op Art',"bg:#fff;fg:#000;ac:#000;ac2:#fff;ac3:#000;on:#fff;sf:#fff;bw:2px;bc:#000;r:0px;fd:ar;fw:400;tt:uppercase;ls:0",'stripes');
+T('Precisionism',"bg:#e9edf0;fg:#1f2d3a;ac:#2f6690;ac2:#d9a441;ac3:#8aa5b8;on:#fff;sf:#fff;bc:#9fb1c0;r:0px;fd:dm;fw:600",'iso');
+T('Suprematism',"bg:#f5f1e6;fg:#111;ac:#d62828;ac2:#111;ac3:#1d4fa3;on:#fff;sf:#f5f1e6;bw:0px;r:0px;fd:ar;fw:400;ls:-.02em",'supre');
+T('Vienna Secession',"bg:#f3ecd7;fg:#1c1c1c;ac:#c9a227;ac2:#1c1c1c;ac3:#8a6d1a;on:#1c1c1c;sf:#fffaf0;bw:2px;bc:#1c1c1c;r:0px;fd:ci;fb:cg;fw:600;tt:uppercase;ls:.06em;hs:clamp(30px,4.4vw,52px)",'deco');
+T('Arts and Crafts',"bg:#efe4cc;fg:#3a2a1a;ac:#6b8e23;ac2:#a0522d;ac3:#d9a441;on:#fff;sf:#f8f0dc;bw:2px;bc:#6b4a2a;r:6px;fd:lo;fb:lo;fw:700;ls:-.02em",'flower');
+T('Mid-Century Modern',"bg:#f6ecd9;fg:#2f2a24;ac:#e07a1f;ac2:#2a9d8f;ac3:#e9c46a;on:#fff;sf:#fffaf0;bw:0px;r:18px;fd:jo;fb:jo;fw:700;ls:-.02em",'shapes');
+T('Streamline Moderne',"bg:#e8eef2;fg:#1a2b3c;ac:#1d4e89;ac2:#c9a66b;ac3:#7aa6c9;on:#fff;sf:#fff;bw:0px;r:40px;fd:jo;fb:jo;tt:uppercase;ls:.04em;fw:700",'speed');
+T('Ulm Design',"bg:#efefef;fg:#1a1a1a;ac:#ff6a00;ac2:#1a1a1a;ac3:#bbb;on:#fff;sf:#fff;bc:#bbb;r:0px;fd:he;fb:he;fw:600;ls:-.04em",'grid','dash');
+// NATURE & ORGANIC
+T('Organic Design',"bg:#efe8d8;fg:#33402a;ac:#7a9a4b;ac2:#c9a46c;ac3:#a8c58a;on:#fff;sf:#f8f3e5;bw:0px;r:50px 20px 50px 20px;sh:0 10px 24px rgba(60,80,40,.15);fd:lo;fw:600",'blob');
+T('Botanical Design',"bg:#f4f1e6;fg:#1f3d2b;ac:#2f6f4e;ac2:#c9577a;ac3:#e9c46a;on:#fff;sf:#fffdf5;bc:#b9c9a8;r:14px;fd:pf;fb:lo;fw:600",'flower');
+T('Wabi-Sabi',"bg:#d9d2c3;fg:#3d372e;ac:#7a6a53;ac2:#3d372e;ac3:#a89a80;on:#fff;sf:#e5dfd1;bc:#b9ae98;r:10px 4px 14px 6px;fd:cg;fb:lo;fw:600;ls:0",'enso','std',grain(.15));
+T('Japanese Minimalism',"bg:#f6f4ef;fg:#222;ac:#b3261e;ac2:#222;ac3:#ddd;on:#fff;sf:#f6f4ef;bc:#d8d4c8;r:0px;fd:ma;fb:dm;fw:400;ls:0",'enso');
+T('Scandinavian Design',"bg:#f5f5f2;fg:#2d3a3a;ac:#5b8c85;ac2:#e0b88a;ac3:#c9d6d0;on:#fff;sf:#fff;bw:0px;r:14px;sh:0 2px 10px rgba(0,0,0,.06);fd:dm;fw:600",'shapes');
+T('Bohemian Design',"bg:#f3e3cc;fg:#4a2a1d;ac:#c4572b;ac2:#2a7f7b;ac3:#e9b44c;on:#fff;sf:#fbf0dd;bw:2px;bc:#c4572b;r:22px;fd:pf;fb:lo;fw:700",'geo');
+T('Eco Design',"bg:#e9f2e1;fg:#1f3a1f;ac:#3c8d40;ac2:#8bc34a;ac3:#c5e1a5;on:#fff;sf:#fff;bc:#c5dcb7;r:16px;fd:dm",'blob');
+T('Solarpunk',"bg:#fff7d6;fg:#1f4d2e;ac:#2fa84f;ac2:#ffb703;ac3:#7ad7f0;on:#fff;sf:rgba(255,255,255,.75);bw:2px;bc:#2fa84f;r:30px;fd:fr;fw:600;bi:linear-gradient(#bfe9ff,#fff7d6 60%)",'flower');
+T('Earthy Minimalism',"bg:#e6dccb;fg:#3b2f25;ac:#8a5a3b;ac2:#b59a7a;ac3:#cdbb9f;on:#fff;sf:#efe6d6;bw:0px;r:12px;fd:dm;fw:500",'shapes');
+T('Coastal Design',"bg:#eaf4f7;fg:#14485c;ac:#1f8ea8;ac2:#7fc4d6;ac3:#f2d49b;on:#fff;sf:#fff;bw:0px;r:18px;fd:lo;fw:700",'waves');
+T('Tropical Design',"bg:#0e5e4a;fg:#fff;ac:#ff6f61;ac2:#ffd23f;ac3:#7ad7a0;on:#fff;sf:rgba(255,255,255,.12);bw:2px;bc:#ffd23f;r:30px 6px 30px 6px;fd:ab;fw:400;ls:0",'flower');
+T('Biophilic Design',"bg:#dfeadb;fg:#243b2a;ac:#4f7942;ac2:#8fb57c;ac3:#c9dcb8;on:#fff;sf:rgba(255,255,255,.6);bf:blur(6px);bc:#fff;r:26px;fd:lo",'flower');
+T('Japandi',"bg:#ece6da;fg:#2b2723;ac:#6b705c;ac2:#a5a58d;ac3:#cb997e;on:#fff;sf:#f5f0e6;bw:0px;r:6px;fd:cg;fb:dm;ls:0;fw:600",'lines');
+// LUXURY & PREMIUM
+T('Luxury Minimalism',"bg:#0f0f0f;fg:#f3efe6;ac:#c8a96a;ac2:#c8a96a;ac3:#555;on:#111;sf:#171717;bc:#2c2c2c;r:0px;fd:cg;fw:500;ls:.01em;hs:clamp(36px,5.4vw,64px)",'mini');
+T('Quiet Luxury',"bg:#e9e3d8;fg:#3a342b;ac:#3a342b;ac2:#a59b88;ac3:#cfc6b4;on:#e9e3d8;sf:#f1ece2;bw:0px;r:2px;fd:cg;fw:500;ls:0",'mini');
+T('Old Money Aesthetic',"bg:#1f3a2e;fg:#f0e8d4;ac:#c9a85b;ac2:#f0e8d4;ac3:#8a6d2b;on:#1f3a2e;sf:#274638;bc:#c9a85b;r:2px;fd:lb;fb:lb;fw:400;ls:-.01em",'lines');
+T('Editorial Luxury',"bg:#faf7f2;fg:#111;ac:#111;ac2:#b08d57;ac3:#ddd;on:#faf7f2;sf:#faf7f2;bc:#111;r:0px;fd:ig;fb:cg;fw:400;ls:-.02em;hs:clamp(44px,7vw,86px)",'type','edit');
+T('Monochromatic Luxury',"bg:#1a1a1a;fg:#d8d8d8;ac:#fff;ac2:#888;ac3:#444;on:#111;sf:#222;bc:#3a3a3a;r:0px;fd:cg;fw:600;ls:0",'mini');
+T('High Fashion Design',"bg:#fff;fg:#000;ac:#000;ac2:#000;ac3:#ddd;on:#fff;sf:#fff;bc:#000;r:0px;fd:ig;fb:dm;tt:uppercase;ls:.18em;fw:400;hs:clamp(34px,6vw,70px)",'type','edit');
+T('Classic Heritage',"bg:#f1e9d6;fg:#2a1f14;ac:#7b1e1e;ac2:#2a1f14;ac3:#c9a24d;on:#fff;sf:#f9f3e4;bw:2px;bc:#7b1e1e;r:2px;fd:lb;fb:lb;fw:700;ls:-.02em",'columns');
+T('Modern Classic',"bg:#f7f5f0;fg:#1a1a1a;ac:#1b3a5c;ac2:#b08d57;ac3:#d9d4c7;on:#fff;sf:#fff;bc:#d9d4c7;r:4px;fd:pf;fb:dm;fw:600",'columns');
+T('Swiss Luxury',"bg:#fff;fg:#111;ac:#111;ac2:#b11226;ac3:#ddd;on:#fff;sf:#fff;bw:0px;r:0px;fd:he;fb:he;fw:500;ls:-.04em",'grid','split');
+// INTERNET & DIGITAL CULTURE
+T('Frutiger Aero',"bg:#bfe8ff;fg:#0b4a6f;ac:#2aa9ff;ab:linear-gradient(#7fe0ff,#1c8fe6);ac2:#7ed957;ac3:#fff;on:#fff;sf:rgba(255,255,255,.7);bf:blur(6px);bc:#fff;r:22px;sh:0 8px 20px rgba(30,140,230,.35),inset 0 1px 0 #fff;fd:fr;fw:600;bi:radial-gradient(circle at 20% 90%,#9fe870aa,transparent 40%),linear-gradient(#7fd3ff,#e6f8ff)",'blob');
+T('Liquid Glass',"bg:#6aa8ff;fg:#fff;ac:#fff;ac2:#ff9ad5;ac3:#7affd9;on:#0a2a66;sf:rgba(255,255,255,.22);bf:blur(22px) saturate(1.8);bc:rgba(255,255,255,.55);r:34px;br:999px;sh:0 10px 40px rgba(0,30,120,.3),inset 0 1px 1px rgba(255,255,255,.8);bi:radial-gradient(circle at 20% 20%,#ff9ad5,transparent 40%),radial-gradient(circle at 80% 70%,#7affd9,transparent 45%);fd:in;fw:700",'blob');
+T('Web 1.0',"bg:#fff;fg:#000;ac:#0000ee;ac2:#ff0000;ac3:#ffff00;on:#fff;sf:#ffffcc;bc:#000;r:0px;fd:ti;fb:ti;fw:700;ls:0;hs:clamp(30px,4.4vw,48px)",'pixel','std',`.m-hero h3{color:#00e;text-decoration:underline}.m-nav span{color:#00e;text-decoration:underline;opacity:1}.m-kick{background:#ff0;color:#000;padding:2px 6px;animation:kbl 1s steps(2) infinite}@keyframes kbl{50%{opacity:0}}`);
+T('Web 2.0',"bg:#eaf3fb;fg:#1a2a3a;ac:#3b9a1e;ab:linear-gradient(#8fd957,#3b9a1e);ac2:#ff8a00;ac3:#3b9ae1;on:#fff;sf:#fff;bc:#b6c8d8;r:10px;sh:0 2px 0 #cfdbe6;fd:tr;fb:tr;fw:700;ls:-.03em",'shapes','std',`.m-btn.p{text-shadow:0 -1px 0 rgba(0,0,0,.3);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 2px 3px rgba(0,0,0,.25)}`);
+T('Webcore',"bg:#ffe4f2;fg:#2b0a6b;ac:#ff4fa3;ac2:#00d1ff;ac3:#ffe14d;on:#fff;sf:#fffbe0;bw:3px;bc:#2b0a6b;r:0px;sh:4px 4px 0 #ff4fa3;fd:cn;fb:cn;ls:0;bi:radial-gradient(#ff4fa355 2px,transparent 2.5px);bs:20px 20px",'pixel');
+T('Cybercore',"bg:#06040f;fg:#c6b8ff;ac:#8a5bff;ac2:#00ffd0;ac3:#ff4fa3;on:#fff;sf:#0f0a24;bc:#8a5bff;r:0px;sh:0 0 16px #8a5bff88;fd:or;fb:sm;tt:uppercase;ls:.04em;bi:linear-gradient(rgba(138,91,255,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(138,91,255,.12) 1px,transparent 1px);bs:30px 30px;hs:clamp(28px,4vw,48px)",'circuit');
+T('Dreamcore',"bg:#d9c7ff;fg:#4a2f7a;ac:#ff9ad5;ac2:#a8c8ff;ac3:#fff4a8;on:#fff;sf:rgba(255,255,255,.5);bf:blur(3px);bc:#fff;r:40px;fd:cg;fb:lo;fw:600;ls:-.01em;bi:radial-gradient(circle at 50% 110%,#fff,transparent 60%),linear-gradient(#bda7ff,#ffd9ec)",'blob','std',`.mock{filter:saturate(.9) contrast(.95)}`);
+T('Weirdcore',"bg:#c9d6c2;fg:#222;ac:#e63946;ac2:#222;ac3:#f4d35e;on:#fff;sf:#e9ecd9;bw:2px;bc:#222;r:0px;fd:vt;fb:vt;ls:0;hs:clamp(44px,6vw,72px);bi:repeating-linear-gradient(0deg,rgba(0,0,0,.06) 0 2px,transparent 2px 4px)",'eye','std',`.m-c:nth-child(2){transform:scale(1.07) rotate(1deg)}`);
+T('Kidcore',"bg:#fff3a8;fg:#222;ac:#ff4d6d;ac2:#3a86ff;ac3:#8ac926;on:#fff;sf:#fff;bw:4px;bc:#222;r:24px;sh:4px 4px 0 #ffbe0b;fd:fr;fw:700",'shapes','std',`.m-c:nth-child(1){background:#ffd6e0}.m-c:nth-child(2){background:#d0f4de}.m-c:nth-child(3){background:#cfe8ff}`);
+T('Mallsoft',"bg:#cfe8e4;fg:#4a3b6b;ac:#c06ad0;ac2:#6ad0c0;ac3:#ffd7f0;on:#fff;sf:rgba(255,255,255,.55);bc:#fff;r:14px;fd:jo;fb:jo;fw:700;ls:.02em;bi:linear-gradient(135deg,#ffd7f0,#cfe8e4,#c9d8ff)",'waves');
+T('Seapunk',"bg:#04243a;fg:#d9fff7;ac:#2de2c8;ac2:#ff6ec7;ac3:#7ad7f0;on:#04243a;sf:rgba(45,226,200,.1);bc:#2de2c8;r:20px;fd:ri;ls:0;bi:linear-gradient(#04243a,#0a5a70)",'waves');
+T('Acid Graphics',"bg:#c6ff00;fg:#000;ac:#000;ac2:#ff00e5;ac3:#fff;on:#c6ff00;sf:#e6ff6b;bw:2px;bc:#000;r:0px;fd:un;tt:uppercase;fw:800;ls:-.04em;hs:clamp(30px,4.4vw,52px)",'gen');
+T('Indie Web',"bg:#fdf6e3;fg:#2b2b2b;ac:#d33682;ac2:#268bd2;ac3:#b58900;on:#fff;sf:#fff;bw:2px;bc:#2b2b2b;r:6px;sh:3px 3px 0 #2b2b2b;fd:co;fb:co;ls:-.02em",'lines');
+T('Terminal / Hacker Aesthetic',"bg:#000;fg:#33ff33;ac:#33ff33;ac2:#33ff33;ac3:#33ff33;on:#000;sf:#021402;bc:#33ff33;r:0px;fd:vt;fb:vt;ls:0;fw:400",'hud','term',scan);
+T('Dark Academia',"bg:#2a211b;fg:#e6d8bf;ac:#b08d57;ac2:#e6d8bf;ac3:#6a5438;on:#1d1612;sf:#34291f;bc:#6a5438;r:2px;fd:pf;fb:lb;fw:700;ls:-.02em",'lines');
+T('Light Academia',"bg:#f4ecdd;fg:#4a3b2a;ac:#8a6a43;ac2:#c9a24d;ac3:#a8b58a;on:#fff;sf:#fbf6ea;bc:#d9c9a8;r:4px;fd:cg;fb:lo;fw:600;ls:0",'flower');
+T('Frutiger Metro',"bg:#fff;fg:#222;ac:#00a4ef;ac2:#7fba00;ac3:#ffb900;on:#fff;sf:#f2f2f2;bw:0px;r:0px;fd:se;fb:se;fw:300;ls:-.04em",'shapes','bento');
+T('Corporate Memphis',"bg:#fff4ec;fg:#2d2a5a;ac:#6c63ff;ac2:#ff8a65;ac3:#ffd166;on:#fff;sf:#fff;bw:0px;r:24px;sh:0 8px 24px rgba(108,99,255,.15);fd:dm",'blob');
+T('Bento Design|Bento Grid|Dashboard Bento|Modular Design',"bg:#f2f2f4;fg:#111;ac:#111;ac2:#ff7a45;ac3:#8ab4ff;on:#fff;sf:#fff;bc:#e5e5ea;r:24px;fd:sg",'shapes','bento');
+// ILLUSTRATION & VISUAL ART
+T('Isometric Design|3D Isometric Illustration',"bg:#e8f0fe;fg:#1c2a4a;ac:#4c6ef5;ac2:#364fc7;ac3:#91a7ff;on:#fff;sf:#fff;bw:0px;r:12px;fd:sg;sh:0 6px 20px rgba(76,110,245,.12)",'iso');
+T('Low Poly',"bg:#101a2e;fg:#eaf0ff;ac:#3ec1d3;ac2:#ff6b9d;ac3:#f9d56e;on:#001018;sf:#18253f;bw:0px;r:0px;fd:sg",'poly');
+T('Voxel Art',"bg:#cfe9ff;fg:#1c2b3a;ac:#6bbf59;ac2:#8a5a3b;ac3:#4e9a3f;on:#fff;sf:#fff;bw:3px;bc:#1c2b3a;r:0px;fd:sm;fb:sm;ls:-.04em",'iso');
+T('Vector Flat Illustration',"bg:#fef3e2;fg:#2b2d42;ac:#ef476f;ac2:#06d6a0;ac3:#ffd166;on:#fff;sf:#fff;bw:0px;r:20px;fd:dm",'shapes');
+T('Line Art',"bg:#fff;fg:#111;ac:#111;ac2:#111;ac3:#eee;on:#fff;sf:#fff;bw:1.5px;bc:#111;r:14px;fd:dm;fw:600",'lines');
+T('Doodle Art',"bg:#fffdf2;fg:#222;ac:#ff6b6b;ac2:#4dabf7;ac3:#ffd43b;on:#fff;sf:#fff;bw:2px;bc:#222;r:255px 15px 225px 15px/15px 225px 15px 255px;fd:ca;fb:ca;fw:700;ls:0;hs:clamp(44px,6vw,70px);bi:repeating-linear-gradient(transparent 0 27px,#cfe3f5 27px 28px)",'lines','std',`.mock{font-size:18px}.m-c{border-radius:255px 15px 225px 15px/15px 225px 15px 255px}`);
+T('Paper Cutout',"bg:#f2e9dc;fg:#2a2a2a;ac:#e76f51;ac2:#2a9d8f;ac3:#e9c46a;on:#fff;sf:#fff;bw:0px;r:6px;sh:0 3px 0 rgba(0,0,0,.18),0 8px 14px rgba(0,0,0,.18);fd:ab;fw:400;ls:-.01em",'shapes','std',`.art-svg{filter:drop-shadow(0 4px 0 rgba(0,0,0,.2)) drop-shadow(0 10px 8px rgba(0,0,0,.15))}`);
+T('Cut-and-Paste Collage',"bg:#e6dcc8;fg:#111;ac:#d62828;ac2:#1d3557;ac3:#f4d35e;on:#fff;sf:#fffdf4;bw:0px;r:0px;sh:3px 4px 8px rgba(0,0,0,.3);fd:sl;fb:sl;fw:400;ls:-.02em",'cubist','std',`.m-c:nth-child(odd){transform:rotate(-2.5deg)}.m-c:nth-child(even){transform:rotate(2deg)}.m-hero h3{background:#111;color:#fff;display:inline-block;padding:0 .2em;transform:rotate(-1.5deg)}`);
+T('Mixed Media',"bg:#efe6d2;fg:#2a2a2a;ac:#bc4749;ac2:#386641;ac3:#f2cc8f;on:#fff;sf:rgba(255,255,255,.7);bc:#2a2a2a;r:3px;fd:sl;fb:sl;fw:400;ls:-.02em;bi:radial-gradient(rgba(0,0,0,.09) 1px,transparent 1.5px);bs:6px 6px",'strokes','std',`.m-c:nth-child(2){transform:rotate(1.5deg)}`);
+T('Risograph',"bg:#f6f0e4;fg:#1d3bd6;ac:#ff4d6d;ac2:#1d3bd6;ac3:#ffd23f;on:#fff;sf:#f6f0e4;bw:2px;bc:#1d3bd6;r:0px;fd:sg;bi:radial-gradient(#1d3bd62a 1px,transparent 1.5px);bs:5px 5px",'dots','std',`.m-hero h3{mix-blend-mode:multiply;text-shadow:3px 2px 0 #ff4d6d99}.art-svg{mix-blend-mode:multiply}`);
+T('Halftone',"bg:#fff;fg:#111;ac:#ff3b6b;ac2:#111;ac3:#3b82ff;on:#fff;sf:#fff;bw:2px;bc:#111;r:0px;fd:ar;fw:400;bi:radial-gradient(rgba(0,0,0,.22) 1.2px,transparent 1.7px);bs:10px 10px",'dots');
+T('Duotone',"bg:#2b1a6b;fg:#ff7ad9;ac:#ff7ad9;ac2:#ff7ad9;ac3:#3a2590;on:#2b1a6b;sf:#3a2590;bw:0px;bc:#ff7ad9;r:0px;fd:un;fw:800;hs:clamp(30px,4.4vw,52px)",'shapes');
+T('Grainy Gradient',"bg:#101018;fg:#fff;ac:#ffb26b;ac2:#6a5cff;ac3:#ff7a59;on:#101018;sf:rgba(255,255,255,.06);bc:rgba(255,255,255,.12);r:20px;fd:sg;bi:radial-gradient(circle at 30% 20%,#ff7a59,transparent 50%),radial-gradient(circle at 80% 80%,#6a5cff,transparent 50%)",'blob','std',grain(.3));
+T('Watercolor',"bg:#fbf6ee;fg:#3a3a4a;ac:#6fa8dc;ac2:#e8a0bf;ac3:#b5d99c;on:#fff;sf:rgba(255,255,255,.7);bw:0px;r:30px 40px 25px 45px;fd:cg;fb:lo;fw:600;ls:-.01em;bi:radial-gradient(circle at 20% 20%,#cfe3f5,transparent 40%),radial-gradient(circle at 80% 30%,#f7d4e2,transparent 40%),radial-gradient(circle at 50% 90%,#dcf0cf,transparent 45%)",'blob','std',`.art-svg *{opacity:.78}.art-svg{filter:blur(.6px)}`);
+T('Ink Illustration',"bg:#f5f0e6;fg:#14110f;ac:#14110f;ac2:#14110f;ac3:#8c2f1b;on:#f5f0e6;sf:#f5f0e6;bw:2px;bc:#14110f;r:0px;fd:fe;fb:fe;fw:400;ls:-.01em",'strokes');
+T('Woodcut',"bg:#e8d9b8;fg:#1b120a;ac:#8c2f1b;ac2:#1b120a;ac3:#c9a24d;on:#e8d9b8;sf:#efe2c5;bw:4px;bc:#1b120a;r:0px;fd:fe;fb:fe;fw:400;tt:uppercase;ls:.02em",'lines');
+T('Engraving',"bg:#f4efe0;fg:#222;ac:#222;ac2:#555;ac3:#999;on:#f4efe0;sf:#f4efe0;bc:#222;r:0px;fd:fe;fb:fe;fw:400;ls:0;bi:repeating-linear-gradient(0deg,rgba(0,0,0,.07) 0 1px,transparent 1px 4px)",'lines');
+T('Comic Book',"bg:#fff7c2;fg:#111;ac:#e63946;ac2:#1d78ff;ac3:#ffd60a;on:#fff;sf:#fff;bw:3px;bc:#111;r:0px;sh:5px 5px 0 #111;fd:ba;fb:cn;fw:400;ls:.03em;bi:radial-gradient(rgba(230,57,70,.4) 1.5px,transparent 2px);bs:12px 12px",'dots','std',`.m-kick{background:#e63946;color:#fff;padding:2px 8px;transform:rotate(-3deg)}`);
+// INTERFACE & LAYOUT
+T('Dashboard Minimalism',"bg:#fafafa;fg:#111;ac:#4f46e5;ac2:#a5b4fc;ac3:#e0e7ff;on:#fff;sf:#fff;bc:#e5e5ea;r:10px;fd:dm",'shapes','dash');
+T('Card-Based UI',"bg:#eef0f5;fg:#1d2433;ac:#3b82f6;ac2:#93c5fd;ac3:#dbeafe;on:#fff;sf:#fff;bw:0px;r:14px;sh:0 4px 14px rgba(20,30,60,.08);fd:dm",'shapes');
+T('Masonry Layout',"bg:#fff;fg:#111;ac:#e60023;ac2:#111;ac3:#f5b82e;on:#fff;sf:#fff;bc:#e5e5e5;r:18px;br:999px;fd:dm",'blob','mason');
+T('Asymmetric Layout',"bg:#f5efe6;fg:#1a1a1a;ac:#ff5a36;ac2:#1a1a1a;ac3:#f5b82e;on:#fff;sf:#fff;bc:#1a1a1a;bw:2px;r:0px;fd:sy;fw:800;ls:-.05em",'shapes','std',`.m-hero{grid-template-columns:2fr 1fr}.m-cards{grid-template-columns:1fr 2fr 1fr}.m-c:nth-child(2){margin-top:36px}.m-c:nth-child(3){margin-top:12px}`);
+T('Split-Screen Design',"bg:#111;fg:#fff;ac:#ff5a36;ac2:#ffd23f;ac3:#5ad1ff;on:#fff;sf:#1b1b1b;bc:#333;r:0px;fd:sg;fw:700",'shapes','split');
+T('Infinite Canvas',"bg:#f4f4f1;fg:#222;ac:#7048e8;ac2:#fab005;ac3:#12b886;on:#fff;sf:#fff;bc:#ddd;r:10px;sh:0 4px 14px rgba(0,0,0,.1);fd:dm;bi:radial-gradient(#c9c9c0 1.2px,transparent 1.5px);bs:22px 22px",'shapes','std',`.m-c:nth-child(1){transform:translate(-8px,14px) rotate(-1deg)}.m-c:nth-child(2){transform:translate(10px,-10px)}.m-c:nth-child(3){transform:translate(-4px,24px) rotate(1.5deg)}.m-hero{grid-template-columns:1fr}.m-art{display:none}`);
+T('Immersive UI',"bg:#05060a;fg:#fff;ac:#ff4d6d;ac2:#7c5cff;ac3:#ffb86b;on:#fff;sf:rgba(255,255,255,.08);bf:blur(10px);bc:rgba(255,255,255,.14);r:18px;fd:sg;hs:clamp(40px,6vw,72px);bi:radial-gradient(circle at 50% 30%,#3a1c71aa,transparent 60%),radial-gradient(circle at 85% 85%,#d76d77aa,transparent 50%)",'blob');
+T('Parallax Design',"bg:#d6ecff;fg:#12324a;ac:#12324a;ac2:#3f7ca8;ac3:#ffd166;on:#fff;sf:rgba(255,255,255,.7);bc:#fff;r:16px;fd:sg;bi:linear-gradient(#9ed2ff,#f0e9d2)",'mount');
+T('Scrollytelling',"bg:#14110f;fg:#f2ead8;ac:#ffb703;ac2:#9a6b2e;ac3:#ffd166;on:#14110f;sf:#1d1916;bc:#3a322b;r:4px;fd:pf;fb:lo;fw:700;ls:-.03em",'mount','edit');
+T('Data-Dense Design',"bg:#0f1115;fg:#cfd6e4;ac:#4ade80;ac2:#60a5fa;ac3:#fbbf24;on:#04210f;sf:#161a22;bc:#262c38;r:3px;fd:sm;fb:in;fw:700;ls:-.02em",'circuit','dash',`.mock{font-size:12px}.m-c{padding:12px}.m-3 .m-c b{font-size:20px}`);
+T('Command Center UI',"bg:#070b12;fg:#bfe4ff;ac:#ffb000;ac2:#19e3ff;ac3:#ff4d6d;on:#000;sf:#0d1522;bc:#1d3a5a;r:2px;fd:or;fb:sm;tt:uppercase;ls:.04em;fw:500",'hud','dash');
+T('Terminal UI',"bg:#0a0a0a;fg:#ffb000;ac:#ffb000;ac2:#ffb000;ac3:#ffb000;on:#0a0a0a;sf:#120d00;bc:#ffb000;r:0px;fd:sm;fb:sm;ls:0;fw:700",'hud','term',scan);
+T('Split Navigation',"bg:#f5f5f0;fg:#111;ac:#2f54eb;ac2:#adc6ff;ac3:#d6e4ff;on:#fff;sf:#fff;bc:#ddd;r:10px;fd:dm",'shapes','dash');
+T('Asymmetric Editorial',"bg:#f0ebe1;fg:#111;ac:#c1121f;ac2:#111;ac3:#d9c9a8;on:#fff;sf:#f0ebe1;bc:#111;r:0px;fd:pf;fb:lo;fw:900;ls:-.04em",'cubist','edit');
+T('Experimental Web Design',"bg:#e6e6e6;fg:#111;ac:#ff3d00;ac2:#111;ac3:#fff;on:#fff;sf:#fff;bw:2px;bc:#111;r:0px;fd:sy;fw:800;ls:-.05em;hs:clamp(46px,7vw,84px)",'gen','edit',`.m-h{transform:rotate(-2deg)}.m-mast{transform:skewX(-6deg)}`);
+// NICHE AESTHETICS
+T('Steampunk',"bg:#3a2a1c;fg:#f0dcb5;ac:#b87333;ac2:#d9b97a;ac3:#6b4a2a;on:#1d1209;sf:#4a3624;bw:3px;bc:#b87333;r:8px;sh:inset 0 0 0 2px #1d1209;fd:fe;fb:lo;fw:400;ls:0;bi:repeating-linear-gradient(45deg,rgba(0,0,0,.08) 0 3px,transparent 3px 6px)",'gear');
+T('Dieselpunk',"bg:#2d2f2b;fg:#e6e0cf;ac:#c4a000;ac2:#8a8a7a;ac3:#a8381f;on:#111;sf:#3a3c36;bw:3px;bc:#c4a000;r:0px;fd:an;fb:co;tt:uppercase;fw:400;ls:.01em",'gear');
+T('Atompunk',"bg:#fdf1dc;fg:#173a4a;ac:#ff6b35;ac2:#1fa3a3;ac3:#ffc857;on:#fff;sf:#fff;bw:2px;bc:#173a4a;r:40px;fd:jo;fb:jo;fw:700;ls:-.02em",'atom');
+T('Raypunk',"bg:#10131f;fg:#e8f4ff;ac:#ff7a00;ac2:#00d4ff;ac3:#ffe14d;on:#000;sf:#171c2e;bc:#00d4ff;r:30px;sh:0 0 24px rgba(0,212,255,.35);fd:or;fb:dm;ls:0;hs:clamp(28px,4vw,48px)",'atom');
+T('Biopunk',"bg:#0f1a12;fg:#d4ffc9;ac:#8aff3d;ac2:#e63ba5;ac3:#2de2c8;on:#0f1a12;sf:#17281b;bc:#8aff3d;r:30px 8px 30px 8px;fd:sm;fb:sm;ls:-.03em",'blob');
+T('Cassette Futurism',"bg:#1a1410;fg:#ffb347;ac:#ffb347;ac2:#ff6a3d;ac3:#7affc0;on:#1a1410;sf:#241b14;bw:2px;bc:#ffb347;r:6px;fd:vt;fb:vt;ls:.04em;tt:uppercase;fw:400;hs:clamp(44px,6vw,72px)",'hud','std',scan);
+T('Afrofuturism',"bg:#1b0f3a;fg:#fff3d1;ac:#f5b700;ac2:#e63946;ac3:#2ec4b6;on:#1b0f3a;sf:#2a1a55;bw:2px;bc:#f5b700;r:20px;fd:un;fw:700;hs:clamp(28px,4vw,46px)",'geo');
+T('Gothic Design|Neo-Gothic',"bg:#0c0a0f;fg:#d9d2e0;ac:#a3122f;ac2:#d9d2e0;ac3:#3a2a45;on:#fff;sf:#16111c;bc:#3a2a45;r:0px;fd:uc;fb:lb;fw:700;ls:0;hs:clamp(40px,6vw,70px)",'arch');
+T('Victorian Design',"bg:#3b1f2b;fg:#f1e2c6;ac:#c9a24d;ac2:#8a3a55;ac3:#e6c8a0;on:#2a1520;sf:#4a2a38;bw:2px;bc:#c9a24d;r:10px;fd:pf;fb:lb;fw:700;ls:-.02em",'flower');
+T('Rococo',"bg:#fdeff0;fg:#5a3a4a;ac:#d98cab;ac2:#e8c36a;ac3:#a8d5ba;on:#fff;sf:#fff;bw:2px;bc:#e8c36a;r:50px 50px 14px 14px;fd:pf;fb:lo;fw:400;ls:0",'flower');
+T('Baroque',"bg:#2a0f14;fg:#f3e0b3;ac:#c79a2e;ac2:#8a1c2b;ac3:#f3e0b3;on:#1b0709;sf:#3a181e;bw:3px;bc:#c79a2e;r:2px;sh:inset 0 0 0 4px #2a0f14,inset 0 0 0 5px #c79a2e;fd:pf;fb:lb;fw:900;ls:-.02em",'flower');
+T('Neoclassical',"bg:#f1eee6;fg:#2b2b2b;ac:#8a8577;ac2:#2b2b2b;ac3:#cfc9ba;on:#fff;sf:#fff;bc:#cfc9ba;r:0px;fd:ci;fb:cg;tt:uppercase;ls:.08em;fw:600;hs:clamp(30px,4.4vw,52px)",'columns');
+T('Romanticism',"bg:#4a5a7a;fg:#fff4e0;ac:#ffd9a0;ac2:#e8a870;ac3:#fff4e0;on:#3a2a2a;sf:rgba(30,20,40,.45);bf:blur(4px);bc:rgba(255,230,200,.4);r:12px;fd:cg;fb:lo;fw:600;ls:-.01em;bi:linear-gradient(#4a5a7a,#9a7a8a 55%,#e8a870)",'mount');
+T('Medieval Design',"bg:#e8d8b0;fg:#2a1a0a;ac:#8b1e1e;ac2:#1d3a6b;ac3:#c9a24d;on:#fff;sf:#f2e6c4;bw:3px;bc:#2a1a0a;r:0px;fd:uc;fb:lb;fw:700;ls:0;hs:clamp(40px,6vw,70px)",'arch','std',grain(.14));
+T('Byzantine Design',"bg:#2b1055;fg:#ffe9a6;ac:#d4a017;ac2:#a3122f;ac3:#2ec4b6;on:#2b1055;sf:#3b1d73;bw:3px;bc:#d4a017;r:60px 60px 0 0;fd:ci;fb:lb;fw:700;ls:.02em",'geo');
+T('Islamic Geometric Design',"bg:#0e3b43;fg:#f4ecd8;ac:#c9a227;ac2:#2ab7ca;ac3:#f4ecd8;on:#0e3b43;sf:#134b55;bc:#c9a227;r:0px;fd:ma;fb:dm;fw:400;ls:0;bi:radial-gradient(circle at 50% 50%,transparent 11px,rgba(201,162,39,.18) 12px,transparent 13px);bs:32px 32px",'geo');
+T('Chinese Traditional Design',"bg:#f4ead5;fg:#2a1a12;ac:#b3202a;ac2:#2a1a12;ac3:#d9a441;on:#fff;sf:#fbf3df;bw:2px;bc:#b3202a;r:2px;fd:ma;fb:dm;fw:400;ls:.02em",'enso');
+T('Japanese Ukiyo-e',"bg:#efe3c8;fg:#1d2f4a;ac:#1d3f78;ac2:#c8412b;ac3:#8aa5c8;on:#fff;sf:#f6ecd4;bw:2px;bc:#1d2f4a;r:2px;fd:ma;fb:dm;fw:400;ls:0",'seigaiha','std',grain(.12));
+T('Korean Minimalism',"bg:#f7f6f2;fg:#2a2a2a;ac:#3b4a7a;ac2:#d9c9b0;ac3:#9aa8c9;on:#fff;sf:#fff;bc:#e2e0d8;r:20px;fd:dm;fw:500;ls:-.03em",'shapes');
+T('Swiss Punk',"bg:#fff;fg:#000;ac:#f00;ac2:#000;ac3:#f00;on:#fff;sf:#fff;bw:3px;bc:#000;r:0px;fd:he;fb:he;tt:uppercase;fw:900;ls:-.06em",'grid','std',`.m-hero h3{transform:rotate(-3deg);transform-origin:left}`);
+T('Punk Design',"bg:#111;fg:#fff;ac:#ff2d8a;ac2:#fff;ac3:#ffe600;on:#fff;sf:#1d1d1d;bw:2px;bc:#fff;r:0px;fd:sl;fb:sl;tt:uppercase;fw:400;ls:-.02em",'strokes','std',`.m-hero h3{background:#fff;color:#111;display:inline-block;padding:0 .15em;transform:rotate(-2deg)}.m-c:nth-child(2){transform:rotate(1.5deg)}`);
+T('Grunge Design',"bg:#2b2b27;fg:#e8e4d8;ac:#c8381c;ac2:#e8e4d8;ac3:#8a8a7a;on:#fff;sf:#383832;bw:2px;bc:#111;r:0px;fd:sl;fb:sl;fw:400;ls:-.02em;tt:uppercase",'strokes','std',grain(.35));
+T('Street Art|Graffiti Design',"bg:#2a2a2e;fg:#fff;ac:#ffe600;ac2:#ff2e63;ac3:#08d9d6;on:#111;sf:#3a3a40;bw:3px;bc:#ffe600;r:0px;fd:pm;fb:dm;fw:400;ls:0;bi:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 40px,rgba(0,0,0,.08) 40px 80px)",'strokes','std',grain(.18));
+T('Scrapbook Design',"bg:#e9dcc3;fg:#4a3220;ac:#c0504d;ac2:#6b8e23;ac3:#e9b44c;on:#fff;sf:#fffaf0;bw:0px;r:2px;sh:2px 3px 8px rgba(0,0,0,.3);fd:ca;fb:ca;fw:700;ls:0;hs:clamp(44px,6vw,70px)",'flower','std',`.mock{font-size:18px}.m-c{position:relative;margin-top:10px}.m-c::before{content:"";position:absolute;top:-10px;left:35%;width:64px;height:18px;background:rgba(255,220,120,.75);transform:rotate(-4deg)}${tilt}`);
+T('Handmade Design',"bg:#f5ebe0;fg:#4a3828;ac:#b5651d;ac2:#6b8e23;ac3:#e9b44c;on:#fff;sf:#fffaf2;bw:2px;bc:#4a3828;r:255px 20px 225px 20px/20px 225px 20px 255px;fd:ca;fb:ca;fw:700;ls:0;hs:clamp(44px,6vw,70px)",'lines','std',`.mock{font-size:18px}.m-c{border-radius:255px 20px 225px 20px/20px 225px 20px 255px}`);
+T('Folk Art',"bg:#fff3d6;fg:#222;ac:#d62828;ac2:#1d6fa5;ac3:#2f9e44;on:#fff;sf:#fffaf0;bw:3px;bc:#222;r:20px;fd:ab;fw:400;ls:0",'flower');
+T('Naive Art',"bg:#cfeaff;fg:#2b2b2b;ac:#ff7f50;ac2:#4caf50;ac3:#ffd54f;on:#fff;sf:#fff;bw:2px;bc:#2b2b2b;r:30px 8px 30px 8px;fd:fr;fw:600",'blob');
+
+/* ---------- builders ---------- */
+function varStr(v){return v.split(';').filter(Boolean).map(p=>{const i=p.indexOf(':');const k=p.slice(0,i).trim();let val=p.slice(i+1).trim();if((k==='fd'||k==='fb')&&F[val])val=F[val];return `--${k}:${val}`}).join(';')}
+const FALLBACK={v:'bg:#fff',art:'shapes',lay:'std',x:''};
+const themeOf=e=>THEMES[e[0]]||FALLBACK;
+const traitsOf=e=>{let t=String(e[3]).replace(/\.\s*$/,'').split(/;\s*/).map(s=>s.trim()).filter(Boolean);const k=String(e[5]||'').split(/\s+/).filter(Boolean);while(t.length<3&&k.length)t.push(k.shift());return t.map(s=>s[0].toUpperCase()+s.slice(1))};
+const BLURB=["Built on deliberate contrast, rhythm and spacing.","A signature cue you can recognise at a glance.","Works best when applied consistently everywhere."];
+function mockHTML(e){
+  const th=themeOf(e),n=esc(e[0]),cat=esc(e[1]),desc=esc(e[2]),tr=traitsOf(e),A=art(th.art);
+  const nav=`<div class="m-nav"><b>${n}</b><span>Work</span><span>Journal</span><span>About</span><button class="m-btn p">Get started</button></div>`;
+  const copy=`<span class="m-kick">${cat}</span><h3>${n}</h3><p class="lead">${desc}</p><div class="m-cta"><button class="m-btn p">Explore</button><button class="m-btn s">Learn more</button></div>`;
+  const card=(t,i)=>`<div class="m-c"><i>0${i+1}</i><h5>${esc(t)}</h5><p>${BLURB[i%3]}</p></div>`;
+  const cards=tr.slice(0,3).map(card).join('');
+  const row=`<div class="m-row"><input class="m-in" placeholder="you@studio.com" aria-label="demo input"><button class="m-btn p">Subscribe</button><div class="m-stat"><b>98%</b><small>Delight</small></div><span class="m-tog"></span></div>`;
+  switch(th.lay){
+  case 'split': return `<div class="m-split"><div class="l">${nav}<div>${copy}</div></div><div class="r"><div class="m-art">${A}</div></div></div><div class="m-cards">${cards}</div>${row}`;
+  case 'bento': return `${nav}<div class="m-bento"><div class="m-c t1"><div><span class="m-kick">${cat}</span><h3>${n}</h3><p class="lead" style="margin:0">${desc}</p></div><div class="m-cta"><button class="m-btn p">Explore</button><button class="m-btn s">Learn more</button></div></div><div class="m-c t2">${A}</div><div class="m-stat m-c" style="display:flex;flex-direction:column;align-items:flex-start;justify-content:center"><b style="font-size:34px">98%</b><small>Delight score</small></div><div class="m-c"><i>Toggle</i><span class="m-tog"></span></div><div class="m-c t5"><i>01</i><h5>${esc(tr[0])}</h5><p>${BLURB[0]}</p></div><div class="m-c"><i>02</i><h5>${esc(tr[1]||'')}</h5></div><div class="m-c"><i>03</i><h5>${esc(tr[2]||'')}</h5></div></div>`;
+  case 'dash': {const bars=[40,65,50,80,60,90,70,55,85,75,95,68].map(h=>`<i style="height:${h}%"></i>`).join('');
+    return `<div class="m-dash"><div class="m-side"><b>${n}</b><span class="on">Overview</span><span>Analytics</span><span>Reports</span><span>Team</span><span>Settings</span></div><div class="m-main"><div class="m-top"><h3>Overview</h3><button class="m-btn s">Export</button><button class="m-btn p">+ New</button></div><div class="m-3"><div class="m-c"><b>12.4k</b><small>Visitors</small></div><div class="m-c"><b>98%</b><small>Delight</small></div><div class="m-c"><b>$8.2k</b><small>Revenue</small></div></div><div class="m-2"><div class="m-c"><i>Activity</i><div class="m-bars">${bars}</div></div><div class="m-c"><i>Traits</i>${tr.slice(0,4).map((t,i)=>`<div class="m-li"><span>${esc(t)}</span><em>0${i+1}</em></div>`).join('')}</div></div></div></div>`}
+  case 'term': return `<div class="m-term"><div class="bar"><i></i><i></i><i></i></div><div class="body"><div><span class="pr">$</span> atlas inspect "${n}"</div><div>&gt; category: ${cat}</div><div>&gt; ${desc}</div><div>&nbsp;</div><div><span class="pr">$</span> atlas traits --list</div>${tr.map(t=>`<div>  + ${esc(t)}</div>`).join('')}<div>&nbsp;</div><div><span class="pr">$</span> atlas apply --guideline</div><div>&gt; ${esc(e[4])}</div><div><span class="pr">$</span> <span class="cur"></span></div></div></div>`;
+  case 'edit': return `<div class="m-mast"><span>${n} Review</span><span>Vol. 01 · ${cat}</span></div><h3 class="m-h">${n}</h3><p class="lead" style="font-size:19px">${desc}</p><div class="m-cols"><div class="m-art">${A}</div><p>${esc(e[2])} ${esc(e[3])}</p><p>${esc(e[4])}</p><p>${tr.map(esc).join(' · ')}. Every choice, from the type to the spacing, reinforces a single recognisable voice.</p></div><div class="m-cta" style="margin-top:22px"><button class="m-btn p">Read the story</button><button class="m-btn s">Subscribe</button></div>`;
+  case 'mason': {const h=[150,210,120,180,140,200];const at=(i)=>`<div class="m-c m-art-tile" style="height:${h[i]}px">${art(th.art)}</div>`;
+    return `${nav}<div class="m-center"><span class="m-kick">${cat}</span><h3 class="m-h">${n}</h3><p class="lead">${desc}</p></div><div class="m-mason">${at(0)}${card(tr[0],0)}${at(1)}${card(tr[1]||'',1)}${at(2)}${card(tr[2]||'',2)}${at(3)}${at(4)}</div>`}
+  default: return `${nav}<div class="m-hero"><div>${copy}</div><div class="m-art">${A}</div></div><div class="m-cards">${cards}</div>${row}`;
+  }
+}
+
+/* ---------- app ---------- */
+const search=$('search'),sort=$('sort'),cat=$('cat'),list=$('list'),show=$('show'),count=$('count'),tstyle=$('themeStyle');
+let visible=[],cur=0;
+cat.innerHTML=['All',...categories].map(c=>`<option value="${esc(c)}">${c==='All'?'All categories':esc(c)}</option>`).join('');
+function item(i){const e=entries[i],th=themeOf(e);return `<button class="item ${i===cur?'sel':''}" data-i="${i}"><span class="thumb" style="${esc(varStr(th.v))}">${art(th.art)}</span><span><b>${esc(e[0])}</b><small>${esc(e[1])}</small></span></button>`}
+function renderList(){
+  const q=search.value.trim().toLowerCase();
+  let l=entries.map((e,i)=>i).filter(i=>{const e=entries[i];return(cat.value==='All'||e[1]===cat.value)&&e.join(' ').toLowerCase().includes(q)});
+  if(sort.value==='az')l.sort((a,b)=>entries[a][0].localeCompare(entries[b][0]));
+  else if(sort.value==='za')l.sort((a,b)=>entries[b][0].localeCompare(entries[a][0]));
+  else l.sort((a,b)=>categories.indexOf(entries[a][1])-categories.indexOf(entries[b][1])||a-b);
+  visible=l;count.textContent=`${l.length} / ${entries.length} STYLES`;
+  let html='';
+  if(!l.length)html='<p style="padding:20px;color:#888;font-size:13px">No styles match.</p>';
+  else if(sort.value==='category'){let last='';l.forEach(i=>{const c=entries[i][1];if(c!==last){html+=`<div class="group">${esc(c)}</div>`;last=c}html+=item(i)})}
+  else html=l.map(item).join('');
+  list.innerHTML=html;
+  list.querySelectorAll('.item').forEach(b=>b.addEventListener('click',()=>select(+b.dataset.i)));
+}
+function renderShow(){
+  const e=entries[cur],th=themeOf(e);
+  tstyle.textContent=scope(th.x);
+  show.innerHTML=`<div class="show-head"><div class="ttl"><b>${esc(e[0])}</b><small>${esc(e[1])} · style ${String(cur+1).padStart(3,'0')}</small></div><button class="small-btn" id="prev">← Prev</button><button class="small-btn" id="next">Next →</button><button class="small-btn" id="copy">Copy name</button></div>
+  <div class="mock" style="${esc(varStr(th.v))}">${mockHTML(e)}</div>
+  <div class="info"><div class="panel"><h4>About</h4><p>${esc(e[2])}</p></div><div class="panel"><h4>Visual characteristics</h4><p>${esc(e[3])}</p></div><div class="panel"><h4>How to apply it</h4><p>${esc(e[4])}</p></div></div>
+  <div class="panel" style="margin-top:14px"><h4>Keywords</h4><div class="kw">${String(e[5]||'').split(/\s+/).filter(Boolean).map(k=>`<span>${esc(k)}</span>`).join('')}</div></div>
+  <div class="hint">↑ ↓ to browse · the preview above is a live mock-up built in this style</div>`;
+  $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+  $('copy').onclick=async ev=>{const b=ev.target;try{await navigator.clipboard.writeText(e[0]);b.textContent='Copied'}catch{b.textContent='Select name'}setTimeout(()=>b.textContent='Copy name',1000)};
+  $('stageWrap').scrollTop=0;
+}
+function select(i,scroll){
+  cur=i;history.replaceState(null,'','#'+i);
+  list.querySelectorAll('.item').forEach(b=>b.classList.toggle('sel',+b.dataset.i===i));
+  if(scroll){const s=list.querySelector('.item.sel');s&&s.scrollIntoView({block:'nearest'})}
+  renderShow();
+}
+function step(d){
+  if(!visible.length)return;
+  let p=visible.indexOf(cur);p=Math.min(visible.length-1,Math.max(0,p<0?0:p+d));select(visible[p],true);
+}
+function refresh(){renderList();if(visible.length&&!visible.includes(cur))select(visible[0])}
+search.addEventListener('input',refresh);sort.addEventListener('change',refresh);cat.addEventListener('change',refresh);
+document.addEventListener('keydown',ev=>{
+  const t=ev.target.tagName;if(t==='SELECT')return;
+  if(ev.key==='ArrowDown'||(ev.key==='ArrowRight'&&t!=='INPUT')){ev.preventDefault();step(1)}
+  else if(ev.key==='ArrowUp'||(ev.key==='ArrowLeft'&&t!=='INPUT')){ev.preventDefault();step(-1)}
+});
+const h=parseInt(location.hash.slice(1),10);if(h>=0&&h<entries.length)cur=h;
+renderList();renderShow();
+{const s=list.querySelector('.item.sel');s&&s.scrollIntoView({block:'center'});}
+const missing=entries.filter(e=>!THEMES[e[0]]).map(e=>e[0]);if(missing.length)console.warn('No theme for:',missing);
+
+</script>
+</body>
+</html>
